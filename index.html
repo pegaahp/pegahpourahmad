@@ -777,6 +777,7 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .bk-q{margin:0;font-size:13px;color:var(--soft)}
 #bm .bk-msg{margin:0;font-size:13px;line-height:1.8;color:var(--ochre)}
 #bm .bk-c{display:grid;gap:6px;min-width:0}
+#bm .bk-tzf{margin-top:12px}
 #bm select:disabled{background-color:#F4F3EF;color:var(--soft);border-color:#DADCE3;cursor:default}
 #bm .bk-pv{margin:0;font-family:"EpsB";font-size:14.5px;line-height:1.7;color:var(--blue)}
 @media (max-width:560px){#bm .bk-r3,#bm .bk-tzp{grid-template-columns:minmax(0,1fr)}#bm .dpp{left:0;right:0;width:auto}#bm .bk-row{gap:8px}#bm .bk-row select{font-size:14px;padding-right:10px;padding-left:26px;background-position:left 9px center}#bm .bk-go button[type=submit]{width:100%}}
@@ -823,6 +824,20 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
   <input type="hidden" name="تاریخ_تولد" id="bbd"><input type="hidden" name="سن" id="bag"><input type="hidden" name="کشور" id="bcov"><input type="hidden" name="منطقه_زمانی" id="btzv">
   <input type="hidden" name="زمان_جلسه" id="bslot"><input type="hidden" name="زمان_جلسه_ISO" id="bslotiso"><input type="hidden" name="زمان_جلسه_به_وقت_من" id="bslothome">
   <div class="bk-g">
+   <div class="bk-r3">
+    <div class="bk-f"><label class="bk-lb" for="bnm">نام و نام خانوادگی</label><input name="نام_و_نام_خانوادگی" id="bnm" autocomplete="name" maxlength="80" data-k="txt"><small class="bk-e" hidden></small></div>
+    <div class="bk-f dpw"><span class="bk-lb" id="bdl">تاریخ تولد</span><button type="button" id="bdi" class="dpf" aria-haspopup="dialog" aria-expanded="false" aria-controls="bdp" aria-labelledby="bdl bdi"><span class="dpv">انتخاب کنید</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button>
+       <div class="dpp" id="bdp" role="dialog" aria-label="انتخاب تاریخ تولد" hidden>
+        <div class="dph"><span class="dpcal" role="radiogroup" aria-label="تقویم"><button type="button" role="radio" data-c="p" aria-checked="true">شمسی</button><button type="button" role="radio" data-c="g" aria-checked="false">میلادی</button></span><button type="button" class="dpx" aria-label="بستن">×</button></div>
+        <div class="dpn"><button type="button" class="dpb" hidden><span aria-hidden="true">→</span> <span class="dpbl"></span></button><span class="dpt" aria-live="polite"></span></div>
+        <div class="dpg"></div>
+       </div><small class="bk-e" hidden></small></div>
+    <div class="bk-f"><label class="bk-lb" for="bjob">شغل</label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
+   </div>
+   <div class="bk-r3">
+    <div class="bk-f"><label class="bk-lb" for="bem">ایمیل</label><input name="email" id="bem" type="email" dir="ltr" autocomplete="email" maxlength="80"><small class="bk-e" hidden></small></div>
+    <div class="bk-f"><label class="bk-lb" for="bph">شماره تماس</label><input name="شماره_تماس" id="bph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="16"><small class="bk-e" hidden></small></div>
+   </div>
    <div class="bk-f bk-tzf">
       <p class="bk-tz"><span>ساعت‌ها به وقتِ <span id="btzl" class="bk-tzn"></span></span><button type="button" class="bk-l" id="btzc" aria-expanded="false" aria-controls="btzp">تغییر</button></p>
       <div class="bk-tzp" id="btzp" hidden>
@@ -840,24 +855,10 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
       <p class="bk-pv" id="bpick" aria-live="polite" hidden></p>
       <small class="bk-e" hidden></small>
      </div>
-   <div class="bk-r3">
-    <div class="bk-f"><label class="bk-lb" for="bnm">نام و نام خانوادگی</label><input name="نام_و_نام_خانوادگی" id="bnm" autocomplete="name" maxlength="80" data-k="txt"><small class="bk-e" hidden></small></div>
-    <div class="bk-f dpw"><span class="bk-lb" id="bdl">تاریخ تولد</span><button type="button" id="bdi" class="dpf" aria-haspopup="dialog" aria-expanded="false" aria-controls="bdp" aria-labelledby="bdl bdi"><span class="dpv">انتخاب کنید</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button>
-       <div class="dpp" id="bdp" role="dialog" aria-label="انتخاب تاریخ تولد" hidden>
-        <div class="dph"><span class="dpcal" role="radiogroup" aria-label="تقویم"><button type="button" role="radio" data-c="p" aria-checked="true">شمسی</button><button type="button" role="radio" data-c="g" aria-checked="false">میلادی</button></span><button type="button" class="dpx" aria-label="بستن">×</button></div>
-        <div class="dpn"><button type="button" class="dpb" hidden><span aria-hidden="true">→</span> <span class="dpbl"></span></button><span class="dpt" aria-live="polite"></span></div>
-        <div class="dpg"></div>
-       </div><small class="bk-e" hidden></small></div>
-    <div class="bk-f"><label class="bk-lb" for="bjob">شغل</label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
-   </div>
-   <div class="bk-r3">
-    <div class="bk-f"><label class="bk-lb" for="bem">ایمیل</label><input name="email" id="bem" type="email" dir="ltr" autocomplete="email" maxlength="80"><small class="bk-e" hidden></small></div>
-    <div class="bk-f"><label class="bk-lb" for="bph">شماره تماس</label><input name="شماره_تماس" id="bph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="16"><small class="bk-e" hidden></small></div>
-   </div>
    <details class="bk-nt"><summary>توضیح <span>(اختیاری)</span></summary><textarea name="توضیح" maxlength="2000" aria-label="توضیح"></textarea></details>
    <div class="bk-cks">
     <label class="bk-cb"><input type="checkbox" id="bstu" name="دانشجو" value="بله"><span>دانشجو هستم</span></label>
-    <div class="bk-f"><label class="bk-cb"><input type="checkbox" id="bagr"><span>این رزرو را برای خودم انجام می‌دهم و می‌دانم جلسهٔ اول برای آشنایی و گفت‌وگو دربارهٔ چارچوبِ جلسه‌هاست.</span></label><small class="bk-e" hidden></small></div>
+    <div class="bk-f"><label class="bk-cb"><input type="checkbox" id="bagr"><span>این رزرو را برای خودم انجام می‌دهم.</span></label><small class="bk-e" hidden></small></div>
    </div>
    <div class="bk-go"><button type="submit">ثبت درخواست رزرو</button><p class="bk-q">سؤالی دارید؟ <button type="button" class="bk-l rqt" aria-haspopup="dialog" aria-expanded="false">ثبت سؤال</button></p></div>
    <p class="bk-msg" id="berr" role="alert" hidden></p>
@@ -1360,7 +1361,7 @@ function check(){const E=[],add=(el,m)=>E.push([el,m]);
  em.value=em.value.trim();if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em.value))add(em,em.value?'نشانیِ ایمیل درست نیست.':'ایمیل را بنویسید.');
  if(!ag.checked)add(ag,'برای ثبت، این مورد را تأیید کنید.');
  return E;}
-function showErr(E){E.forEach(([el,m])=>mark(el,m));const [el]=E[0];
+function showErr(E){E.sort((x,y)=>x[0].compareDocumentPosition(y[0])&4?-1:1);E.forEach(([el,m])=>mark(el,m));const [el]=E[0];
  if(el===cS&&zP.hidden){zP.hidden=false;zB.setAttribute('aria-expanded','true');zB.textContent='بستن';}
  if(el===pk){wrap(pk).scrollIntoView({behavior:'smooth',block:'center'});(sl.hidden?wrap(pk):!sD.value?sD:sT).focus({preventScroll:true});}
  else{el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});}

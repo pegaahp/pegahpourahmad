@@ -702,7 +702,7 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 }
 /* 3.0 رزرو جلسه — فرمِ تازه: مراحل در یک ستون، خلاصه و ثبت در ستونِ کناری؛ همهٔ قاعده‌ها زیرِ #bm */
 #booking .bpg{display:block}
-#bm{width:100%;color:var(--blue);font-family:"Eps",Tahoma,sans-serif}
+#bm{--soft:#6B6860;--line:#868BA0;--err:#9A4F30;width:100%;color:var(--blue);font-family:"Eps",Tahoma,sans-serif}
 #bm [hidden]{display:none!important}
 
 #bm .bk-m{min-width:0}
@@ -710,20 +710,20 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .bk-l:hover{color:var(--ochre)}
 /* fields */
 #bm .bk-f{display:grid;gap:6px;min-width:0;align-content:start}
-#bm .bk-lb{font-size:13px;line-height:1.5;color:var(--blue)}
-#bm input:not([type=checkbox]),#bm select,#bm textarea,#bm .dpf{font-family:"Eps";font-size:15px;width:100%;box-sizing:border-box;min-height:42px;margin:0;padding:10px 12px;border:1px solid var(--guide);border-radius:0;background:#fff;color:var(--blue);-webkit-appearance:none;appearance:none}
+#bm .bk-lb{font-size:14px;line-height:1.5;color:var(--blue)}
+#bm input:not([type=checkbox]),#bm select,#bm textarea,#bm .dpf{font-family:"Eps";font-size:15px;width:100%;box-sizing:border-box;min-height:42px;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--blue);-webkit-appearance:none;appearance:none}
 #bm input[dir=ltr]{text-align:left;font-family:"CarlitoW","Calibri Light","Eps",sans-serif;letter-spacing:.2px}
 #bm input:focus,#bm select:focus,#bm textarea:focus,#bm .dpf:focus-visible,#bm .dpf[aria-expanded=true]{outline:none;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 #bm select{padding-left:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231C39BB' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat left 12px center/12px 8px;cursor:pointer}
 #bm #btz{font-family:"CarlitoW","Calibri Light",sans-serif;text-align:left;padding-left:12px;padding-right:12px;background-position:right 12px center}
 #bm textarea{min-height:110px;resize:vertical;line-height:1.8}
-#bm [aria-invalid=true]{border-color:var(--ochre)!important;box-shadow:none!important;background-color:#FFF8F4}
-#bm .bk-e{font-size:12.5px;line-height:1.6;color:var(--ochre)}
+#bm [aria-invalid=true]{border-color:var(--err)!important;box-shadow:none!important;background-color:#FFF8F4}
+#bm .bk-e{font-size:13px;line-height:1.6;color:var(--err)}
 #bm .bk-nt summary{display:inline-flex;align-items:baseline;gap:6px;cursor:pointer;list-style:none;font-size:14px;color:var(--blue)}
 #bm .bk-nt summary::-webkit-details-marker{display:none}
 #bm .bk-nt summary::before{content:"+";font-size:18px;line-height:1;color:var(--ochre);width:12px}
 #bm .bk-nt[open] summary::before{content:"−"}
-#bm .bk-nt summary span{color:var(--soft);font-size:12.5px}
+#bm .bk-nt summary span{color:var(--soft);font-size:13px}
 #bm .bk-nt textarea{margin-top:10px}
 /* time */
 #bm .bk-tz{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0;font-size:14px;line-height:1.7}
@@ -770,17 +770,21 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .bk-cks{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:flex-start}
 #bm .bk-cb{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.7;cursor:pointer}
 #bm .bk-cb input{flex:none;width:16px;height:16px;margin:4px 0 0;accent-color:var(--blue);cursor:pointer}
-#bm .bk-cb input[aria-invalid=true]{outline:1px solid var(--ochre);outline-offset:2px}
+#bm .bk-cb input[aria-invalid=true]{outline:1px solid var(--err);outline-offset:2px}
 #bm .bk-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:4px}
 #bm button[type=submit]{font-family:"EpsB";font-size:15px;min-height:46px;padding:0 40px;border:0;border-radius:0;background:var(--blue);color:var(--paper);cursor:pointer}
 #bm button[type=submit]:hover{background:var(--blue2)}
-#bm .bk-q{margin:0;font-size:13px;color:var(--soft)}
-#bm .bk-msg{margin:0;font-size:13px;line-height:1.8;color:var(--ochre)}
+#bm .bk-q{margin:0;font-size:13.5px;color:var(--soft)}
+#bm .bk-msg{margin:0;font-size:13.5px;line-height:1.8;color:var(--err)}
 #bm .bk-c{display:grid;gap:6px;min-width:0}
-#bm .bk-tzf{margin-top:12px}
+#bm .bk-tzf{margin-top:8px;padding-top:20px;border-top:1px solid var(--guide)}
+#bm .bk-w2{grid-column:span 2}
+#bm input:not([type=checkbox]),#bm select,#bm .dpf{height:42px}
+#bm .bk-cb .bk-hn{font-size:13px;color:var(--soft)}
+#bm input::placeholder{color:#77746C}
 #bm select:disabled{background-color:#F4F3EF;color:var(--soft);border-color:#DADCE3;cursor:default}
 #bm .bk-pv{margin:0;font-family:"EpsB";font-size:14.5px;line-height:1.7;color:var(--blue)}
-@media (max-width:560px){#bm .bk-r3,#bm .bk-tzp{grid-template-columns:minmax(0,1fr)}#bm .dpp{left:0;right:0;width:auto}#bm .bk-row{gap:8px}#bm .bk-row select{font-size:14px;padding-right:10px;padding-left:26px;background-position:left 9px center}#bm .bk-go button[type=submit]{width:100%}}
+@media (max-width:560px){#bm .bk-r3,#bm .bk-tzp{grid-template-columns:minmax(0,1fr)}#bm .bk-w2{grid-column:auto}#bm .dpp{left:0;right:0;width:auto}#bm .bk-row{gap:8px}#bm .bk-row select{font-size:14px;padding-right:10px;padding-left:26px;background-position:left 9px center}#bm .bk-go button[type=submit]{width:100%}}
 </style>
 </head>
 <body>
@@ -825,16 +829,17 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
   <input type="hidden" name="زمان_جلسه" id="bslot"><input type="hidden" name="زمان_جلسه_ISO" id="bslotiso"><input type="hidden" name="زمان_جلسه_به_وقت_من" id="bslothome">
   <div class="bk-g">
    <div class="bk-r3">
-    <div class="bk-f"><label class="bk-lb" for="bnm">نام و نام خانوادگی</label><input name="نام_و_نام_خانوادگی" id="bnm" autocomplete="name" maxlength="80" data-k="txt"><small class="bk-e" hidden></small></div>
+    <div class="bk-f bk-w2"><label class="bk-lb" for="bnm">نام و نام خانوادگی</label><input name="نام_و_نام_خانوادگی" id="bnm" autocomplete="name" maxlength="80" data-k="txt"><small class="bk-e" hidden></small></div>
     <div class="bk-f dpw"><span class="bk-lb" id="bdl">تاریخ تولد</span><button type="button" id="bdi" class="dpf" aria-haspopup="dialog" aria-expanded="false" aria-controls="bdp" aria-labelledby="bdl bdi"><span class="dpv">انتخاب کنید</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button>
        <div class="dpp" id="bdp" role="dialog" aria-label="انتخاب تاریخ تولد" hidden>
         <div class="dph"><span class="dpcal" role="radiogroup" aria-label="تقویم"><button type="button" role="radio" data-c="p" aria-checked="true">شمسی</button><button type="button" role="radio" data-c="g" aria-checked="false">میلادی</button></span><button type="button" class="dpx" aria-label="بستن">×</button></div>
         <div class="dpn"><button type="button" class="dpb" hidden><span aria-hidden="true">→</span> <span class="dpbl"></span></button><span class="dpt" aria-live="polite"></span></div>
         <div class="dpg"></div>
        </div><small class="bk-e" hidden></small></div>
-    <div class="bk-f"><label class="bk-lb" for="bjob">شغل</label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
+    
    </div>
    <div class="bk-r3">
+    <div class="bk-f"><label class="bk-lb" for="bjob">شغل</label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
     <div class="bk-f"><label class="bk-lb" for="bem">ایمیل</label><input name="email" id="bem" type="email" dir="ltr" autocomplete="email" maxlength="80"><small class="bk-e" hidden></small></div>
     <div class="bk-f"><label class="bk-lb" for="bph">شماره تماس</label><input name="شماره_تماس" id="bph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="16"><small class="bk-e" hidden></small></div>
    </div>
@@ -857,7 +862,7 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
      </div>
    <details class="bk-nt"><summary>توضیح <span>(اختیاری)</span></summary><textarea name="توضیح" maxlength="2000" aria-label="توضیح"></textarea></details>
    <div class="bk-cks">
-    <label class="bk-cb"><input type="checkbox" id="bstu" name="دانشجو" value="بله"><span>دانشجو هستم</span></label>
+    <label class="bk-cb"><input type="checkbox" id="bstu" name="دانشجو" value="بله"><span>دانشجو هستم <span class="bk-hn">(تعرفهٔ دانشجویی)</span></span></label>
     <div class="bk-f"><label class="bk-cb"><input type="checkbox" id="bagr"><span>این رزرو را برای خودم انجام می‌دهم.</span></label><small class="bk-e" hidden></small></div>
    </div>
    <div class="bk-go"><button type="submit">ثبت درخواست رزرو</button><p class="bk-q">سؤالی دارید؟ <button type="button" class="bk-l rqt" aria-haspopup="dialog" aria-expanded="false">ثبت سؤال</button></p></div>
@@ -1268,11 +1273,11 @@ function paint(){
  sD.textContent='';sD.append(opt('','انتخاب کنید',1));BY.forEach((T,w)=>sD.append(opt(w,WDN(T.values().next().value[0]))));
  sD.value=BY.has(cw)?cw:'';fillT(ch);}
 function fillT(ch){const T=BY.get(sD.value);sT.textContent='';
- if(!T){sT.disabled=true;sT.append(opt('','—',1));sT.value='';return fillF();}
+ if(!T){sT.disabled=true;sT.append(opt('','اول روز',1));sT.value='';return fillF();}
  const hs=[...T.keys()].sort((x,y)=>MIN(T.get(x)[0])-MIN(T.get(y)[0]));sT.disabled=false;sT.append(opt('','انتخاب کنید',1));hs.forEach(h=>sT.append(opt(h,h)));
  sT.value=T.has(ch)?ch:(hs.length===1?hs[0]:'');fillF();}
 function fillF(){const T=BY.get(sD.value),ds=T&&T.get(sT.value);sF.textContent='';
- if(!ds){sF.disabled=true;sF.append(opt('','—',1));sF.value='';if(PICK)setPick(null);return;}
+ if(!ds){sF.disabled=true;sF.append(opt('','اول ساعت',1));sF.value='';if(PICK)setPick(null);return;}
  sF.disabled=false;ds.forEach(d=>sF.append(opt(d.toISOString(),DM(d))));
  sF.value=PICK&&ds.some(d=>+d===+PICK)?PICK.toISOString():ds[0].toISOString();setPick(new Date(sF.value));}
 sD.addEventListener('change',()=>{fillT('');fix(pk);});
@@ -1290,7 +1295,8 @@ const cS=$('bco'),zS=$('btz'),zP=$('btzp'),zB=$('btzc');
 (function(){const top=TOP_CC.filter(k=>TZC[k]),rest=Object.keys(TZC).filter(k=>k!=='IR'&&!top.includes(k)).sort((a,b)=>TZC[a][0].localeCompare(TZC[b][0],'fa')),op=k=>'<option value="'+k+'">'+TZC[k][0]+'</option>';
  cS.innerHTML='<option value="" disabled selected>انتخاب کنید</option><option value="IR">ایران</option>'+top.map(op).join('')+'<option disabled>──────────</option>'+rest.map(op).join('');})();
 function groups(cc){const g={};TZC[cc][1].forEach(([z])=>{const o=off(z);(g[o.t]=g[o.t]||{z,zs:[],o}).zs.push(z);});return Object.values(g).sort((a,b)=>a.o.n-b.o.n);}
-function setCountry(cc){CC=cc;$('bcov').value=TZC[cc]?TZC[cc][0]:'';cS.value=cc;
+const DIAL={IR:98,DE:49,SE:46,US:1,CA:1,GB:44,FR:33,NL:31,AT:43,CH:41,BE:32,IT:39,ES:34,DK:45,NO:47,FI:358,TR:90,AE:971,AU:61,NZ:64,IQ:964,AF:93,AM:374,AZ:994,GE:995,OM:968,QA:974,KW:965,BH:973,SA:966,MY:60,JP:81,CN:86,IN:91,IE:353,PT:351,PL:48,CZ:420,HU:36,GR:30,RU:7,UA:380,CY:357,LU:352,SG:65,HK:852,KR:82,TH:66,ID:62,PH:63,BR:55,MX:52,AR:54,ZA:27,EG:20,JO:962,LB:961,RO:40,BG:359,HR:385,SK:421,SI:386,EE:372,LV:371,LT:370,IS:354,MT:356,PK:92,TJ:992,UZ:998,TM:993,KZ:7,KG:996};
+function setCountry(cc){CC=cc;$('bcov').value=TZC[cc]?TZC[cc][0]:'';cS.value=cc;$('bph').placeholder=DIAL[cc]?'+'+DIAL[cc]+' …':'+…';
  if(!cc){$('btzw').hidden=true;setZone(LOC);return;}
  const L=groups(cc);zS._L=L;zS.innerHTML=L.map((x,i)=>'<option value="'+i+'">'+x.o.t+'</option>').join('');$('btzw').hidden=L.length<2;
  let i=L.findIndex(x=>x.zs.includes(LOC));if(i<0&&PRI[cc])i=L.findIndex(x=>x.zs.includes(PRI[cc]));if(i<0)i=L.reduce((b,x,k)=>x.zs.length>L[b].zs.length?k:b,0);
@@ -1350,15 +1356,21 @@ function fix(el){const w=wrap(el),e=w&&w.querySelector('.bk-e');if(e)e.hidden=tr
 f.addEventListener('input',e=>{if(e.target.matches('input,textarea'))fix(e.target);});
 const nm=$('bnm'),jb=$('bjob'),em=$('bem'),ph=$('bph'),ag=$('bagr');ag.addEventListener('change',()=>fix(ag));
 const norm=s=>s.replace(/\s+/g,' ').trim();
+/* بررسیِ هر فیلد: موقعِ ثبت، و همان وقتی که مراجع از فیلدِ پرشده بیرون می‌رود */
+const V={bnm:()=>{nm.value=norm(nm.value);return /^\S{2,}(\s\S+)+$/.test(nm.value)?'':'نام و نام خانوادگی را کامل بنویسید.';},
+ bjob:()=>{jb.value=norm(jb.value);return jb.value.length<2?'شغل را بنویسید.':'';},
+ bph:()=>{ph.value=ph.value.trim();return /^\+?\d{7,15}$/.test(ph.value)?'':(ph.value?'شماره باید ۷ تا ۱۵ رقم باشد.':'شماره تماس را بنویسید.');},
+ bem:()=>{em.value=em.value.trim();return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em.value)?'':(em.value?'نشانیِ ایمیل درست نیست.':'ایمیل را بنویسید.');}};
+f.addEventListener('focusout',e=>{const v=V[e.target.id];if(v&&e.target.value.trim()){const m=v();if(m)mark(e.target,m);}});
 function check(){const E=[],add=(el,m)=>E.push([el,m]);
  if(!CC)add(cS,'کشورِ محلِ زندگی را انتخاب کنید.');
  if(PICK&&+PICK<=Date.now()+LEAD_MS){setPick(null);clearPick();paint();add(pk,'این زمان دیگر در دسترس نیست؛ زمانِ دیگری انتخاب کنید.');}
  else if(!PICK)add(pk,ST==='ok'&&avail().length?(sD.value?'ساعت را انتخاب کنید.':'روز و ساعت را انتخاب کنید.'):'فعلاً زمانی برای انتخاب نیست.');
- nm.value=norm(nm.value);if(!/^\S{2,}(\s\S+)+$/.test(nm.value))add(nm,'نام و نام خانوادگی را کامل بنویسید.');
+ {const m=V.bnm();if(m)add(nm,m);}
  {const m=DOB.check();if(m)add($('bdi'),m);}
- jb.value=norm(jb.value);if(jb.value.length<2)add(jb,'شغل را بنویسید.');
- ph.value=ph.value.trim();if(!/^\+?\d{7,15}$/.test(ph.value))add(ph,ph.value?'شماره باید ۷ تا ۱۵ رقم باشد.':'شماره تماس را بنویسید.');
- em.value=em.value.trim();if(!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em.value))add(em,em.value?'نشانیِ ایمیل درست نیست.':'ایمیل را بنویسید.');
+ {const m=V.bjob();if(m)add(jb,m);}
+ {const m=V.bph();if(m)add(ph,m);}
+ {const m=V.bem();if(m)add(em,m);}
  if(!ag.checked)add(ag,'برای ثبت، این مورد را تأیید کنید.');
  return E;}
 function showErr(E){E.sort((x,y)=>x[0].compareDocumentPosition(y[0])&4?-1:1);E.forEach(([el,m])=>mark(el,m));const [el]=E[0];

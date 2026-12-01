@@ -705,18 +705,13 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm{width:100%;color:var(--blue);font-family:"Eps",Tahoma,sans-serif}
 #bm [hidden]{display:none!important}
 
-#bm .bk-g{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 clamp(40px,5.5vw,88px);align-items:start}
 #bm .bk-m{min-width:0}
-#bm .bk-s{display:grid;gap:16px;margin:0 0 44px;min-width:0}
-#bm .bk-h{display:flex;align-items:baseline;gap:10px;margin:0;padding:0 0 10px;border-bottom:1px solid var(--blue);font-family:"EpsB";font-weight:normal;font-size:18px;line-height:1.4;color:var(--blue)}
-#bm .bk-h .n{font-family:"EpsB";font-size:13px;color:var(--ochre)}
 #bm .bk-l{font:inherit;background:none;border:0;border-radius:0;padding:0 0 1px;margin:0;color:var(--blue);border-bottom:1px solid currentColor;cursor:pointer;line-height:1.5}
 #bm .bk-l:hover{color:var(--ochre)}
 /* fields */
-#bm .bk-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 #bm .bk-f{display:grid;gap:6px;min-width:0;align-content:start}
 #bm .bk-lb{font-size:13px;line-height:1.5;color:var(--blue)}
-#bm input:not([type=checkbox]),#bm select,#bm textarea,#bm .dpf{font-family:"Eps";font-size:15px;width:100%;box-sizing:border-box;min-height:46px;margin:0;padding:10px 12px;border:1px solid var(--guide);border-radius:0;background:#fff;color:var(--blue);-webkit-appearance:none;appearance:none}
+#bm input:not([type=checkbox]),#bm select,#bm textarea,#bm .dpf{font-family:"Eps";font-size:15px;width:100%;box-sizing:border-box;min-height:42px;margin:0;padding:10px 12px;border:1px solid var(--guide);border-radius:0;background:#fff;color:var(--blue);-webkit-appearance:none;appearance:none}
 #bm input[dir=ltr]{text-align:left;font-family:"CarlitoW","Calibri Light","Eps",sans-serif;letter-spacing:.2px}
 #bm input:focus,#bm select:focus,#bm textarea:focus,#bm .dpf:focus-visible,#bm .dpf[aria-expanded=true]{outline:none;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 #bm select{padding-left:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231C39BB' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat left 12px center/12px 8px;cursor:pointer}
@@ -724,7 +719,6 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm textarea{min-height:110px;resize:vertical;line-height:1.8}
 #bm [aria-invalid=true]{border-color:var(--ochre)!important;box-shadow:none!important;background-color:#FFF8F4}
 #bm .bk-e{font-size:12.5px;line-height:1.6;color:var(--ochre)}
-#bm .bk-hn{font-size:12px;line-height:1.6;color:var(--soft)}
 #bm .bk-nt summary{display:inline-flex;align-items:baseline;gap:6px;cursor:pointer;list-style:none;font-size:14px;color:var(--blue)}
 #bm .bk-nt summary::-webkit-details-marker{display:none}
 #bm .bk-nt summary::before{content:"+";font-size:18px;line-height:1;color:var(--ochre);width:12px}
@@ -736,44 +730,10 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .bk-tzn{font-family:"EpsB"}
 #bm .bk-tzn bdi{font-family:"CarlitoW","Calibri Light",sans-serif;font-size:13.5px;letter-spacing:.2px;margin-right:4px}
 #bm .bk-tzp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:6px}
-#bm .bk-sl{display:grid;gap:18px}
-#bm .bk-days{display:flex;flex-wrap:wrap;gap:6px}
-#bm .bk-days button{display:flex;flex-direction:column;align-items:center;gap:0;min-width:76px;padding:6px 8px;border:1px solid var(--guide);border-radius:0;background:#fff;color:var(--blue);cursor:pointer;font-family:"Eps";line-height:1.4}
-#bm .bk-days button:hover{border-color:var(--blue)}
-#bm .bk-days .w{font-family:"EpsB";font-size:13px}
-#bm .bk-days .m{font-size:11px;color:var(--soft)}
-#bm .bk-days [aria-selected=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
-#bm .bk-days [aria-selected=true] .m{color:#C9D1F0}
-#bm .bk-tp{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--guide)}
-#bm .bk-cap{margin:0;font-size:13px;color:var(--soft)}
-#bm .bk-t{display:flex;flex-wrap:wrap;gap:8px}
-#bm .bk-t button{font-family:"Eps";font-size:14px;min-width:70px;min-height:38px;padding:0 12px;border:1px solid var(--blue);border-radius:0;background:var(--paper);color:var(--blue);cursor:pointer;transition:background .15s}
-#bm .bk-t button:hover{background:#EEF0F8}
-#bm .bk-t button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
-#bm .bk-t button.odd{border-style:dashed;border-color:var(--guide);color:var(--soft)}
-#bm .bk-t button.odd:hover{border-color:var(--blue);color:var(--blue)}
 #bm .bk-st{margin:0;padding:18px 0;font-size:14px;line-height:1.8;color:var(--soft);border-top:1px solid var(--guide);border-bottom:1px solid var(--guide)}
 #bm .bk-st.ld{animation:bkp 1.4s ease-in-out infinite}
 @keyframes bkp{50%{opacity:.45}}
-#bm .bk-pk{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--blue);background:#fff}
-#bm .bk-pk>div{display:grid;gap:2px}
-#bm .bk-pk .t{font-family:"EpsB";font-size:15.5px;line-height:1.6}
-#bm .bk-pk .s{font-size:12.5px;color:var(--soft)}
 /* aside */
-#bm .bk-a{position:sticky;top:24px;display:grid;gap:18px;padding:22px 24px 22px;border:1px solid var(--blue);background:var(--paper)}
-#bm .bk-sum{display:grid;gap:12px;margin:0}
-#bm .bk-sum>div{display:grid;gap:2px}
-#bm .bk-sum dt{font-size:12.5px;color:var(--soft)}#bm .bk-dur{font-size:11.5px}
-#bm .bk-sum dd{margin:0;font-size:15px;line-height:1.7;color:var(--blue)}
-#bm .bk-sum dd.emp{font-size:14px;color:var(--soft)}
-#bm .bk-sum s{color:var(--soft);margin-left:6px;text-decoration-thickness:1px}
-#bm .bk-cb{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.8;cursor:pointer}
-#bm .bk-cb input{flex:none;width:17px;height:17px;margin:4px 0 0;accent-color:var(--blue);cursor:pointer}
-#bm .bk-cb input[aria-invalid=true]{outline:1px solid var(--ochre);outline-offset:2px}
-#bm button[type=submit]{font-family:"EpsB";font-size:15px;width:100%;min-height:52px;border:0;border-radius:0;background:var(--blue);color:var(--paper);cursor:pointer}
-#bm button[type=submit]:hover{background:var(--blue2)}
-#bm .bk-msg{margin:0;font-size:13px;line-height:1.8;color:var(--ochre)}
-#bm .bk-q{margin:0;padding-top:14px;border-top:1px solid var(--guide);font-size:13px;color:var(--soft)}
 /* done */
 #bm .bk-ok{max-width:560px;padding:28px 28px 26px;border:1px solid var(--blue);background:var(--paper);outline:none}
 #bm .bk-ok h2{margin:0 0 12px;font-family:"EpsB";font-weight:normal;font-size:20px}
@@ -805,10 +765,21 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .dpg button:disabled{color:#C9C6BE;background:transparent;cursor:default;border-color:transparent}
 #bm .dpg .wd{font-size:12px;color:var(--soft);text-align:center;padding:2px 0}
 #bm .dpg.d button{min-height:34px;font-size:13.5px}
-@media (max-width:1100px){#bm .bk-g{grid-template-columns:minmax(0,1fr)}#bm .bk-a{position:static}}
-@media (max-width:560px){#bm .bk-r,#bm .bk-tzp{grid-template-columns:minmax(0,1fr)}#bm .bk-s{margin-bottom:36px}
- #bm .bk-days{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:0 0 4px;scrollbar-width:none}#bm .bk-days::-webkit-scrollbar{display:none}
- #bm .bk-days{flex-wrap:nowrap}#bm .bk-days button{flex:0 0 auto;min-width:68px;scroll-snap-align:start}#bm .bk-t button{flex:0 0 auto}#bm .bk-a{padding:18px 16px}#bm .dpp{left:0;right:0;width:auto}}
+#bm .bk-g{display:grid;gap:16px;max-width:860px}
+#bm .bk-row,#bm .bk-r3,#bm .bk-tzp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#bm .bk-cks{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:flex-start}
+#bm .bk-cb{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.7;cursor:pointer}
+#bm .bk-cb input{flex:none;width:16px;height:16px;margin:4px 0 0;accent-color:var(--blue);cursor:pointer}
+#bm .bk-cb input[aria-invalid=true]{outline:1px solid var(--ochre);outline-offset:2px}
+#bm .bk-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:4px}
+#bm button[type=submit]{font-family:"EpsB";font-size:15px;min-height:46px;padding:0 40px;border:0;border-radius:0;background:var(--blue);color:var(--paper);cursor:pointer}
+#bm button[type=submit]:hover{background:var(--blue2)}
+#bm .bk-q{margin:0;font-size:13px;color:var(--soft)}
+#bm .bk-msg{margin:0;font-size:13px;line-height:1.8;color:var(--ochre)}
+#bm .bk-c{display:grid;gap:6px;min-width:0}
+#bm select:disabled{background-color:#F4F3EF;color:var(--soft);border-color:#DADCE3;cursor:default}
+#bm .bk-pv{margin:0;font-family:"EpsB";font-size:14.5px;line-height:1.7;color:var(--blue)}
+@media (max-width:560px){#bm .bk-r3,#bm .bk-tzp{grid-template-columns:minmax(0,1fr)}#bm .dpp{left:0;right:0;width:auto}#bm .bk-row{gap:8px}#bm .bk-row select{font-size:14px;padding-right:10px;padding-left:26px;background-position:left 9px center}#bm .bk-go button[type=submit]{width:100%}}
 </style>
 </head>
 <body>
@@ -850,53 +821,46 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
   <input type="hidden" name="_subject" value="رزرو تازه از سایت"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="تاریخ_تولد" id="bbd"><input type="hidden" name="سن" id="bag"><input type="hidden" name="کشور" id="bcov"><input type="hidden" name="منطقه_زمانی" id="btzv">
-  <input type="hidden" name="زمان_جلسه" id="bslot"><input type="hidden" name="زمان_جلسه_ISO" id="bslotiso"><input type="hidden" name="زمان_جلسه_به_وقت_من" id="bslothome"><input type="hidden" name="هزینهٔ_جلسه" id="bfeev">
+  <input type="hidden" name="زمان_جلسه" id="bslot"><input type="hidden" name="زمان_جلسه_ISO" id="bslotiso"><input type="hidden" name="زمان_جلسه_به_وقت_من" id="bslothome">
   <div class="bk-g">
-   <div class="bk-m">
-    <section class="bk-s" aria-labelledby="bkh1">
-     <h2 class="bk-h" id="bkh1"><span class="n">۱</span>زمانِ جلسه</h2>
-     <div class="bk-f bk-tzf">
+   <div class="bk-f bk-tzf">
       <p class="bk-tz"><span>ساعت‌ها به وقتِ <span id="btzl" class="bk-tzn"></span></span><button type="button" class="bk-l" id="btzc" aria-expanded="false" aria-controls="btzp">تغییر</button></p>
       <div class="bk-tzp" id="btzp" hidden>
        <div class="bk-f"><label class="bk-lb" for="bco">کشورِ محلِ زندگی</label><select id="bco"></select><small class="bk-e" hidden></small></div>
        <div class="bk-f" id="btzw" hidden><label class="bk-lb" for="btz">منطقهٔ زمانی</label><select id="btz" dir="ltr"></select></div>
       </div>
      </div>
-     <div class="bk-f bk-slf">
-      <div id="slots" class="bk-sl" hidden></div>
+   <div class="bk-f bk-slf">
+      <div id="slots" class="bk-row" hidden>
+       <div class="bk-c"><label class="bk-lb" for="bsd">روز</label><select id="bsd"></select></div>
+       <div class="bk-c"><label class="bk-lb" for="bst">ساعت</label><select id="bst" disabled></select></div>
+       <div class="bk-c"><label class="bk-lb" for="bsf">شروع از</label><select id="bsf" disabled></select></div>
+      </div>
       <p class="bk-st ld" id="bnone">در حال بارگیریِ زمان‌ها…</p>
-      <div class="bk-pk" id="bpick" tabindex="-1" hidden><div><span class="t" id="bpickt"></span><span class="s">هر هفته در همین روز و ساعت</span></div><button type="button" class="bk-l" id="bpickc">تغییر</button></div>
+      <p class="bk-pv" id="bpick" aria-live="polite" hidden></p>
       <small class="bk-e" hidden></small>
      </div>
-    </section>
-    <section class="bk-s" aria-labelledby="bkh2">
-     <h2 class="bk-h" id="bkh2"><span class="n">۲</span>مشخصات شما</h2>
-     <div class="bk-r">
-      <div class="bk-f"><label class="bk-lb" for="bnm">نام و نام خانوادگی</label><input name="نام_و_نام_خانوادگی" id="bnm" autocomplete="name" maxlength="80" data-k="txt"><small class="bk-e" hidden></small></div>
-      <div class="bk-f dpw"><span class="bk-lb" id="bdl">تاریخ تولد</span><button type="button" id="bdi" class="dpf" aria-haspopup="dialog" aria-expanded="false" aria-controls="bdp" aria-labelledby="bdl bdi"><span class="dpv">انتخاب کنید</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button>
+   <div class="bk-r3">
+    <div class="bk-f"><label class="bk-lb" for="bnm">نام و نام خانوادگی</label><input name="نام_و_نام_خانوادگی" id="bnm" autocomplete="name" maxlength="80" data-k="txt"><small class="bk-e" hidden></small></div>
+    <div class="bk-f dpw"><span class="bk-lb" id="bdl">تاریخ تولد</span><button type="button" id="bdi" class="dpf" aria-haspopup="dialog" aria-expanded="false" aria-controls="bdp" aria-labelledby="bdl bdi"><span class="dpv">انتخاب کنید</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button>
        <div class="dpp" id="bdp" role="dialog" aria-label="انتخاب تاریخ تولد" hidden>
         <div class="dph"><span class="dpcal" role="radiogroup" aria-label="تقویم"><button type="button" role="radio" data-c="p" aria-checked="true">شمسی</button><button type="button" role="radio" data-c="g" aria-checked="false">میلادی</button></span><button type="button" class="dpx" aria-label="بستن">×</button></div>
         <div class="dpn"><button type="button" class="dpb" hidden><span aria-hidden="true">→</span> <span class="dpbl"></span></button><span class="dpt" aria-live="polite"></span></div>
         <div class="dpg"></div>
        </div><small class="bk-e" hidden></small></div>
-     </div>
-     <div class="bk-r">
-      <div class="bk-f"><label class="bk-lb" for="bjob">شغل</label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
-      <div class="bk-f"><label class="bk-lb" for="bph">شماره تماس</label><input name="شماره_تماس" id="bph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="16"><small class="bk-e" hidden></small></div>
-     </div>
-     <div class="bk-f"><label class="bk-lb" for="bem">ایمیل</label><input name="email" id="bem" type="email" dir="ltr" autocomplete="email" maxlength="80" aria-describedby="bemh"><small class="bk-hn" id="bemh">نتیجهٔ رزرو به همین نشانی فرستاده می‌شود.</small><small class="bk-e" hidden></small></div>
-     <details class="bk-nt"><summary>توضیح <span>(اختیاری)</span></summary><textarea name="توضیح" maxlength="2000" aria-label="توضیح"></textarea></details>
-    </section>
+    <div class="bk-f"><label class="bk-lb" for="bjob">شغل</label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
    </div>
-   <aside class="bk-a" aria-labelledby="bkh3">
-    <h2 class="bk-h" id="bkh3"><span class="n">۳</span>ثبت درخواست</h2>
-    <dl class="bk-sum"><div><dt>زمانِ جلسهٔ اول</dt><dd id="bsum" class="emp" aria-live="polite">هنوز انتخاب نشده</dd></div><div><dt>هزینهٔ هر جلسه <span class="bk-dur">(هفتگی، ۵۰ دقیقه)</span></dt><dd id="bfv" aria-live="polite"></dd></div></dl>
+   <div class="bk-r3">
+    <div class="bk-f"><label class="bk-lb" for="bem">ایمیل</label><input name="email" id="bem" type="email" dir="ltr" autocomplete="email" maxlength="80"><small class="bk-e" hidden></small></div>
+    <div class="bk-f"><label class="bk-lb" for="bph">شماره تماس</label><input name="شماره_تماس" id="bph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="16"><small class="bk-e" hidden></small></div>
+   </div>
+   <details class="bk-nt"><summary>توضیح <span>(اختیاری)</span></summary><textarea name="توضیح" maxlength="2000" aria-label="توضیح"></textarea></details>
+   <div class="bk-cks">
     <label class="bk-cb"><input type="checkbox" id="bstu" name="دانشجو" value="بله"><span>دانشجو هستم</span></label>
     <div class="bk-f"><label class="bk-cb"><input type="checkbox" id="bagr"><span>این رزرو را برای خودم انجام می‌دهم و می‌دانم جلسهٔ اول برای آشنایی و گفت‌وگو دربارهٔ چارچوبِ جلسه‌هاست.</span></label><small class="bk-e" hidden></small></div>
-    <button type="submit">ثبت درخواست رزرو</button>
-    <p class="bk-msg" id="berr" role="alert" hidden></p>
-    <p class="bk-q">سؤالی دارید؟ <button type="button" class="bk-l rqt" aria-haspopup="dialog" aria-expanded="false">ثبت سؤال</button></p>
-   </aside>
+   </div>
+   <div class="bk-go"><button type="submit">ثبت درخواست رزرو</button><p class="bk-q">سؤالی دارید؟ <button type="button" class="bk-l rqt" aria-haspopup="dialog" aria-expanded="false">ثبت سؤال</button></p></div>
+   <p class="bk-msg" id="berr" role="alert" hidden></p>
   </div>
  </form>
  <div class="bk-ok" id="bok" role="status" tabindex="-1" hidden>
@@ -1286,37 +1250,39 @@ function avail(){const a=Date.now()+LEAD_MS,b=Date.now()+AHEAD_MS,L=(SL||[]).fil
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:HOME_TZ,year:'numeric',month:'2-digit',day:'2-digit'}),wk=new Intl.DateTimeFormat('en-US',{timeZone:HOME_TZ,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const nd={},nw={};return L.filter(d=>{const k=day.format(d);return (nd[k]=(nd[k]||0)+1)<=MAX_PER_DAY;}).filter(d=>{const k=wk.format(d);return (nw[k]=(nw[k]||0)+1)<=PER_SLOT;});}
 
-const sl=$('slots'),stx=$('bnone'),pk=$('bpick');
+const sl=$('slots'),stx=$('bnone'),pk=$('bpick'),sD=$('bsd'),sT=$('bst'),sF=$('bsf');
+/* روز ← ساعت ← تاریخِ شروع (پیش‌فرض: نزدیک‌ترین؛ یا هفتهٔ بعدش) */
+const WK=d=>parts(d,{weekday:'short'},'en-US').weekday;
+const opt=(v,x,ph)=>{const o=document.createElement('option');o.value=v;o.textContent=x;if(ph)o.disabled=true;return o;};
 function paint(){
- if(ST!=='ok'){sl.textContent='';stx.hidden=false;stx.className='bk-st'+(ST==='err'?' err':' ld');
+ if(ST!=='ok'){stx.hidden=false;stx.className='bk-st'+(ST==='err'?' err':' ld');
   if(ST==='err'){stx.innerHTML='زمان‌ها بارگیری نشد. <button type="button" class="bk-l">دوباره امتحان کنید</button>';stx.querySelector('button').onclick=()=>load(true);}else stx.textContent='در حال بارگیریِ زمان‌ها…';
-  sl.hidden=true;return;}
+  sl.hidden=true;pk.hidden=true;return;}
  const L=avail();
  if(PICK&&!L.some(d=>+d===+PICK))setPick(null);
- if(!L.length){sl.textContent='';sl.hidden=true;stx.hidden=false;stx.className='bk-st';stx.textContent='فعلاً زمانِ خالی‌ای نیست. اگر سؤالی دارید، از «ثبت سؤال» پیام بدهید.';return;}
- stx.hidden=true;sl.hidden=!!PICK;BY=new Map();L.forEach(d=>{const k=DK(d);BY.has(k)?BY.get(k).push(d):BY.set(k,[d]);});
- if(!BY.has(DAY))DAY=PICK&&BY.has(DK(PICK))?DK(PICK):BY.keys().next().value;
- const ds=document.createElement('div');ds.className='bk-days';ds.setAttribute('role','tablist');ds.setAttribute('aria-label','روز');
- BY.forEach((L2,k)=>{const b=document.createElement('button'),w=document.createElement('span'),m=document.createElement('span');b.type='button';b.dataset.day=k;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===DAY));b.tabIndex=k===DAY?0:-1;
-  w.className='w';m.className='m';w.textContent=WDN(L2[0]);m.textContent=DM(L2[0]);b.append(w,m);ds.append(b);});
- const tp=document.createElement('div');tp.className='bk-tp';tp.setAttribute('role','tabpanel');const day=BY.get(DAY);
- const cap=document.createElement('p');cap.className='bk-cap';cap.textContent='ساعت‌های خالیِ '+WDN(day[0])+' '+DM(day[0]);
- const tt=document.createElement('div');tt.className='bk-t';
- day.forEach(d=>{const b=document.createElement('button'),mi=MIN(d);b.type='button';b.dataset.iso=d.toISOString();b.textContent=HM(d);b.setAttribute('aria-pressed',String(!!PICK&&+PICK===+d));b.setAttribute('aria-label',WDN(d)+' '+DM(d)+'، ساعت '+HM(d));
-  if(mi<OK_FROM||mi>OK_TO){b.className='odd';b.title='نیمه‌شب یا سحر به وقتِ شما';}tt.append(b);});
- tp.append(cap,tt);sl.textContent='';sl.append(ds,tp);}
-sl.addEventListener('keydown',e=>{const b=e.target.closest('[data-day]');if(!b||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();const B=[...sl.querySelectorAll('[data-day]')],i=B.indexOf(b),n=B[Math.max(0,Math.min(B.length-1,i+(e.key==='ArrowLeft'?1:-1)))];DAY=n.dataset.day;paint();sl.querySelector('[data-day="'+DAY+'"]').focus();});
-sl.addEventListener('click',e=>{const d=e.target.closest('[data-day]');if(d){DAY=d.dataset.day;paint();const n=sl.querySelector('[data-day="'+DAY+'"]');n.focus();n.scrollIntoView({block:'nearest',inline:'nearest'});return;}
- const b=e.target.closest('button[data-iso]');if(b)setPick(new Date(b.dataset.iso),true);});
+ if(!L.length){sl.hidden=true;pk.hidden=true;stx.hidden=false;stx.className='bk-st';stx.textContent='فعلاً زمانِ خالی‌ای نیست. اگر سؤالی دارید، از «ثبت سؤال» پیام بدهید.';return;}
+ stx.hidden=true;sl.hidden=false;BY=new Map();
+ L.forEach(d=>{const w=WK(d),h=HM(d);if(!BY.has(w))BY.set(w,new Map());const T=BY.get(w);T.has(h)?T.get(h).push(d):T.set(h,[d]);});
+ const cw=PICK?WK(PICK):sD.value,ch=PICK?HM(PICK):sT.value;
+ sD.textContent='';sD.append(opt('','انتخاب کنید',1));BY.forEach((T,w)=>sD.append(opt(w,WDN(T.values().next().value[0]))));
+ sD.value=BY.has(cw)?cw:'';fillT(ch);}
+function fillT(ch){const T=BY.get(sD.value);sT.textContent='';
+ if(!T){sT.disabled=true;sT.append(opt('','—',1));sT.value='';return fillF();}
+ const hs=[...T.keys()].sort((x,y)=>MIN(T.get(x)[0])-MIN(T.get(y)[0]));sT.disabled=false;sT.append(opt('','انتخاب کنید',1));hs.forEach(h=>sT.append(opt(h,h)));
+ sT.value=T.has(ch)?ch:(hs.length===1?hs[0]:'');fillF();}
+function fillF(){const T=BY.get(sD.value),ds=T&&T.get(sT.value);sF.textContent='';
+ if(!ds){sF.disabled=true;sF.append(opt('','—',1));sF.value='';if(PICK)setPick(null);return;}
+ sF.disabled=false;ds.forEach(d=>sF.append(opt(d.toISOString(),DM(d))));
+ sF.value=PICK&&ds.some(d=>+d===+PICK)?PICK.toISOString():ds[0].toISOString();setPick(new Date(sF.value));}
+sD.addEventListener('change',()=>{fillT('');fix(pk);});
+sT.addEventListener('change',()=>{fillF();fix(pk);});
+sF.addEventListener('change',()=>setPick(new Date(sF.value)));
+function clearPick(){sD.value='';fillT('');}
 
-function setPick(d,user){PICK=d;const has=!!d;
+function setPick(d){PICK=d;const has=!!d,short=has?WDN(d)+' '+DM(d)+' ساعت '+HM(d):'';
  $('bslot').value=has?LONG(d)+' (به وقتِ '+TZ+')':'';$('bslotiso').value=has?d.toISOString():'';
  $('bslothome').value=has?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:HOME_TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d):'';
- const s=$('bsum');s.textContent=has?LONG(d):'هنوز انتخاب نشده';s.classList.toggle('emp',!has);
- $('bpickt').textContent=has?LONG(d):'';pk.hidden=!has;if(ST==='ok')sl.hidden=has||!avail().length;
- if(has){fix(pk);sl.querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.iso===d.toISOString())));}
- if(user){$('bpickc').focus({preventScroll:true});const h=$('bkh2').getBoundingClientRect();if(h.top>innerHeight*.7)$('bkh2').scrollIntoView({behavior:'smooth',block:'start'});}}
-$('bpickc').addEventListener('click',()=>{pk.hidden=true;sl.hidden=false;(sl.querySelector('[aria-pressed=true]')||sl.querySelector('[data-iso]')||sl).focus();});
+ pk.textContent=short;pk.hidden=!has;if(has)fix(pk);}
 
 /* ── کشور و منطقهٔ زمانی: از دستگاهِ مراجع؛ «تغییر» برای اصلاح ── */
 const cS=$('bco'),zS=$('btz'),zP=$('btzp'),zB=$('btzc');
@@ -1330,18 +1296,12 @@ function setCountry(cc){CC=cc;$('bcov').value=TZC[cc]?TZC[cc][0]:'';cS.value=cc;
  zS.value=String(i);setZone(L[i].zs.includes(LOC)?LOC:L[i].z);}
 function setZone(z){TZ=z;DAY='';const o=off(z).t;$('btzv').value=CC?TZC[CC][0]+' — '+z+' ('+o+')':'';
  const l=$('btzl');l.textContent='';l.append(CC?TZC[CC][0]+' ':'دستگاهِ شما ');const b=document.createElement('bdi');b.dir='ltr';b.textContent='('+o+')';l.append(b);
- fee();paint();if(PICK)setPick(PICK);}
+ paint();if(PICK)setPick(PICK);}
 cS.addEventListener('change',()=>{setCountry(cS.value);fix(cS);});
 zS.addEventListener('change',()=>{const x=zS._L[+zS.value];setZone(x.zs.includes(LOC)?LOC:x.z);});
 zB.addEventListener('click',()=>{const o=zP.hidden;zP.hidden=!o;zB.setAttribute('aria-expanded',String(o));zB.textContent=o?'بستن':'تغییر';if(o)cS.focus();});
 function detect(){let cc='';for(const k in TZC){if(TZC[k][1].some(x=>x[0]===LOC)){cc=k;break}}setCountry(cc);if(!cc){zP.hidden=false;zB.hidden=true;}}
 
-/* ── هزینه ── */
-const stu=$('bstu');
-function fee(){const v=$('bfv'),hv=$('bfeev');if(!CC){v.textContent='پس از انتخابِ کشور';v.classList.add('emp');hv.value='';return;}
- const ir=CC==='IR',full=ir?'۱ میلیون و ۶۰۰ هزار تومان':'۵۰ دلار',st=ir?'۱ میلیون و ۳۰۰ هزار تومان':'۴۰ دلار';v.classList.remove('emp');v.textContent='';
- if(stu.checked){const s=document.createElement('s');s.textContent=full;v.append(s,' '+st);}else v.textContent=full;hv.value=stu.checked?st+' (دانشجو)':full;}
-stu.addEventListener('change',fee);
 
 /* ── تاریخ تولد: یک فیلد با تقویمِ انتخابی (شمسی/میلادی)؛ اول سال، بعد ماه، بعد روز ── */
 const DOB=(()=>{const fld=$('bdi'),val=fld.querySelector('.dpv'),pp=$('bdp'),G=pp.querySelector('.dpg'),T=pp.querySelector('.dpt'),bk=pp.querySelector('.dpb'),bkl=pp.querySelector('.dpbl'),CB=[...pp.querySelectorAll('.dpcal button')];
@@ -1391,8 +1351,8 @@ const nm=$('bnm'),jb=$('bjob'),em=$('bem'),ph=$('bph'),ag=$('bagr');ag.addEventL
 const norm=s=>s.replace(/\s+/g,' ').trim();
 function check(){const E=[],add=(el,m)=>E.push([el,m]);
  if(!CC)add(cS,'کشورِ محلِ زندگی را انتخاب کنید.');
- if(PICK&&+PICK<=Date.now()+LEAD_MS){setPick(null);paint();add(pk,'این زمان دیگر در دسترس نیست؛ زمانِ دیگری انتخاب کنید.');}
- else if(!PICK)add(pk,ST==='ok'&&avail().length?'یکی از زمان‌ها را انتخاب کنید.':'فعلاً زمانی برای انتخاب نیست.');
+ if(PICK&&+PICK<=Date.now()+LEAD_MS){setPick(null);clearPick();paint();add(pk,'این زمان دیگر در دسترس نیست؛ زمانِ دیگری انتخاب کنید.');}
+ else if(!PICK)add(pk,ST==='ok'&&avail().length?(sD.value?'ساعت را انتخاب کنید.':'روز و ساعت را انتخاب کنید.'):'فعلاً زمانی برای انتخاب نیست.');
  nm.value=norm(nm.value);if(!/^\S{2,}(\s\S+)+$/.test(nm.value))add(nm,'نام و نام خانوادگی را کامل بنویسید.');
  {const m=DOB.check();if(m)add($('bdi'),m);}
  jb.value=norm(jb.value);if(jb.value.length<2)add(jb,'شغل را بنویسید.');
@@ -1402,7 +1362,7 @@ function check(){const E=[],add=(el,m)=>E.push([el,m]);
  return E;}
 function showErr(E){E.forEach(([el,m])=>mark(el,m));const [el]=E[0];
  if(el===cS&&zP.hidden){zP.hidden=false;zB.setAttribute('aria-expanded','true');zB.textContent='بستن';}
- if(el===pk){pk.hidden=true;sl.hidden=!sl.children.length;const w=wrap(pk);w.scrollIntoView({behavior:'smooth',block:'center'});(sl.querySelector('[data-iso]')||w).focus({preventScroll:true});}
+ if(el===pk){wrap(pk).scrollIntoView({behavior:'smooth',block:'center'});(sl.hidden?wrap(pk):!sD.value?sD:sT).focus({preventScroll:true});}
  else{el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});}
  const b=$('berr');b.textContent=fa(E.length>1?E.length+' مورد کامل نیست؛ توضیحِ هر کدام کنارش آمده.':'یک مورد کامل نیست؛ توضیحش کنارش آمده.');b.hidden=false;}
 
@@ -1410,11 +1370,11 @@ function showErr(E){E.forEach(([el,m])=>mark(el,m));const [el]=E[0];
 const sb=f.querySelector('button[type=submit]');
 f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
  const E=check();if(E.length)return showErr(E);
- const data={};new FormData(f).forEach((v,k)=>{data[k]=v});const when=$('bsum').textContent,mail=em.value;
+ const data={};new FormData(f).forEach((v,k)=>{data[k]=v});const when=pk.textContent,mail=em.value;
  BUSY=true;sb.disabled=true;
  fetchT(SCRIPT_URL,{method:'POST',body:JSON.stringify(data)},20000).then(r=>r.json()).then(j=>{
   if(j&&j.ok){done(when,mail);return;}
-  if(j&&j.reason==='taken'){const gone=PICK;SL=(SL||[]).filter(d=>+d!==+gone);setPick(null);paint();load(true);showErr([[pk,'این زمان همین حالا رزرو شد؛ لطفاً زمانِ دیگری انتخاب کنید.']]);return;}
+  if(j&&j.reason==='taken'){const gone=PICK;SL=(SL||[]).filter(d=>+d!==+gone);setPick(null);clearPick();paint();load(true);showErr([[pk,'این زمان همین حالا رزرو شد؛ لطفاً زمانِ دیگری انتخاب کنید.']]);return;}
   throw 0;})
  .catch(()=>{const b=$('berr');b.textContent='ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «ثبت سؤال» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});

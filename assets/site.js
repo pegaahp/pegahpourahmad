@@ -240,7 +240,7 @@ function renderWr(){if(!document.getElementById('ed'))return;
  const hasT=TOP.length+WHO.length>0,hasK=TYPES.length>2,hasBar=hasK||hasT;
  document.getElementById('ed').innerHTML=`${hasBar?`<div class="wbar"><div class="wf2" role="group" aria-label="نوع">${hasK?TYPES.map((t,k)=>`<button type="button" data-f="${t[0]}" aria-pressed="${k===0}">${t[1]}<span>${FA(t[2])}</span></button>`).join(''):''}</div>
  ${hasT?`<div class="wtp"><button type="button" class="wtb" aria-expanded="false" aria-controls="wtl">موضوع</button><div class="wtl" id="wtl" hidden>${grp('موضوع','topics',TOP)}${grp('اندیشمند','who',WHO)}<button type="button" class="clr" data-clear>همهٔ موضوع‌ها</button></div></div>`:''}</div>`:''}
- <div class="wg${hasBar?'':' wg0'}">${ITEMS.map(tile).join('')}<p class="wnone" hidden>در این دسته هنوز چیزی نیست.</p></div>`;
+ <div class="wg ed${hasBar?'':' wg0'}">${ITEMS.map(tile).join('')}<p class="wnone" hidden>در این دسته هنوز چیزی نیست.</p></div>`;
  const T=[...document.querySelectorAll('.wg .t')];T.forEach((t,i)=>t.dataset.i=i);
  let F='all',K=null,V=null;
  /* layout: whatever is showing is laid out again so every row closes. The newest essay with a picture and every fifth picture take two columns; the last row stretches to fill */
@@ -398,7 +398,7 @@ function paint(){
  selDay(k,PICK?HM(PICK):'');}
 /* ساعت‌ها: اول ۳ تا؛ اگر آن روز بیشتر دارد، گزینهٔ «ساعت‌های بیشتر…» همه را نشان می‌دهد */
 let MORE=false;
-function fillTimes(ds,keep){sT.textContent='';const all=MORE||ds.length<=MAX_PER_DAY||ds.indexOf(keep)>=MAX_PER_DAY;
+function fillTimes(ds,keep){sT.textContent='';const all=MORE||ds.length<=MAX_PER_DAY;
  (all?ds:ds.slice(0,MAX_PER_DAY)).forEach(d=>sT.append(opt(d.toISOString(),HM(d))));
  if(!all)sT.append(opt('more','ساعت‌های بیشتر…'));if(keep)sT.value=keep.toISOString();renderTL();}
 /* فهرستِ ساعت: فهرستِ بازشوی خودِ سایت؛ «ساعت‌های بیشتر…» همان‌جا بقیهٔ ساعت‌ها را اضافه می‌کند و فهرست باز می‌ماند */
@@ -417,7 +417,8 @@ tL.addEventListener('keydown',e=>{const it=[...tL.children],i=it.indexOf(documen
 document.addEventListener('click',e=>{if(!tL.hidden&&!e.composedPath().some(n=>n===tL||n===tB))tOpen(false);});
 function selDay(k,ch){if(k!==DAYK)MORE=false;DAYK=k;const ds=DAYS.get(k)||[];
  dayL.textContent=ds.length?WDN(ds[0])+' '+DM(ds[0]):'';
- const keep=ds.find(d=>HM(d)===ch)||ds[0];fillTimes(ds,keep);if(keep)setPick(keep);
+ /* روزِ تازه همیشه با ۳ ساعتِ اول باز می‌شود؛ ساعتِ روزِ قبل فقط اگر جزوِ همین ۳ تا باشد نگه داشته می‌شود */
+ const i=ds.findIndex(d=>HM(d)===ch),keep=i>=0&&(i<MAX_PER_DAY||MORE)?ds[i]:ds[0];fillTimes(ds,keep);if(keep)setPick(keep);
  drawCal();}
 /* تقویم فقط همان بازهٔ قابلِ رزرو را نشان می‌دهد (هفته‌های شنبه تا جمعه)؛ روزِ دارای زمان انتخاب‌شدنی است و بقیه کم‌رنگ و غیرفعال */
 /* تقویم فقط همان دو هفتهٔ قابلِ رزرو را نشان می‌دهد (دو ردیف، از روزِ اولِ بازه)؛ روزِ دارای زمان انتخاب‌شدنی است و بقیه کم‌رنگ و غیرفعال */

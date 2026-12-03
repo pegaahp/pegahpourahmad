@@ -747,6 +747,7 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .ntb{position:absolute;left:12px;top:15px;width:14px;height:14px;padding:0;border:0;border-radius:0;background:none;cursor:pointer;display:grid;place-items:center}
 #bm .ntb svg{width:14px;height:14px;fill:none;stroke:var(--blue);stroke-width:1.5;transition:transform .18s ease}
 #bm .tw.open .ntb svg{transform:rotate(45deg)}
+#bm .fin{margin:0;font-size:13.5px;line-height:1.8;color:var(--blue)}
 #bm .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:4px}
 #bm button[type=submit]{font-family:"EpsB";font-size:15px;height:44px;padding:0 30px;border:0;border-radius:0;background:var(--blue);color:#fff;cursor:pointer}
 #bm button[type=submit]:hover{background:var(--blue2)}
@@ -790,4 +791,16 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
  #bm .cal-p{padding:16px 12px 14px}#bm .dpp{right:auto;left:0}#bm .bk-ok{margin-top:24px;padding:22px 18px}}
 
 /* پستِ اینستاگرام: قابِ عمودیِ پست از بالا دیده شود تا نوشتهٔ رویش نبرد */
-#writings .wg>.t[data-type=post] .im img{object-position:50% 0!important}
+/* عنوانِ «نوشته‌ها» و «دربارهٔ من» دیده نمی‌شود، ولی جایش در صفحه می‌ماند */
+.pt.hid{visibility:hidden}
+/* پستِ اینستاگرام در «نوشته‌ها»: بی‌نوشته، در اندازهٔ خودِ پست، با ورق زدن */
+#writings .wg>.t.igpost{padding:0!important;background:none!important;box-shadow:none!important;border:0!important;align-self:start;display:block;width:auto;height:auto}
+#writings .igc{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;background:#EEF0F6}
+#writings .igs{direction:ltr;display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#writings .igs::-webkit-scrollbar{display:none}
+#writings .igs img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:pointer;display:block;-webkit-user-select:none;user-select:none}
+#writings .igb{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:rgba(251,250,246,.9);color:var(--blue);cursor:pointer}
+#writings .igb[hidden]{display:none}
+#writings .igb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#writings .igp{left:12px}#writings .ign{right:12px}
+#writings .igb:hover{background:#fff}

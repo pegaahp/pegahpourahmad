@@ -5,7 +5,7 @@ function dirty(f){return [...f.querySelectorAll('input:not([type=hidden]):not([n
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name=viewport]');v&&v.setAttribute('content',v.getAttribute('content')+', maximum-scale=1');}
 ;
 /* posts: each one is an Instagram post (cover image, title, first line, link). Later this list is filled from Instagram. */
-const POSTS=[{"id":"ig1","title":"چه چیزی ما را از حرکت به‌سوی آنچه می‌خواهیم بازمی‌دارد؟","excerpt":"گاهی آن‌قدر درگیرِ تصور کردن، پیش‌بینی کردن و اندیشیدن به آنچه می‌خواهیم تجربه کنیم می‌شویم که زندگی، بیش از آنکه در جهان اتفاق بیفتد، در ذهنمان می‌گذرد.","url":"https://www.instagram.com/p/DgfNtINjZHySYffXNpXt3gnWCH7S8GVaWPhGlI0/","image":"/assets/ig/DgfNtINjZHy.webp","date":"2026-12-03T13:15:00Z"}];   /* پست‌های اینستاگرام: title, excerpt, url, image, (topics, who) */
+const POSTS=[{"id":"ig1","title":"چه چیزی ما را از حرکت به‌سوی آنچه می‌خواهیم بازمی‌دارد؟","excerpt":"گاهی آن‌قدر درگیرِ تصور کردن، پیش‌بینی کردن و اندیشیدن به آنچه می‌خواهیم تجربه کنیم می‌شویم که زندگی، بیش از آنکه در جهان اتفاق بیفتد، در ذهنمان می‌گذرد.","url":"https://www.instagram.com/p/DgfNtINjZHySYffXNpXt3gnWCH7S8GVaWPhGlI0/","image":"/assets/ig/DgfNtINjZHy-1.webp","slides":["/assets/ig/DgfNtINjZHy-1.webp","/assets/ig/DgfNtINjZHy-2.webp","/assets/ig/DgfNtINjZHy-3.webp","/assets/ig/DgfNtINjZHy-4.webp"],"date":"2026-12-03T13:15:00Z"}];   /* پست‌های اینستاگرام: title, excerpt, url, image, (topics, who) */
 const ESSAYS=[
   {
     "id": "e5",
@@ -210,7 +210,7 @@ function renderList(el,LIST){document.getElementById(el).innerHTML=LIST.map((q,i
  ${q.excerpt?`<p>${q.excerpt}</p>`:''}</article>`}).join('');}
 
 const PUBX={};
-const ITEMS0=ESSAYS.map(q=>Object.assign({type:'essay'},q)).concat(POSTS.map(p=>({type:'post',id:p.id,title:p.title,lead:p.excerpt||'',url:p.url,img:p.image,date:p.date,topics:p.topics,who:p.who})));
+const ITEMS0=ESSAYS.map(q=>Object.assign({type:'essay'},q)).concat(POSTS.map(p=>({type:'post',id:p.id,title:p.title,lead:p.excerpt||'',url:p.url,img:p.image,slides:p.slides||[p.image],date:p.date,topics:p.topics,who:p.who})));
 /* the date of each piece: the date given, or else read from its Instagram link (the post's own date). Used for order; shown only for published pieces */
 function igDate(u){const m=/instagram\.com\/(?:p|reel)\/([\w-]+)/.exec(u||'');if(!m)return 0;const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';let n=0n;for(const c of m[1])n=n*64n+BigInt(A.indexOf(c));return Number(n>>23n)+1314220021721;}
 const TS=q=>q.date?Date.parse(q.date):igDate(q.ig||q.url);
@@ -229,7 +229,8 @@ function renderWr(){if(!document.getElementById('ed'))return;
  const tile=q=>{
   if(q.type==='pub'){const d=q.ts?FAMON(q.ts):'';return `<article class="t" data-type="pub"><div class="tx"><div class="th"><span class="lb">${q.label}</span><h3>${q.title}</h3><p class="ps">${q.pub||''}${d?`<span class="pd">${d}</span>`:''}</p></div><div class="tb">${q.lead?`<p class="ld nt">${q.lead}</p>`:''}<p class="ct" dir="ltr">${q.cite}</p></div></div><div class="lk">${q.web?`<a href="${q.web}" target="_blank" rel="noopener">دیدن در سایت</a>`:''}${q.ig?`<a href="${q.ig}" target="_blank" rel="noopener">${IG}دیدن در اینستاگرام</a>`:''}</div></article>`;}
   const im=q.img?`<span class="im"><img src="${q.img}" alt=""></span>`:'';
-  if(q.type==='post')return `<a class="t" data-type="post" href="${q.url}" target="_blank" rel="noopener">${im}<span class="tx"><span class="lb">اینستاگرام</span><h3>${q.title}</h3><span class="ld">${q.lead}</span><span class="go">دیدن در اینستاگرام</span></span></a>`;
+  /* پستِ اینستاگرام: فقط خودِ اسلایدها، در اندازهٔ خودشان؛ ورق زدن همین‌جا. کلیک روی اسلایدِ آخر ← صفحهٔ رزرو؛ روی بقیه ← خودِ پست در اینستاگرام */
+  if(q.type==='post'){const n=q.slides.length;return `<article class="t igpost" data-type="post" aria-label="پست اینستاگرام: ${q.title}"><div class="igc" data-url="${q.url}"><div class="igs">${q.slides.map((u,i)=>`<img src="${u}" alt="اسلایدِ ${FA(i+1)} از ${FA(n)}${i===0?'؛ '+q.lead:''}" ${i?'loading="lazy" ':''}draggable="false">`).join('')}</div>${n>1?`<button type="button" class="igb igp" aria-label="اسلایدِ قبل" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="igb ign" aria-label="اسلایدِ بعد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:''}</div></article>`;}
   return `<a class="t" data-type="essay" href="#writings/${q.slug||q.id}">${im}<span class="tx"><span class="lb">${q.label}</span><h3>${q.title}</h3>${q.sub?`<span class="sb">${q.sub}</span>`:''}${q.cite?`<span class="ct" dir="ltr">${q.cite}</span>`:''}<span class="ld">${q.q||q.lead}</span><span class="go">خواندن</span></span></a>`;};
  const grp=(name,key,list)=>list.length?`<h2>${name}</h2>${list.map(v=>`<button type="button" data-k="${key}" data-v="${v[0]}" aria-pressed="false">${v[0]}<span>${FA(v[1])}</span></button>`).join('')}`:'';
  const hasT=TOP.length+WHO.length>0,hasK=TYPES.length>2,hasBar=hasK||hasT;
@@ -259,6 +260,11 @@ function renderWr(){if(!document.getElementById('ed'))return;
    tl.hidden=true;tb.setAttribute('aria-expanded','false');apply();}));}
  addEventListener('resize',layout);apply();}
 renderWr();
+document.querySelectorAll('#writings .igc').forEach(c=>{const s=c.querySelector('.igs'),im=[...s.children],n=im.length,p=c.querySelector('.igp'),x=c.querySelector('.ign');
+ const at=()=>s.clientWidth?Math.round(s.scrollLeft/s.clientWidth):0;const go=k=>s.scrollTo({left:Math.max(0,Math.min(n-1,k))*s.clientWidth,behavior:'smooth'});
+ const upd=()=>{const k=at();if(p)p.hidden=k<=0;if(x)x.hidden=k>=n-1;};s.addEventListener('scroll',upd,{passive:true});upd();
+ p&&p.addEventListener('click',()=>go(at()-1));x&&x.addEventListener('click',()=>go(at()+1));
+ s.addEventListener('click',()=>{if(at()>=n-1)location.href='/reserve';else window.open(c.dataset.url,'_blank','noopener');});});
 /* 2.67: ترجمه‌ها عکس ندارند؛ جلدِ تایپوگرافیک با نامِ اصلیِ اثر روی آبی یا اُخراییِ برند */
 document.querySelectorAll('#writings .wg>article.t').forEach((a,k)=>{if(a.querySelector('.im'))return;const ct=a.querySelector('.ct');if(!ct)return;const ti=ct.querySelector('i');const by=ct.textContent.replace(ti?ti.textContent:'','').replace(/[.\s]+$/,'').trim();const s=document.createElement('span');s.className='im tcvw';s.setAttribute('aria-hidden','true');s.innerHTML='<span class="tcv'+(k%2?' o':'')+'"><i></i><small></small></span>';s.querySelector('i').textContent=ti?ti.textContent:'';s.querySelector('small').textContent=by;a.prepend(s);});
 if(POSTS.concat(PUBLISHED).some(q=>q.kind==='embed')){const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc);}
@@ -314,6 +320,11 @@ c.addEventListener('input',()=>c.setCustomValidity(''));c.addEventListener('inva
 const em=document.getElementById('qem');
 if(em){const ce=()=>{em.value=em.value.trim();em.setCustomValidity(!em.value?'لطفاً «ایمیل» را پر کنید.':((em.validity.patternMismatch||em.validity.typeMismatch)?'نشانیِ ایمیل درست نیست.':''))};em.addEventListener('input',()=>em.setCustomValidity(''));em.addEventListener('invalid',ce);}})();
 ;
+/* صفحه‌های دیگر: در وقتِ بیکاریِ مرورگر، زمان‌های رزرو از پیش گرفته و نگه داشته می‌شوند تا صفحهٔ رزرو فوراً باز شود */
+(function(){if(document.body.dataset.page==='reserve')return;let c=null;try{c=JSON.parse(localStorage.getItem('pp_slots')||'null');}catch(e){return}
+ if(c&&Date.now()-c.t<10*60e3)return;const go=()=>fetchT("https://script.google.com/macros/s/AKfycbwnD0VtCaNT4zQyTtXyxfswhReCAKc6MyWBjhZYvqRfE-AIbM2_9eOU9B8NgdHoyqmP/exec?a=slots",{},15000).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok)try{localStorage.setItem('pp_slots',JSON.stringify({t:Date.now(),s:j.slots||[]}));}catch(e){}}).catch(()=>{});
+ (window.requestIdleCallback||(f=>setTimeout(f,1500)))(go,{timeout:4000});})();
+;
 /* 3.1 رزرو جلسه — تقویم (راست): روز و ساعت؛ فرم (چپ): مشخصات. زمان‌های خالی از اسکریپتِ گوگل (SCRIPT_URL) خوانده و فرم به همان فرستاده می‌شود. نامِ فیلدها همان قبلی است. */
 (function(){
 const f=document.getElementById('bf'),box=document.getElementById('bm');if(!f||!box)return;
@@ -347,9 +358,20 @@ const LONG=d=>WDN(d)+' '+DAT(d)+'، ساعت '+HM(d);
 function off(z){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:z,timeZoneName:'longOffset'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName').value;const m=(p.replace('GMT','')||'+00:00').match(/^([+-])(\d{2}):?(\d{2})?$/);if(!m)return {t:'UTC',n:0};return {t:'UTC'+m[1]+parseInt(m[2])+(m[3]&&m[3]!=='00'?':'+m[3]:''),n:(m[1]==='-'?-1:1)*(parseInt(m[2])*60+parseInt(m[3]||0))};}catch(e){return {t:'',n:0}}}
 
 /* ── زمان‌های قابلِ رزرو ── */
-function load(force){if(ST==='load'||(ST==='ok'&&!force))return;ST='load';paint();
+/* سرعت: درخواستِ زمان‌ها از همان بالای صفحه (window.__SL) شروع می‌شود؛ آخرین فهرستِ گرفته‌شده هم در مرورگر می‌ماند
+   و تا رسیدنِ فهرستِ تازه همان نشان داده می‌شود. زمانی که در این فاصله رزرو شده باشد، موقعِ ثبت با «taken» رد می‌شود. */
+const SK='pp_slots',SMAX=12*3600e3;
+const cGet=()=>{try{const c=JSON.parse(localStorage.getItem(SK)||'null');return c&&Date.now()-c.t<SMAX&&Array.isArray(c.s)?c.s:null;}catch(e){return null}};
+const cSet=s=>{try{s?localStorage.setItem(SK,JSON.stringify({t:Date.now(),s})):localStorage.removeItem(SK);}catch(e){}};
+const toD=a=>(a||[]).map(x=>new Date(x)).filter(d=>!isNaN(d));
+let LOADING=false,STALE=false;
+function load(force){if(LOADING||(ST==='ok'&&!force&&!STALE))return;LOADING=true;
+ if(ST!=='ok'){const c=cGet();if(c){SL=toD(c);ST='ok';STALE=true;}else ST='load';}paint();
  const get=n=>fetchT(SCRIPT_URL+'?a=slots'+(n?'&r='+n:''),{},15000).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!j||!j.ok)throw 0;return j});
- get(0).catch(()=>get(1)).then(j=>{SL=(j.slots||[]).map(x=>new Date(x)).filter(d=>!isNaN(d));ST='ok';}).catch(()=>{SL=[];ST='err';}).finally(paint);}
+ const pre=!force&&window.__SL;window.__SL=null;
+ (pre?pre.then(j=>{if(!j||!j.ok)throw 0;return j}):Promise.reject()).catch(()=>get(0)).catch(()=>get(1))
+  .then(j=>{SL=toD(j.slots);ST='ok';STALE=false;cSet(j.slots||[]);}).catch(()=>{if(ST!=='ok'){SL=[];ST='err';}})
+  .finally(()=>{LOADING=false;paint();});}
 function avail(){const a=Date.now()+LEAD_MS,b=Date.now()+AHEAD_MS,L=(SL||[]).filter(d=>d>a&&d<=b).sort((x,y)=>x-y);
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:HOME_TZ,year:'numeric',month:'2-digit',day:'2-digit'}),wk=new Intl.DateTimeFormat('en-US',{timeZone:HOME_TZ,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const nd={},nw={};return L.filter(d=>{const k=day.format(d);return (nd[k]=(nd[k]||0)+1)<=MAX_PER_DAY;}).filter(d=>{const k=wk.format(d);return (nw[k]=(nw[k]||0)+1)<=PER_SLOT;});}
@@ -505,7 +527,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelecto
   throw 0;})
  .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در تقویم نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «برای ثبت سؤال کلیک کنید» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});
-function done(when,mail){const ok=$('bok');$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;ST='idle';}
+function done(when,mail){cSet(null);const ok=$('bok');$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;ST='idle';}
 function reset(){f.reset();DOB.reset();setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
  zW.hidden=true;zB.textContent='تغییر';zB.setAttribute('aria-expanded','false');detect();$('bok').hidden=true;f.hidden=false;}
 

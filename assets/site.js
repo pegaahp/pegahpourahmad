@@ -217,7 +217,7 @@ const TS=q=>q.date?Date.parse(q.date):igDate(q.ig||q.url);
 const FAMON=t=>{try{const d=new Date(t),f=o=>new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext',o).format(d);return f({month:'long'})+' '+f({year:'numeric'}).replace(/[^۰-۹]/g,'');}catch(e){return ''}};
 const PUBS=PUBLISHED.map(p=>Object.assign({type:'pub',lead:p.note},p,PUBX[p.title]||{}));
 /* Instagram is switched off for now: set SHOW_IG to true to bring the posts back */
-const SHOW_IG=false;
+const SHOW_IG=true;
 const ITEMS=ITEMS0.filter(q=>SHOW_IG||q.type!=='post').concat(PUBS).map(q=>Object.assign(q,{ts:TS(q)})).sort((a,b)=>b.ts-a.ts)   /* 2.69: فقط تاریخِ انتشار، جدیدترین بالا */   /* 2.66: pin: با تاریخِ قدیمی‌تر هم اول می‌آید */;
 
 function renderWr(){if(!document.getElementById('ed'))return;
@@ -229,7 +229,7 @@ function renderWr(){if(!document.getElementById('ed'))return;
  const tile=q=>{
   if(q.type==='pub'){const d=q.ts?FAMON(q.ts):'';return `<article class="t" data-type="pub"><div class="tx"><div class="th"><span class="lb">${q.label}</span><h3>${q.title}</h3><p class="ps">${q.pub||''}${d?`<span class="pd">${d}</span>`:''}</p></div><div class="tb">${q.lead?`<p class="ld nt">${q.lead}</p>`:''}<p class="ct" dir="ltr">${q.cite}</p></div></div><div class="lk">${q.web?`<a href="${q.web}" target="_blank" rel="noopener">دیدن در سایت</a>`:''}${q.ig?`<a href="${q.ig}" target="_blank" rel="noopener">${IG}دیدن در اینستاگرام</a>`:''}</div></article>`;}
   const im=q.img?`<span class="im"><img src="${q.img}" alt=""></span>`:'';
-  if(q.type==='post')return `<a class="t" data-type="post" href="${q.url}" target="_blank" rel="noopener">${im}<span class="tx"><span class="lb">پست اینستاگرام</span><h3>${q.title}</h3><span class="ld">${q.lead}</span><span class="go">دیدن در اینستاگرام</span></span></a>`;
+  if(q.type==='post')return `<a class="t" data-type="post" href="${q.url}" target="_blank" rel="noopener">${im}<span class="tx"><span class="lb">اینستاگرام</span><h3>${q.title}</h3><span class="ld">${q.lead}</span><span class="go">دیدن در اینستاگرام</span></span></a>`;
   return `<a class="t" data-type="essay" href="#writings/${q.slug||q.id}">${im}<span class="tx"><span class="lb">${q.label}</span><h3>${q.title}</h3>${q.sub?`<span class="sb">${q.sub}</span>`:''}${q.cite?`<span class="ct" dir="ltr">${q.cite}</span>`:''}<span class="ld">${q.q||q.lead}</span><span class="go">خواندن</span></span></a>`;};
  const grp=(name,key,list)=>list.length?`<h2>${name}</h2>${list.map(v=>`<button type="button" data-k="${key}" data-v="${v[0]}" aria-pressed="false">${v[0]}<span>${FA(v[1])}</span></button>`).join('')}`:'';
  const hasT=TOP.length+WHO.length>0,hasK=TYPES.length>2,hasBar=hasK||hasT;

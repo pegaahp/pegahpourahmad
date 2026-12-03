@@ -220,7 +220,7 @@ const PUBS=PUBLISHED.map(p=>Object.assign({type:'pub',lead:p.note},p,PUBX[p.titl
 const SHOW_IG=true;
 const ITEMS=ITEMS0.filter(q=>SHOW_IG||q.type!=='post').concat(PUBS).map(q=>Object.assign(q,{ts:TS(q)})).sort((a,b)=>b.ts-a.ts)   /* 2.69: فقط تاریخِ انتشار، جدیدترین بالا */   /* 2.66: pin: با تاریخِ قدیمی‌تر هم اول می‌آید */;
 /* جای دستی (به‌جای ترتیبِ تاریخ): after = درست بعد از آن نوشته، before = درست پیش از آن */
-const PLACE={'زنانگی به‌مثابهٔ نقاب':{before:'وفاداری در ترجمه'}};
+const PLACE={'زنانگی به‌مثابهٔ نقاب':{after:'وفاداری در ترجمه'}};
 ITEMS.filter(q=>q.after||q.before||PLACE[q.title]).forEach(q=>{const r=Object.assign({after:q.after,before:q.before},PLACE[q.title]),i=ITEMS.indexOf(q);ITEMS.splice(i,1);
  const k=ITEMS.findIndex(x=>x.title===(r.after||r.before));ITEMS.splice(k<0?i:(r.after?k+1:k),0,q);});
 

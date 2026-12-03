@@ -219,8 +219,10 @@ const PUBS=PUBLISHED.map(p=>Object.assign({type:'pub',lead:p.note},p,PUBX[p.titl
 /* Instagram is switched off for now: set SHOW_IG to true to bring the posts back */
 const SHOW_IG=true;
 const ITEMS=ITEMS0.filter(q=>SHOW_IG||q.type!=='post').concat(PUBS).map(q=>Object.assign(q,{ts:TS(q)})).sort((a,b)=>b.ts-a.ts)   /* 2.69: فقط تاریخِ انتشار، جدیدترین بالا */   /* 2.66: pin: با تاریخِ قدیمی‌تر هم اول می‌آید */;
-/* جای دستی: موردی که after دارد درست بعد از همان نوشته می‌آید (به‌جای ترتیبِ تاریخ) */
-ITEMS.filter(q=>q.after).forEach(q=>{const i=ITEMS.indexOf(q);ITEMS.splice(i,1);const k=ITEMS.findIndex(x=>x.title===q.after);ITEMS.splice(k<0?i:k+1,0,q);});
+/* جای دستی (به‌جای ترتیبِ تاریخ): after = درست بعد از آن نوشته، before = درست پیش از آن */
+const PLACE={'زنانگی به‌مثابهٔ نقاب':{before:'وفاداری در ترجمه'}};
+ITEMS.filter(q=>q.after||q.before||PLACE[q.title]).forEach(q=>{const r=Object.assign({after:q.after,before:q.before},PLACE[q.title]),i=ITEMS.indexOf(q);ITEMS.splice(i,1);
+ const k=ITEMS.findIndex(x=>x.title===(r.after||r.before));ITEMS.splice(k<0?i:(r.after?k+1:k),0,q);});
 
 function renderWr(){if(!document.getElementById('ed'))return;
  const cnt=f=>ITEMS.filter(f).length;
@@ -334,7 +336,7 @@ const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwnD0VtCaNT4zQyTtXyxfs
 const HOME_TZ="Europe/Berlin";
 const LEAD_MS=48*3600e3;   /* کمتر از ۴۸ ساعت مانده: نشان داده و پذیرفته نمی‌شود */
 const WIN_DAYS=14;         /* فقط دو هفته قابلِ رزرو است: از روزی که ۴۸ ساعت بعد می‌افتد، ۱۴ روز */
-const MAX_PER_DAY=3;       /* در هر روز (به وقتِ HOME_TZ) حداکثر ۳ زمان، به ترتیبِ ساعت */
+const MAX_PER_DAY=3;       /* هر روز اول ۳ ساعت نشان داده می‌شود؛ بقیه با «ساعت‌های بیشتر…» */
 const OK_FROM=8*60,OK_TO=21*60+30;   /* بیرون از ۸ صبح تا ۹:۳۰ شب به وقتِ مراجع: کم‌رنگ */
 const $=id=>document.getElementById(id);
 const fa=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -374,9 +376,7 @@ function load(force){if(LOADING||(ST==='ok'&&!force&&!STALE))return;LOADING=true
   .then(j=>{SL=toD(j.slots);ST='ok';STALE=false;cSet(j.slots||[]);}).catch(()=>{if(ST!=='ok'){SL=[];ST='err';}})
   .finally(()=>{LOADING=false;paint();});}
 function winDays(){const s=new Date(DK(new Date(Date.now()+LEAD_MS))+'T12:00:00Z'),W=[];for(let i=0;i<WIN_DAYS;i++)W.push(new Date(+s+i*864e5).toISOString().slice(0,10));return W;}
-function avail(){const a=Date.now()+LEAD_MS,W=new Set(winDays()),L=(SL||[]).filter(d=>d>a&&W.has(DK(d))).sort((x,y)=>x-y);
- const day=new Intl.DateTimeFormat('en-CA',{timeZone:HOME_TZ,year:'numeric',month:'2-digit',day:'2-digit'});
- const nd={};return L.filter(d=>{const k=day.format(d);return (nd[k]=(nd[k]||0)+1)<=MAX_PER_DAY;});}
+function avail(){const a=Date.now()+LEAD_MS,W=new Set(winDays());return (SL||[]).filter(d=>d>a&&W.has(DK(d))).sort((x,y)=>x-y);}
 
 /* ── تقویم: روزهای دارای زمانِ خالی؛ پیش‌فرض نزدیک‌ترین روز و اولین ساعتش ── */
 const sl=$('slots'),stx=$('bnone'),pk=$('bpk'),sT=$('bst'),cg=$('bcg'),cm=$('bcm'),dayL=$('bday');
@@ -396,10 +396,14 @@ function paint(){
  stx.hidden=true;sl.hidden=false;
  const k=PICK?DK(PICK):(DAYS.has(DAYK)?DAYK:DAYS.keys().next().value);
  selDay(k,PICK?HM(PICK):'');}
-function selDay(k,ch){DAYK=k;const ds=DAYS.get(k)||[];
+/* ساعت‌ها: اول ۳ تا؛ اگر آن روز بیشتر دارد، گزینهٔ «ساعت‌های بیشتر…» همه را نشان می‌دهد */
+let MORE=false;
+function fillTimes(ds,keep){sT.textContent='';const all=MORE||ds.length<=MAX_PER_DAY||ds.indexOf(keep)>=MAX_PER_DAY;
+ (all?ds:ds.slice(0,MAX_PER_DAY)).forEach(d=>sT.append(opt(d.toISOString(),HM(d))));
+ if(!all)sT.append(opt('more','ساعت‌های بیشتر…'));if(keep)sT.value=keep.toISOString();}
+function selDay(k,ch){if(k!==DAYK)MORE=false;DAYK=k;const ds=DAYS.get(k)||[];
  dayL.textContent=ds.length?WDN(ds[0])+' '+DM(ds[0]):'';
- sT.textContent='';ds.forEach(d=>sT.append(opt(d.toISOString(),HM(d))));
- const keep=ds.find(d=>HM(d)===ch)||ds[0];if(keep){sT.value=keep.toISOString();setPick(keep);}
+ const keep=ds.find(d=>HM(d)===ch)||ds[0];fillTimes(ds,keep);if(keep)setPick(keep);
  drawCal();}
 /* تقویم فقط همان بازهٔ قابلِ رزرو را نشان می‌دهد (هفته‌های شنبه تا جمعه)؛ روزِ دارای زمان انتخاب‌شدنی است و بقیه کم‌رنگ و غیرفعال */
 /* تقویم فقط همان دو هفتهٔ قابلِ رزرو را نشان می‌دهد (دو ردیف، از روزِ اولِ بازه)؛ روزِ دارای زمان انتخاب‌شدنی است و بقیه کم‌رنگ و غیرفعال */
@@ -414,7 +418,8 @@ function drawCal(){
   if(DAYS.has(k)){b.className='av';b.setAttribute('aria-pressed',String(k===DAYK));b.onclick=()=>{selDay(k,PICK?HM(PICK):'');fix(pk);};}else b.disabled=true;
   cg.append(b);});}
 const opt=(v,x)=>{const o=document.createElement('option');o.value=v;o.textContent=x;return o;};
-sT.addEventListener('change',()=>{if(sT.value)setPick(new Date(sT.value));fix(pk);});
+sT.addEventListener('change',()=>{if(sT.value==='more'){MORE=true;const ds=DAYS.get(DAYK)||[];fillTimes(ds,ds[MAX_PER_DAY]);setPick(ds[MAX_PER_DAY]);try{sT.showPicker&&sT.showPicker();}catch(e){}fix(pk);return;}
+ if(sT.value)setPick(new Date(sT.value));fix(pk);});
 function setPick(d){PICK=d;const has=!!d;
  $('bslot').value=has?LONG(d)+' (به وقتِ '+TZ+')':'';$('bslotiso').value=has?d.toISOString():'';
  $('bslothome').value=has?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:HOME_TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d):'';}

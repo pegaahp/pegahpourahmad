@@ -367,22 +367,24 @@ function paint(){
  if(PICK&&!L.some(d=>+d===+PICK))setPick(null);
  if(!L.length){sl.hidden=true;pk.hidden=true;stx.hidden=false;stx.className='bk-st';stx.textContent='فعلاً زمانِ خالی‌ای نیست. اگر سؤالی دارید، از «ثبت سؤال» پیام بدهید.';return;}
  stx.hidden=true;sl.hidden=false;BY=new Map();
- L.forEach(d=>{const w=WK(d),h=HM(d);if(!BY.has(w))BY.set(w,new Map());const T=BY.get(w);T.has(h)?T.get(h).push(d):T.set(h,[d]);});
- const cw=PICK?WK(PICK):sD.value,ch=PICK?HM(PICK):sT.value;
+ /* روز ← تاریخ (پیش‌فرض: نزدیک‌ترین؛ یا هفتهٔ بعدش) ← ساعت */
+ L.forEach(d=>{const w=WK(d),k=DK(d);if(!BY.has(w))BY.set(w,new Map());const T=BY.get(w);T.has(k)?T.get(k).push(d):T.set(k,[d]);});
+ const cw=PICK?WK(PICK):sD.value,cf=PICK?DK(PICK):sF.value,ch=PICK?HM(PICK):(sT.value?HM(new Date(sT.value)):'');
  sD.textContent='';sD.append(opt('','انتخاب کنید',1));BY.forEach((T,w)=>sD.append(opt(w,WDN(T.values().next().value[0]))));
- sD.value=BY.has(cw)?cw:'';fillT(ch);}
-function fillT(ch){const T=BY.get(sD.value);sT.textContent='';
- if(!T){sT.disabled=true;sT.append(opt('','اول روز',1));sT.value='';return fillF();}
- const hs=[...T.keys()].sort((x,y)=>MIN(T.get(x)[0])-MIN(T.get(y)[0]));sT.disabled=false;sT.append(opt('','انتخاب کنید',1));hs.forEach(h=>sT.append(opt(h,h)));
- sT.value=T.has(ch)?ch:(hs.length===1?hs[0]:'');fillF();}
-function fillF(){const T=BY.get(sD.value),ds=T&&T.get(sT.value);sF.textContent='';
- if(!ds){sF.disabled=true;sF.append(opt('','اول ساعت',1));sF.value='';if(PICK)setPick(null);return;}
- sF.disabled=false;ds.forEach(d=>sF.append(opt(d.toISOString(),DM(d))));
- sF.value=PICK&&ds.some(d=>+d===+PICK)?PICK.toISOString():ds[0].toISOString();setPick(new Date(sF.value));}
-sD.addEventListener('change',()=>{fillT('');fix(pk);});
-sT.addEventListener('change',()=>{fillF();fix(pk);});
-sF.addEventListener('change',()=>setPick(new Date(sF.value)));
-function clearPick(){sD.value='';fillT('');}
+ sD.value=BY.has(cw)?cw:'';fillF(cf,ch);}
+function fillF(cf,ch){const T=BY.get(sD.value);sF.textContent='';
+ if(!T){sF.disabled=true;sF.append(opt('','اول روز',1));sF.value='';return fillT(ch);}
+ const ks=[...T.keys()].sort();sF.disabled=false;ks.forEach(k=>sF.append(opt(k,DM(T.get(k)[0]))));
+ sF.value=T.has(cf)?cf:ks[0];fillT(ch);}
+function fillT(ch){const T=BY.get(sD.value),ds=T&&T.get(sF.value);sT.textContent='';
+ if(!ds){sT.disabled=true;sT.append(opt('','اول روز',1));sT.value='';if(PICK)setPick(null);return;}
+ const hs=ds.slice().sort((x,y)=>x-y);sT.disabled=false;sT.append(opt('','انتخاب کنید',1));hs.forEach(d=>sT.append(opt(d.toISOString(),HM(d))));
+ const keep=hs.find(d=>HM(d)===ch)||(hs.length===1?hs[0]:null);sT.value=keep?keep.toISOString():'';
+ if(keep)setPick(keep);else if(PICK)setPick(null);}
+sD.addEventListener('change',()=>{fillF('','');fix(pk);});
+sF.addEventListener('change',()=>{fillT(sT.value?HM(new Date(sT.value)):'');fix(pk);});
+sT.addEventListener('change',()=>{if(sT.value)setPick(new Date(sT.value));fix(pk);});
+function clearPick(){sD.value='';fillF('','');}
 
 function setPick(d){PICK=d;const has=!!d,short=has?WDN(d)+' '+DM(d)+' ساعت '+HM(d):'';
  $('bslot').value=has?LONG(d)+' (به وقتِ '+TZ+')':'';$('bslotiso').value=has?d.toISOString():'';

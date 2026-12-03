@@ -791,8 +791,10 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
  #bm .cal-p{padding:16px 12px 14px}#bm .dpp{right:auto;left:0}#bm .bk-ok{margin-top:24px;padding:22px 18px}}
 
 /* پستِ اینستاگرام: قابِ عمودیِ پست از بالا دیده شود تا نوشتهٔ رویش نبرد */
-/* عنوانِ «نوشته‌ها» و «دربارهٔ من» دیده نمی‌شود، ولی جایش در صفحه می‌ماند */
-.pt.hid{visibility:hidden}
+/* «نوشته‌ها» و «دربارهٔ من» بی‌عنوان؛ محتوا با همان فاصلهٔ صفحهٔ رزرو از منو شروع می‌شود (۴۴، موبایل ۲۴) */
+.pt.hid{display:none}
+#writings .pt.hid+.pc,#about .pt.hid+.pc{margin-top:44px!important}
+@media (max-width:880px){#writings .pt.hid+.pc,#about .pt.hid+.pc{margin-top:24px!important}}
 /* پستِ اینستاگرام در «نوشته‌ها»: بی‌نوشته، در اندازهٔ خودِ پست، با ورق زدن */
 #writings .wg>.t.igpost{padding:0!important;background:none!important;box-shadow:none!important;border:0!important;align-self:start;display:block;width:auto;height:auto}
 #writings .igc{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;background:#EEF0F6}

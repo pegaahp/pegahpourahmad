@@ -5,7 +5,7 @@ function dirty(f){return [...f.querySelectorAll('input:not([type=hidden]):not([n
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name=viewport]');v&&v.setAttribute('content',v.getAttribute('content')+', maximum-scale=1');}
 ;
 /* posts: each one is an Instagram post (cover image, title, first line, link). Later this list is filled from Instagram. */
-const POSTS=[{"id":"ig1","title":"چه چیزی ما را از حرکت به‌سوی آنچه می‌خواهیم بازمی‌دارد؟","excerpt":"گاهی آن‌قدر درگیرِ تصور کردن، پیش‌بینی کردن و اندیشیدن به آنچه می‌خواهیم تجربه کنیم می‌شویم که زندگی، بیش از آنکه در جهان اتفاق بیفتد، در ذهنمان می‌گذرد.","url":"https://www.instagram.com/p/DgfNtINjZHySYffXNpXt3gnWCH7S8GVaWPhGlI0/","image":"/assets/ig/DgfNtINjZHy-1.webp","slides":["/assets/ig/DgfNtINjZHy-1.webp","/assets/ig/DgfNtINjZHy-2.webp","/assets/ig/DgfNtINjZHy-3.webp","/assets/ig/DgfNtINjZHy-4.webp"],"date":"2026-12-03T13:15:00Z"}];   /* پست‌های اینستاگرام: title, excerpt, url, image, (topics, who) */
+const POSTS=[{"id":"ig1","title":"چه چیزی ما را از حرکت به‌سوی آنچه می‌خواهیم بازمی‌دارد؟","excerpt":"گاهی آن‌قدر درگیرِ تصور کردن، پیش‌بینی کردن و اندیشیدن به آنچه می‌خواهیم تجربه کنیم می‌شویم که زندگی، بیش از آنکه در جهان اتفاق بیفتد، در ذهنمان می‌گذرد.","url":"https://www.instagram.com/p/DgfNtINjZHySYffXNpXt3gnWCH7S8GVaWPhGlI0/","image":"/assets/ig/DgfNtINjZHy-1.webp","slides":["/assets/ig/DgfNtINjZHy-1.webp","/assets/ig/DgfNtINjZHy-2.webp","/assets/ig/DgfNtINjZHy-3.webp","/assets/ig/DgfNtINjZHy-4.webp"],"date":"2026-12-03T13:15:00Z","after":"شروع کردن"}];   /* پست‌های اینستاگرام: title, excerpt, url, image, (topics, who) */
 const ESSAYS=[
   {
     "id": "e5",
@@ -210,7 +210,7 @@ function renderList(el,LIST){document.getElementById(el).innerHTML=LIST.map((q,i
  ${q.excerpt?`<p>${q.excerpt}</p>`:''}</article>`}).join('');}
 
 const PUBX={};
-const ITEMS0=ESSAYS.map(q=>Object.assign({type:'essay'},q)).concat(POSTS.map(p=>({type:'post',id:p.id,title:p.title,lead:p.excerpt||'',url:p.url,img:p.image,slides:p.slides||[p.image],date:p.date,topics:p.topics,who:p.who})));
+const ITEMS0=ESSAYS.map(q=>Object.assign({type:'essay'},q)).concat(POSTS.map(p=>({type:'post',id:p.id,title:p.title,lead:p.excerpt||'',url:p.url,img:p.image,slides:p.slides||[p.image],date:p.date,after:p.after,topics:p.topics,who:p.who})));
 /* the date of each piece: the date given, or else read from its Instagram link (the post's own date). Used for order; shown only for published pieces */
 function igDate(u){const m=/instagram\.com\/(?:p|reel)\/([\w-]+)/.exec(u||'');if(!m)return 0;const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';let n=0n;for(const c of m[1])n=n*64n+BigInt(A.indexOf(c));return Number(n>>23n)+1314220021721;}
 const TS=q=>q.date?Date.parse(q.date):igDate(q.ig||q.url);
@@ -219,6 +219,8 @@ const PUBS=PUBLISHED.map(p=>Object.assign({type:'pub',lead:p.note},p,PUBX[p.titl
 /* Instagram is switched off for now: set SHOW_IG to true to bring the posts back */
 const SHOW_IG=true;
 const ITEMS=ITEMS0.filter(q=>SHOW_IG||q.type!=='post').concat(PUBS).map(q=>Object.assign(q,{ts:TS(q)})).sort((a,b)=>b.ts-a.ts)   /* 2.69: فقط تاریخِ انتشار، جدیدترین بالا */   /* 2.66: pin: با تاریخِ قدیمی‌تر هم اول می‌آید */;
+/* جای دستی: موردی که after دارد درست بعد از همان نوشته می‌آید (به‌جای ترتیبِ تاریخ) */
+ITEMS.filter(q=>q.after).forEach(q=>{const i=ITEMS.indexOf(q);ITEMS.splice(i,1);const k=ITEMS.findIndex(x=>x.title===q.after);ITEMS.splice(k<0?i:k+1,0,q);});
 
 function renderWr(){if(!document.getElementById('ed'))return;
  const cnt=f=>ITEMS.filter(f).length;

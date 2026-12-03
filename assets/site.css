@@ -261,14 +261,14 @@ body{padding-top:0}
 @media (max-width:1100px){.pt.sr+main{margin-top:44px}}
 @media (max-width:720px){.pt.sr+main{margin-top:36px}}
 
-/* 2.7: on the phone, every page except home shows «رزرو وقت» in the menu as a plain item, like the others (on home the button under the name does this job) */
+/* 2.7 (دسامبر ۲۰۲۶): روی گوشی هم «رزرو جلسه» در منو کادرِ آبیِ کوچک است تا مثلِ صفحهٔ اصلی جلبِ توجه کند؛ صفحهٔ فعلی با خطِ زیرش */
 @media (max-width:720px){
- .page:not(#home) .hd nav a.bk{display:inline-block;margin-right:0;padding:14px 6px;background:none;color:var(--blue);border-bottom:2px solid transparent}
- .page:not(#home) .hd nav a.bk:hover{background:none;color:var(--blue2)}
- .page:not(#home) .hd nav a.bk[aria-current="page"]{border-bottom-color:var(--blue)}
- .page:not(#home) .hd nav a.bk[aria-current="page"]::after{display:none}
+ .page:not(#home) .hd nav a.bk{display:inline-block;margin:0 2px;padding:7px 10px;background:var(--blue);color:var(--paper);border-bottom:0;align-self:center}
+ .page:not(#home) .hd nav a.bk:hover{background:var(--blue2);color:var(--paper)}
+ .page:not(#home) .hd nav a.bk[aria-current="page"]{box-shadow:none}
+ .page:not(#home) .hd nav a.bk[aria-current="page"]::after{display:block;bottom:-10px}
 }
-@media (max-width:350px){.page:not(#home) .hd nav a.bk{padding:14px 4px}}
+@media (max-width:350px){.page:not(#home) .hd nav a.bk{padding:6px 7px}}
 /* 2.11: the menu on the home page sits exactly where it sits on the inner pages (it was 8 px lower on laptops, 4 px higher on tablets) */
 @media (min-width:721px){#home .sheet{padding-top:28px}}
 /* 2.12: loading — wherever something takes time, it shows.

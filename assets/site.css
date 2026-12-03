@@ -838,16 +838,15 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #writings .wg.ed{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:26px 20px!important}
 #writings .wg.ed>.t{aspect-ratio:3/4}
 @media (max-width:720px){
- #writings .wg.ed{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
- #writings .wg.ed .tcv i,#writings .wg.ed .tcv small{display:none!important}
- #writings .wg.ed>.t .tx{padding:60px 12px 12px!important}
- #writings .wg.ed>.t h3{font-size:15px!important}
- #writings .wg.ed>.t .sb{display:none!important}
- #writings .wg.ed>.t .lb{font-size:13px!important}
- #writings .wg.ed>article.t .lk{right:12px;bottom:10px;gap:12px;flex-direction:row;align-items:center}
- #writings .wg.ed>article.t .lk a{font-size:11.5px!important}
- #writings .wg.ed>article.t .ps{display:none!important}
- #writings .wg.ed>article.t:not(.igpost) .tx{padding-bottom:40px!important}
+ /* گوشی: یک کارت در هر ردیف، تمام‌عرض و ۴ به ۵ مثلِ پستِ اینستاگرام */
+ #writings .wg.ed{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ #writings .wg.ed>.t{aspect-ratio:4/5}
+ #writings .wg.ed>.t .tx{padding:110px 20px 20px!important}
+ #writings .wg.ed>.t h3{font-size:22px!important}
+ #writings .wg.ed>.t .sb{font-size:14.5px!important}
+ #writings .wg.ed>article.t .lk{right:20px;bottom:18px;gap:16px;flex-direction:row;align-items:center}
+ #writings .wg.ed>article.t .lk a{font-size:13px!important}
+ #writings .wg.ed>article.t:not(.igpost) .tx{padding-bottom:56px!important}
 }
 /* منوی بالای صفحه‌ها مثلِ صفحهٔ اصلی: پیوندها طوسی، فقط «رزرو جلسه» آبی؛ صفحهٔ فعلی کمی پررنگ‌تر با خطِ زیرش */
 .hd nav a{color:#8E919D;transition:color .2s}

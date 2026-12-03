@@ -400,7 +400,21 @@ function paint(){
 let MORE=false;
 function fillTimes(ds,keep){sT.textContent='';const all=MORE||ds.length<=MAX_PER_DAY||ds.indexOf(keep)>=MAX_PER_DAY;
  (all?ds:ds.slice(0,MAX_PER_DAY)).forEach(d=>sT.append(opt(d.toISOString(),HM(d))));
- if(!all)sT.append(opt('more','ساعت‌های بیشتر…'));if(keep)sT.value=keep.toISOString();}
+ if(!all)sT.append(opt('more','ساعت‌های بیشتر…'));if(keep)sT.value=keep.toISOString();renderTL();}
+/* فهرستِ ساعت: فهرستِ بازشوی خودِ سایت؛ «ساعت‌های بیشتر…» همان‌جا بقیهٔ ساعت‌ها را اضافه می‌کند و فهرست باز می‌ماند */
+const tB=$('btb'),tV=$('btv'),tL=$('btl');
+function renderTL(){tL.textContent='';[...sT.options].forEach(o=>{const li=document.createElement('li');li.dataset.v=o.value;li.textContent=o.textContent;li.tabIndex=-1;
+  if(o.value==='more')li.className='more';else{li.setAttribute('role','option');li.setAttribute('aria-selected',String(o.value===sT.value));}tL.append(li);});
+ const c=sT.options[sT.selectedIndex];tV.textContent=c&&c.value!=='more'?c.textContent:'';tB.disabled=!sT.options.length;}
+const tOpen=o=>{tL.hidden=!o;tB.setAttribute('aria-expanded',String(o));if(o)(tL.querySelector('[aria-selected=true]')||tL.firstChild).focus();};
+tB.addEventListener('click',()=>tOpen(tL.hidden));
+tL.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;
+ if(li.dataset.v==='more'){MORE=true;const n=tL.children.length-1;fillTimes(DAYS.get(DAYK)||[],PICK);tOpen(true);const nx=tL.children[n];if(nx)nx.focus();return;}
+ sT.value=li.dataset.v;setPick(new Date(li.dataset.v));renderTL();tOpen(false);tB.focus();fix(pk);});
+tL.addEventListener('keydown',e=>{const it=[...tL.children],i=it.indexOf(document.activeElement);
+ if(e.key==='ArrowDown'){e.preventDefault();(it[i+1]||it[0]).focus();}else if(e.key==='ArrowUp'){e.preventDefault();(it[i-1]||it[it.length-1]).focus();}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();document.activeElement.click();}else if(e.key==='Escape'){tOpen(false);tB.focus();}});
+document.addEventListener('click',e=>{if(!tL.hidden&&!e.composedPath().some(n=>n===tL||n===tB))tOpen(false);});
 function selDay(k,ch){if(k!==DAYK)MORE=false;DAYK=k;const ds=DAYS.get(k)||[];
  dayL.textContent=ds.length?WDN(ds[0])+' '+DM(ds[0]):'';
  const keep=ds.find(d=>HM(d)===ch)||ds[0];fillTimes(ds,keep);if(keep)setPick(keep);
@@ -418,8 +432,7 @@ function drawCal(){
   if(DAYS.has(k)){b.className='av';b.setAttribute('aria-pressed',String(k===DAYK));b.onclick=()=>{selDay(k,PICK?HM(PICK):'');fix(pk);};}else b.disabled=true;
   cg.append(b);});}
 const opt=(v,x)=>{const o=document.createElement('option');o.value=v;o.textContent=x;return o;};
-sT.addEventListener('change',()=>{if(sT.value==='more'){MORE=true;const ds=DAYS.get(DAYK)||[];fillTimes(ds,ds[MAX_PER_DAY]);setPick(ds[MAX_PER_DAY]);try{sT.showPicker&&sT.showPicker();}catch(e){}fix(pk);return;}
- if(sT.value)setPick(new Date(sT.value));fix(pk);});
+
 function setPick(d){PICK=d;const has=!!d;
  $('bslot').value=has?LONG(d)+' (به وقتِ '+TZ+')':'';$('bslotiso').value=has?d.toISOString():'';
  $('bslothome').value=has?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:HOME_TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d):'';}

@@ -314,8 +314,7 @@ c.addEventListener('input',()=>c.setCustomValidity(''));c.addEventListener('inva
 const em=document.getElementById('qem');
 if(em){const ce=()=>{em.value=em.value.trim();em.setCustomValidity(!em.value?'لطفاً «ایمیل» را پر کنید.':((em.validity.patternMismatch||em.validity.typeMismatch)?'نشانیِ ایمیل درست نیست.':''))};em.addEventListener('input',()=>em.setCustomValidity(''));em.addEventListener('invalid',ce);}})();
 ;
-/* 3.0 رزرو جلسه — بازنویسی: اول زمان (یک لمس)، بعد مشخصات، بعد ثبت.
-   زمان‌های خالی از اسکریپتِ گوگل (SCRIPT_URL) خوانده می‌شوند و فرم به همان فرستاده می‌شود. نامِ فیلدهای ارسالی همان قبلی است. */
+/* 3.1 رزرو جلسه — تقویم (راست): روز و ساعت؛ فرم (چپ): مشخصات. زمان‌های خالی از اسکریپتِ گوگل (SCRIPT_URL) خوانده و فرم به همان فرستاده می‌شود. نامِ فیلدها همان قبلی است. */
 (function(){
 const f=document.getElementById('bf'),box=document.getElementById('bm');if(!f||!box)return;
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwnD0VtCaNT4zQyTtXyxfswhReCAKc6MyWBjhZYvqRfE-AIbM2_9eOU9B8NgdHoyqmP/exec";
@@ -336,12 +335,12 @@ const PRI={US:'America/New_York',CA:'America/Toronto',RU:'Europe/Moscow',AU:'Aus
 let SL=null,ST='idle',TZ=LOC,CC='',PICK=null,BUSY=false,BY=new Map(),DAY='';
 
 /* ── زمان و تاریخ به وقتِ مراجع ── */
-const cal=()=>CC==='IR'?'fa-IR-u-ca-persian':'fa-IR-u-ca-gregory-nu-latn';
+const cal=()=>CC==='IR'?'fa-IR-u-ca-persian-nu-latn':'fa-IR-u-ca-gregory-nu-latn';
 const parts=(d,o,loc)=>{const r={};new Intl.DateTimeFormat(loc||cal(),Object.assign({timeZone:TZ},o)).formatToParts(d).forEach(x=>r[x.type]=x.value);return r;};
 const WDN=d=>new Intl.DateTimeFormat('fa-IR',{weekday:'long',timeZone:TZ}).format(d);
 const DM=d=>{const p=parts(d,{day:'numeric',month:'long'});return p.day+' '+p.month;};
 const DAT=d=>{const p=parts(d,{day:'numeric',month:'long',year:'numeric'});return p.day+' '+p.month+' '+p.year;};
-const HM=d=>new Intl.DateTimeFormat(CC==='IR'?'fa-IR':'fa-IR-u-nu-latn',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ}).format(d);
+const HM=d=>new Intl.DateTimeFormat('fa-IR-u-nu-latn',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ}).format(d);
 const MIN=d=>{const p=parts(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'},'en-US');return (+p.hour)*60+(+p.minute);};
 const DK=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const LONG=d=>WDN(d)+' '+DAT(d)+'، ساعت '+HM(d);
@@ -355,62 +354,71 @@ function avail(){const a=Date.now()+LEAD_MS,b=Date.now()+AHEAD_MS,L=(SL||[]).fil
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:HOME_TZ,year:'numeric',month:'2-digit',day:'2-digit'}),wk=new Intl.DateTimeFormat('en-US',{timeZone:HOME_TZ,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  const nd={},nw={};return L.filter(d=>{const k=day.format(d);return (nd[k]=(nd[k]||0)+1)<=MAX_PER_DAY;}).filter(d=>{const k=wk.format(d);return (nw[k]=(nw[k]||0)+1)<=PER_SLOT;});}
 
-const sl=$('slots'),stx=$('bnone'),pk=$('bpick'),sD=$('bsd'),sT=$('bst'),sF=$('bsf');
-/* روز ← ساعت ← تاریخِ شروع (پیش‌فرض: نزدیک‌ترین؛ یا هفتهٔ بعدش) */
-const WK=d=>parts(d,{weekday:'short'},'en-US').weekday;
-const opt=(v,x,ph)=>{const o=document.createElement('option');o.value=v;o.textContent=x;if(ph)o.disabled=true;return o;};
+/* ── تقویم: روزهای دارای زمانِ خالی؛ پیش‌فرض نزدیک‌ترین روز و اولین ساعتش ── */
+const sl=$('slots'),stx=$('bnone'),pk=$('bpk'),sT=$('bst'),cg=$('bcg'),cm=$('bcm'),cp=$('bcp'),cn=$('bcn'),dayL=$('bday');
+const CS=()=>CC==='IR'?'persian':'gregory';
+const UD=k=>new Date(k+'T12:00:00Z');                 /* کلیدِ روز ← ظهرِ همان روز به UTC، برای ساختنِ ماه */
+const UP=(d,o)=>{const r={};new Intl.DateTimeFormat('en-US-u-ca-'+CS()+'-nu-latn',Object.assign({timeZone:'UTC'},o)).formatToParts(d).forEach(x=>r[x.type]=x.value);return r;};
+const UK=d=>d.toISOString().slice(0,10);
+const MK=d=>{const p=UP(d,{year:'numeric',month:'numeric'});return p.year+'-'+p.month;};
+let DAYS=new Map(),DAYK='',VM=null;
 function paint(){
  if(ST!=='ok'){stx.hidden=false;stx.className='bk-st'+(ST==='err'?' err':' ld');
   if(ST==='err'){stx.innerHTML='زمان‌ها بارگیری نشد. <button type="button" class="bk-l">دوباره امتحان کنید</button>';stx.querySelector('button').onclick=()=>load(true);}else stx.textContent='در حال بارگیریِ زمان‌ها…';
-  sl.hidden=true;pk.hidden=true;return;}
- const L=avail();
+  sl.hidden=true;DAYS=new Map();drawCal();return;}
+ const L=avail();DAYS=new Map();L.forEach(d=>{const k=DK(d);DAYS.has(k)?DAYS.get(k).push(d):DAYS.set(k,[d]);});
  if(PICK&&!L.some(d=>+d===+PICK))setPick(null);
- if(!L.length){sl.hidden=true;pk.hidden=true;stx.hidden=false;stx.className='bk-st';stx.textContent='فعلاً زمانِ خالی‌ای نیست. اگر سؤالی دارید، از «ثبت سؤال» پیام بدهید.';return;}
- stx.hidden=true;sl.hidden=false;BY=new Map();
- /* روز ← تاریخ (پیش‌فرض: نزدیک‌ترین؛ یا هفتهٔ بعدش) ← ساعت */
- L.forEach(d=>{const w=WK(d),k=DK(d);if(!BY.has(w))BY.set(w,new Map());const T=BY.get(w);T.has(k)?T.get(k).push(d):T.set(k,[d]);});
- const cw=PICK?WK(PICK):sD.value,cf=PICK?DK(PICK):sF.value,ch=PICK?HM(PICK):(sT.value?HM(new Date(sT.value)):'');
- sD.textContent='';sD.append(opt('','انتخاب کنید',1));BY.forEach((T,w)=>sD.append(opt(w,WDN(T.values().next().value[0]))));
- sD.value=BY.has(cw)?cw:'';fillF(cf,ch);}
-function fillF(cf,ch){const T=BY.get(sD.value);sF.textContent='';
- if(!T){sF.disabled=true;sF.append(opt('','اول روز',1));sF.value='';return fillT(ch);}
- const ks=[...T.keys()].sort();sF.disabled=false;ks.forEach(k=>sF.append(opt(k,DM(T.get(k)[0]))));
- sF.value=T.has(cf)?cf:ks[0];fillT(ch);}
-function fillT(ch){const T=BY.get(sD.value),ds=T&&T.get(sF.value);sT.textContent='';
- if(!ds){sT.disabled=true;sT.append(opt('','اول روز',1));sT.value='';if(PICK)setPick(null);return;}
- const hs=ds.slice().sort((x,y)=>x-y);sT.disabled=false;sT.append(opt('','انتخاب کنید',1));hs.forEach(d=>sT.append(opt(d.toISOString(),HM(d))));
- const keep=hs.find(d=>HM(d)===ch)||(hs.length===1?hs[0]:null);sT.value=keep?keep.toISOString():'';
- if(keep)setPick(keep);else if(PICK)setPick(null);}
-sD.addEventListener('change',()=>{fillF('','');fix(pk);});
-sF.addEventListener('change',()=>{fillT(sT.value?HM(new Date(sT.value)):'');fix(pk);});
+ if(!L.length){sl.hidden=true;stx.hidden=false;stx.className='bk-st';stx.textContent='فعلاً زمانِ خالی‌ای نیست. اگر سؤالی دارید، از «برای ثبت سؤال کلیک کنید» پیام بدهید.';drawCal();return;}
+ stx.hidden=true;sl.hidden=false;
+ const k=PICK?DK(PICK):(DAYS.has(DAYK)?DAYK:DAYS.keys().next().value);
+ selDay(k,PICK?HM(PICK):'');}
+function selDay(k,ch){DAYK=k;VM=UD(k);const ds=DAYS.get(k)||[];
+ dayL.textContent=ds.length?WDN(ds[0])+' '+DM(ds[0]):'';
+ sT.textContent='';ds.forEach(d=>sT.append(opt(d.toISOString(),HM(d))));
+ const keep=ds.find(d=>HM(d)===ch)||ds[0];if(keep){sT.value=keep.toISOString();setPick(keep);}
+ drawCal();}
+function drawCal(){
+ const ks=[...DAYS.keys()].sort();if(!VM)VM=UD(ks[0]||DK(new Date()));
+ let a=VM;while(UP(new Date(+a-864e5),{month:'numeric'}).month===UP(VM,{month:'numeric'}).month)a=new Date(+a-864e5);
+ const fm=UP(a,{month:'numeric'}).month,ds=[];for(let t=a;UP(t,{month:'numeric'}).month===fm;t=new Date(+t+864e5))ds.push(t);
+ {const r={};new Intl.DateTimeFormat('fa-IR-u-ca-'+CS()+'-nu-latn',{timeZone:'UTC',month:'long',year:'numeric'}).formatToParts(a).forEach(x=>r[x.type]=x.value);cm.textContent=r.month+' '+r.year;}
+ cg.textContent='';['ش','ی','د','س','چ','پ','ج'].forEach(w=>{const s=document.createElement('span');s.className='wd';s.textContent=w;s.setAttribute('aria-hidden','true');cg.append(s);});
+ for(let i=(a.getUTCDay()+1)%7;i>0;i--)cg.append(document.createElement('span'));
+ ds.forEach(t=>{const k=UK(t),b=document.createElement('button');b.type='button';b.textContent=UP(t,{day:'numeric'}).day;
+  b.setAttribute('aria-label',new Intl.DateTimeFormat('fa-IR-u-ca-'+CS()+'-nu-latn',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(t));
+  if(DAYS.has(k)){b.className='av';b.setAttribute('aria-pressed',String(k===DAYK));b.onclick=()=>{selDay(k,PICK?HM(PICK):'');fix(pk);};}else b.disabled=true;
+  cg.append(b);});
+ const f0=ds[0],f1=ds[ds.length-1];
+ cp.disabled=!ks.length||UD(ks[0])>=f0;cn.disabled=!ks.length||UD(ks[ks.length-1])<=f1;
+ cp.onclick=()=>{VM=new Date(+f0-864e5);drawCal();};cn.onclick=()=>{VM=new Date(+f1+864e5);drawCal();};}
+const opt=(v,x)=>{const o=document.createElement('option');o.value=v;o.textContent=x;return o;};
 sT.addEventListener('change',()=>{if(sT.value)setPick(new Date(sT.value));fix(pk);});
-function clearPick(){sD.value='';fillF('','');}
-
-function setPick(d){PICK=d;const has=!!d,short=has?WDN(d)+' '+DM(d)+' ساعت '+HM(d):'';
+function setPick(d){PICK=d;const has=!!d;
  $('bslot').value=has?LONG(d)+' (به وقتِ '+TZ+')':'';$('bslotiso').value=has?d.toISOString():'';
- $('bslothome').value=has?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:HOME_TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d):'';
- pk.textContent=short;pk.hidden=!has;if(has)fix(pk);}
+ $('bslothome').value=has?new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:HOME_TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d):'';}
+const SHORT=d=>WDN(d)+' '+DM(d)+'، ساعت '+HM(d);
 
-/* ── کشور و منطقهٔ زمانی: از دستگاهِ مراجع؛ «تغییر» برای اصلاح ── */
-const cS=$('bco'),zS=$('btz'),zP=$('btzp'),zB=$('btzc');
+/* ── کشور و منطقهٔ زمانی: از دستگاهِ مراجع؛ کشور در فرم، منطقه در کارتِ زمان ── */
+const cS=$('bco'),zS=$('btz'),zW=$('btzw'),zB=$('btzc');
 (function(){const top=TOP_CC.filter(k=>TZC[k]),rest=Object.keys(TZC).filter(k=>k!=='IR'&&!top.includes(k)).sort((a,b)=>TZC[a][0].localeCompare(TZC[b][0],'fa')),op=k=>'<option value="'+k+'">'+TZC[k][0]+'</option>';
  cS.innerHTML='<option value="" disabled selected>انتخاب کنید</option><option value="IR">ایران</option>'+top.map(op).join('')+'<option disabled>──────────</option>'+rest.map(op).join('');})();
 function groups(cc){const g={};TZC[cc][1].forEach(([z])=>{const o=off(z);(g[o.t]=g[o.t]||{z,zs:[],o}).zs.push(z);});return Object.values(g).sort((a,b)=>a.o.n-b.o.n);}
 const DIAL={IR:98,DE:49,SE:46,US:1,CA:1,GB:44,FR:33,NL:31,AT:43,CH:41,BE:32,IT:39,ES:34,DK:45,NO:47,FI:358,TR:90,AE:971,AU:61,NZ:64,IQ:964,AF:93,AM:374,AZ:994,GE:995,OM:968,QA:974,KW:965,BH:973,SA:966,MY:60,JP:81,CN:86,IN:91,IE:353,PT:351,PL:48,CZ:420,HU:36,GR:30,RU:7,UA:380,CY:357,LU:352,SG:65,HK:852,KR:82,TH:66,ID:62,PH:63,BR:55,MX:52,AR:54,ZA:27,EG:20,JO:962,LB:961,RO:40,BG:359,HR:385,SK:421,SI:386,EE:372,LV:371,LT:370,IS:354,MT:356,PK:92,TJ:992,UZ:998,TM:993,KZ:7,KG:996};
+let MULTI=false;
 function setCountry(cc){CC=cc;$('bcov').value=TZC[cc]?TZC[cc][0]:'';cS.value=cc;$('bph').placeholder=DIAL[cc]?'+'+DIAL[cc]+' …':'+…';
- if(!cc){$('btzw').hidden=true;setZone(LOC);return;}
- const L=groups(cc);zS._L=L;zS.innerHTML=L.map((x,i)=>'<option value="'+i+'">'+x.o.t+'</option>').join('');$('btzw').hidden=L.length<2;
+ if(!cc){MULTI=false;zW.hidden=true;setZone(LOC);return;}
+ const L=groups(cc);zS._L=L;zS.innerHTML=L.map((x,i)=>'<option value="'+i+'">'+x.o.t+'</option>').join('');MULTI=L.length>1;if(!MULTI)zW.hidden=true;
  let i=L.findIndex(x=>x.zs.includes(LOC));if(i<0&&PRI[cc])i=L.findIndex(x=>x.zs.includes(PRI[cc]));if(i<0)i=L.reduce((b,x,k)=>x.zs.length>L[b].zs.length?k:b,0);
  zS.value=String(i);setZone(L[i].zs.includes(LOC)?LOC:L[i].z);}
-function setZone(z){TZ=z;DAY='';const o=off(z).t;$('btzv').value=CC?TZC[CC][0]+' — '+z+' ('+o+')':'';
+function setZone(z){TZ=z;const o=off(z).t;$('btzv').value=CC?TZC[CC][0]+' — '+z+' ('+o+')':'';
  const l=$('btzl');l.textContent='';l.append(CC?TZC[CC][0]+' ':'دستگاهِ شما ');const b=document.createElement('bdi');b.dir='ltr';b.textContent='('+o+')';l.append(b);
  paint();if(PICK)setPick(PICK);}
 cS.addEventListener('change',()=>{setCountry(cS.value);fix(cS);});
 zS.addEventListener('change',()=>{const x=zS._L[+zS.value];setZone(x.zs.includes(LOC)?LOC:x.z);});
-zB.addEventListener('click',()=>{const o=zP.hidden;zP.hidden=!o;zB.setAttribute('aria-expanded',String(o));zB.textContent=o?'بستن':'تغییر';if(o)cS.focus();});
-function detect(){let cc='';for(const k in TZC){if(TZC[k][1].some(x=>x[0]===LOC)){cc=k;break}}setCountry(cc);if(!cc){zP.hidden=false;zB.hidden=true;}}
-
-
+/* «تغییر»: اگر کشور چند منطقهٔ زمانی دارد، فهرستِ منطقه‌ها؛ وگرنه فیلدِ کشور */
+zB.addEventListener('click',()=>{if(MULTI){const o=zW.hidden;zW.hidden=!o;zB.setAttribute('aria-expanded',String(o));zB.textContent=o?'بستن':'تغییر';if(o)zS.focus();}
+ else{cS.scrollIntoView({behavior:'smooth',block:'center'});cS.focus({preventScroll:true});}});
+function detect(){let cc='';for(const k in TZC){if(TZC[k][1].some(x=>x[0]===LOC)){cc=k;break}}setCountry(cc);}
 /* ── تاریخ تولد: یک فیلد با تقویمِ انتخابی (شمسی/میلادی)؛ اول سال، بعد ماه، بعد روز ── */
 const DOB=(()=>{const fld=$('bdi'),val=fld.querySelector('.dpv'),pp=$('bdp'),G=pp.querySelector('.dpg'),T=pp.querySelector('.dpt'),bk=pp.querySelector('.dpb'),bkl=pp.querySelector('.dpbl'),CB=[...pp.querySelectorAll('.dpcal button')];
  const MN={p:['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],g:['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر']};
@@ -450,12 +458,20 @@ const DOB=(()=>{const fld=$('bdi'),val=fld.querySelector('.dpv'),pp=$('bdp'),G=p
   check(){if(!sel)return 'تاریخ تولد را انتخاب کنید.';const a=age(sel);if(a<18)return 'رزرو جلسه برای افراد ۱۸ سال به بالاست.';
    $('bbd').value=txt(sel)+(C==='p'?' (شمسی)':' (میلادی)');$('bag').value=String(a);return '';}};})();
 
+/* ── توضیحات: کادری هم‌اندازهٔ بقیه؛ با کلیک در جای خودش باز می‌شود ── */
+(function(){const w=f.querySelector('.tw'),t=w.querySelector('textarea'),b=w.querySelector('.ntb');
+ const set=o=>{w.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'بستنِ کادرِ توضیحات':'باز کردنِ کادرِ توضیحات');};
+ t.addEventListener('focus',()=>set(true));t.addEventListener('blur',()=>{if(!t.value.trim())set(false);});
+ b.addEventListener('mousedown',e=>e.preventDefault());
+ b.addEventListener('click',()=>{if(w.classList.contains('open')&&!t.value.trim()){set(false);t.blur();}else{set(true);t.focus();}});
+ f.addEventListener('reset',()=>set(false));})();
+
 /* ── خطاها: کنارِ همان فیلد ── */
-const wrap=el=>el.closest('.bk-f');
-function mark(el,msg){const w=wrap(el),e=w&&w.querySelector('.bk-e');if(!e)return;e.textContent=msg;e.hidden=false;if(el.matches('input,select,button'))el.setAttribute('aria-invalid','true');if(!e.id)e.id='e'+Math.random().toString(36).slice(2,8);el.setAttribute('aria-describedby',e.id);}
-function fix(el){const w=wrap(el),e=w&&w.querySelector('.bk-e');if(e)e.hidden=true;el.removeAttribute('aria-invalid');$('berr').hidden=true;}
+const wrap=el=>el.closest('.lf,.cal-c');
+function mark(el,msg){const w=wrap(el),e=w&&w.querySelector(':scope>.bk-e');if(!e)return;e.textContent=msg;e.hidden=false;if(el.matches('input,select,button'))el.setAttribute('aria-invalid','true');if(!e.id)e.id='e'+Math.random().toString(36).slice(2,8);el.setAttribute('aria-describedby',e.id);}
+function fix(el){const w=wrap(el),e=w&&w.querySelector(':scope>.bk-e');if(e)e.hidden=true;el.removeAttribute('aria-invalid');$('berr').hidden=true;}
 f.addEventListener('input',e=>{if(e.target.matches('input,textarea'))fix(e.target);});
-const nm=$('bnm'),jb=$('bjob'),em=$('bem'),ph=$('bph'),ag=$('bagr');ag.addEventListener('change',()=>fix(ag));
+const nm=$('bnm'),jb=$('bjob'),em=$('bem'),ph=$('bph');
 const norm=s=>s.replace(/\s+/g,' ').trim();
 /* بررسیِ هر فیلد: موقعِ ثبت، و همان وقتی که مراجع از فیلدِ پرشده بیرون می‌رود */
 const V={bnm:()=>{nm.value=norm(nm.value);return /^\S{2,}(\s\S+)+$/.test(nm.value)?'':'نام و نام خانوادگی را کامل بنویسید.';},
@@ -464,37 +480,34 @@ const V={bnm:()=>{nm.value=norm(nm.value);return /^\S{2,}(\s\S+)+$/.test(nm.valu
  bem:()=>{em.value=em.value.trim();return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em.value)?'':(em.value?'نشانیِ ایمیل درست نیست.':'ایمیل را بنویسید.');}};
 f.addEventListener('focusout',e=>{const v=V[e.target.id];if(v&&e.target.value.trim()){const m=v();if(m)mark(e.target,m);}});
 function check(){const E=[],add=(el,m)=>E.push([el,m]);
- if(!CC)add(cS,'کشورِ محلِ زندگی را انتخاب کنید.');
- if(PICK&&+PICK<=Date.now()+LEAD_MS){setPick(null);clearPick();paint();add(pk,'این زمان دیگر در دسترس نیست؛ زمانِ دیگری انتخاب کنید.');}
- else if(!PICK)add(pk,ST==='ok'&&avail().length?(sD.value?'ساعت را انتخاب کنید.':'روز و ساعت را انتخاب کنید.'):'فعلاً زمانی برای انتخاب نیست.');
+ if(PICK&&+PICK<=Date.now()+LEAD_MS){setPick(null);paint();add(pk,'این زمان دیگر در دسترس نیست؛ زمانِ دیگری انتخاب کنید.');}
+ else if(!PICK)add(pk,ST==='ok'&&avail().length?'روز و ساعت را انتخاب کنید.':'فعلاً زمانی برای انتخاب نیست.');
  {const m=V.bnm();if(m)add(nm,m);}
  {const m=DOB.check();if(m)add($('bdi'),m);}
- {const m=V.bjob();if(m)add(jb,m);}
- {const m=V.bph();if(m)add(ph,m);}
  {const m=V.bem();if(m)add(em,m);}
- if(!ag.checked)add(ag,'برای ثبت، این مورد را تأیید کنید.');
+ if(!CC)add(cS,'کشور محل سکونت را انتخاب کنید.');
+ {const m=V.bph();if(m)add(ph,m);}
+ {const m=V.bjob();if(m)add(jb,m);}
  return E;}
 function showErr(E){E.sort((x,y)=>x[0].compareDocumentPosition(y[0])&4?-1:1);E.forEach(([el,m])=>mark(el,m));const [el]=E[0];
- if(el===cS&&zP.hidden){zP.hidden=false;zB.setAttribute('aria-expanded','true');zB.textContent='بستن';}
- if(el===pk){wrap(pk).scrollIntoView({behavior:'smooth',block:'center'});(sl.hidden?wrap(pk):!sD.value?sD:sT).focus({preventScroll:true});}
- else{el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});}
+ el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});
  const b=$('berr');b.textContent=fa(E.length>1?E.length+' مورد کامل نیست؛ توضیحِ هر کدام کنارش آمده.':'یک مورد کامل نیست؛ توضیحش کنارش آمده.');b.hidden=false;}
 
 /* ── ثبت ── */
 const sb=f.querySelector('button[type=submit]');
 f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
  const E=check();if(E.length)return showErr(E);
- const data={};new FormData(f).forEach((v,k)=>{data[k]=v});const when=pk.textContent,mail=em.value;
+ const data={};new FormData(f).forEach((v,k)=>{data[k]=v});const when=SHORT(PICK),mail=em.value;
  BUSY=true;sb.disabled=true;
  fetchT(SCRIPT_URL,{method:'POST',body:JSON.stringify(data)},45000).then(r=>r.json()).then(j=>{
   if(j&&j.ok){done(when,mail);return;}
-  if(j&&j.reason==='taken'){const gone=PICK;SL=(SL||[]).filter(d=>+d!==+gone);setPick(null);clearPick();paint();load(true);showErr([[pk,'این زمان همین حالا رزرو شد؛ لطفاً زمانِ دیگری انتخاب کنید.']]);return;}
+  if(j&&j.reason==='taken'){const gone=PICK;SL=(SL||[]).filter(d=>+d!==+gone);setPick(null);paint();load(true);showErr([[pk,'این زمان همین حالا رزرو شد؛ لطفاً زمانِ دیگری انتخاب کنید.']]);return;}
   throw 0;})
- .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در فهرست نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «سؤالی دارید؟» پیام بدهید.';b.hidden=false;})
+ .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در تقویم نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «برای ثبت سؤال کلیک کنید» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});
 function done(when,mail){const ok=$('bok');$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;ST='idle';}
 function reset(){f.reset();DOB.reset();setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
- zP.hidden=true;zB.hidden=false;zB.textContent='تغییر';zB.setAttribute('aria-expanded','false');detect();$('bok').hidden=true;f.hidden=false;}
+ zW.hidden=true;zB.textContent='تغییر';zB.setAttribute('aria-expanded','false');detect();$('bok').hidden=true;f.hidden=false;}
 
 /* ── شروع: با باز شدنِ صفحهٔ رزرو، زمان‌ها بارگیری می‌شوند ── */
 detect();

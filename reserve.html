@@ -25,53 +25,45 @@
   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="تاریخ_تولد" id="bbd"><input type="hidden" name="سن" id="bag"><input type="hidden" name="کشور" id="bcov"><input type="hidden" name="منطقه_زمانی" id="btzv">
   <input type="hidden" name="زمان_جلسه" id="bslot"><input type="hidden" name="زمان_جلسه_ISO" id="bslotiso"><input type="hidden" name="زمان_جلسه_به_وقت_من" id="bslothome">
-  <div class="bk-g">
-   <div class="bk-r3">
-    <div class="bk-f"><label class="bk-lb" for="bnm">نام و نام خانوادگی</label><input name="نام_و_نام_خانوادگی" id="bnm" autocomplete="name" maxlength="80" data-k="txt"><small class="bk-e" hidden></small></div>
-    <div class="bk-f dpw"><span class="bk-lb" id="bdl">تاریخ تولد</span><button type="button" id="bdi" class="dpf" aria-haspopup="dialog" aria-expanded="false" aria-controls="bdp" aria-labelledby="bdl bdi"><span class="dpv">انتخاب کنید</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button>
+  <div class="rv">
+   <aside class="cal-p" aria-label="انتخاب زمان جلسه">
+    <div class="cal-h"><button type="button" id="bcp" aria-label="ماه قبل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span id="bcm" aria-live="polite"></span><button type="button" id="bcn" aria-label="ماه بعد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+    <div class="cal-g" id="bcg"></div>
+    <div class="cal-c" id="bpk" tabindex="-1">
+     <h2>رزرو جلسه</h2>
+     <p class="bk-st ld" id="bnone">در حال بارگیریِ زمان‌ها…</p>
+     <div id="slots" hidden>
+      <div class="cf2"><span id="bday" aria-live="polite"></span></div>
+      <label class="cf2 cft"><span class="sr">ساعت</span><select id="bst"></select></label>
+     </div>
+     <p class="cz">ساعت‌ها به وقتِ <span id="btzl"></span> · <button type="button" class="bk-l" id="btzc" aria-expanded="false">تغییر</button></p>
+     <div id="btzw" hidden><select id="btz" dir="ltr" aria-label="منطقهٔ زمانی"></select></div>
+     <p class="cf">جلسه‌ی اول به‌منظور آشنایی برگزار می‌شود، حدود ۱۵ دقیقه طول می‌کشد و مشمول هزینه نیست.</p>
+     <small class="bk-e" hidden></small>
+    </div>
+   </aside>
+   <div class="rv-f">
+    <div class="lf"><label for="bnm">نام و نام خانوادگی</label><input name="نام_و_نام_خانوادگی" id="bnm" autocomplete="name" maxlength="80" data-k="txt"><small class="bk-e" hidden></small></div>
+    <div class="lf"><span class="lfl" id="bdl">تاریخ تولد</span><div class="dpw"><button type="button" id="bdi" class="dpf" aria-haspopup="dialog" aria-expanded="false" aria-controls="bdp" aria-labelledby="bdl bdi"><span class="dpv">انتخاب کنید</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button>
        <div class="dpp" id="bdp" role="dialog" aria-label="انتخاب تاریخ تولد" hidden>
         <div class="dph"><span class="dpcal" role="radiogroup" aria-label="تقویم"><button type="button" role="radio" data-c="p" aria-checked="true">شمسی</button><button type="button" role="radio" data-c="g" aria-checked="false">میلادی</button></span><button type="button" class="dpx" aria-label="بستن">×</button></div>
         <div class="dpn"><button type="button" class="dpb" hidden><span aria-hidden="true">→</span> <span class="dpbl"></span></button><span class="dpt" aria-live="polite"></span></div>
         <div class="dpg"></div>
-       </div><small class="bk-e" hidden></small></div>
-    <div class="bk-f"><label class="bk-lb" for="bjob">شغل <span class="bk-op">(اختیاری)</span></label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
-    
+       </div></div><small class="bk-e" hidden></small></div>
+    <div class="lf"><label for="bem">آدرس ایمیل</label><input name="email" id="bem" type="email" dir="ltr" autocomplete="email" maxlength="80"><small class="bk-e" hidden></small></div>
+    <div class="lf"><label for="bco">کشور محل سکونت</label><select id="bco"></select><small class="bk-e" hidden></small></div>
+    <div class="lf"><label for="bph">شماره تماس</label><input name="شماره_تماس" id="bph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="16"><small class="bk-e" hidden></small></div>
+    <div class="lf"><label for="bjob">شغل <span class="op">(اختیاری)</span></label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
+    <div class="lf lft"><label for="bnt">توضیحات <span class="op">(اختیاری)</span></label><div class="tw"><textarea name="توضیح" id="bnt" maxlength="2000" rows="1"></textarea><button type="button" class="ntb" aria-controls="bnt" aria-expanded="false" aria-label="باز کردنِ کادرِ توضیحات"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11"/></svg></button></div></div>
+    <div class="go"><button type="submit">ثبت درخواست</button><button type="button" class="qlink rqt" aria-haspopup="dialog" aria-expanded="false">برای ثبت سؤال کلیک کنید</button></div>
+    <p class="bk-msg" id="berr" role="alert" hidden></p>
    </div>
-   <div class="bk-r3">
-    <div class="bk-f bk-w2"><label class="bk-lb" for="bem">ایمیل</label><input name="email" id="bem" type="email" dir="ltr" autocomplete="email" maxlength="80"><small class="bk-e" hidden></small></div>
-    <div class="bk-f"><label class="bk-lb" for="bph">شماره تماس</label><input name="شماره_تماس" id="bph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="16"><small class="bk-e" hidden></small></div>
-   </div>
-   <div class="bk-f bk-tzf">
-      <p class="bk-tz"><span>ساعت‌ها به وقتِ <span id="btzl" class="bk-tzn"></span></span><button type="button" class="bk-l" id="btzc" aria-expanded="false" aria-controls="btzp">تغییر</button></p>
-      <div class="bk-tzp" id="btzp" hidden>
-       <div class="bk-f"><label class="bk-lb" for="bco">کشورِ محلِ زندگی</label><select id="bco"></select><small class="bk-e" hidden></small></div>
-       <div class="bk-f" id="btzw" hidden><label class="bk-lb" for="btz">منطقهٔ زمانی</label><select id="btz" dir="ltr"></select></div>
-      </div>
-     </div>
-   <div class="bk-f bk-slf">
-      <div id="slots" class="bk-row" hidden>
-       <div class="bk-c"><label class="bk-lb" for="bsd">روز</label><select id="bsd"></select></div>
-       <div class="bk-c"><label class="bk-lb" for="bsf">تاریخ</label><select id="bsf" disabled></select></div>
-       <div class="bk-c"><label class="bk-lb" for="bst">ساعت</label><select id="bst" disabled></select></div>
-       <p class="bk-pv" id="bpick" aria-live="polite" hidden></p>
-      </div>
-      <p class="bk-st ld" id="bnone">در حال بارگیریِ زمان‌ها…</p>
-      <small class="bk-e" hidden></small>
-     </div>
-   <details class="bk-nt"><summary>توضیح <span>(اختیاری)</span></summary><textarea name="توضیح" maxlength="2000" aria-label="توضیح"></textarea></details>
-   <div class="bk-cks">
-    <label class="bk-cb"><input type="checkbox" id="bstu" name="دانشجو" value="بله"><span>دانشجو هستم <span class="bk-hn">(تعرفهٔ دانشجویی)</span></span></label>
-    <div class="bk-f"><label class="bk-cb"><input type="checkbox" id="bagr"><span>این رزرو را برای خودم انجام می‌دهم.</span></label><small class="bk-e" hidden></small></div>
-   </div>
-   <p class="bk-first">جلسه‌ی اول به‌منظور آشنایی برگزار می‌شود، حدود ۱۵ دقیقه طول می‌کشد و مشمول هزینه نیست.<br>پس از ثبت رزرو، تأیید نهایی حداکثر ظرف ۴۸ ساعت از طریق ایمیل به شما اطلاع داده خواهد شد.</p>
-   <div class="bk-go"><button type="submit">درخواست رزرو</button><button type="button" class="bk-ask rqt" aria-haspopup="dialog" aria-expanded="false">سؤالی دارید؟</button></div>
-   <p class="bk-msg" id="berr" role="alert" hidden></p>
   </div>
  </form>
  <div class="bk-ok" id="bok" role="status" tabindex="-1" hidden>
   <h2>درخواستِ رزرو ثبت شد.</h2>
   <p>زمانِ جلسهٔ اول: <span id="boks"></span></p>
-  <p>نتیجه به <bdi id="boke"></bdi> ایمیل می‌شود.</p>
+  <p>تأیید نهایی حداکثر ظرف ۴۸ ساعت به <bdi id="boke"></bdi> ایمیل می‌شود.</p>
   <a href="/" class="bk-l">بازگشت به صفحهٔ اصلی</a>
  </div>
 </div>

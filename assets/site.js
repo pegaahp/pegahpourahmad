@@ -377,13 +377,13 @@ function avail(){const a=Date.now()+LEAD_MS,b=Date.now()+AHEAD_MS,L=(SL||[]).fil
  const nd={},nw={};return L.filter(d=>{const k=day.format(d);return (nd[k]=(nd[k]||0)+1)<=MAX_PER_DAY;}).filter(d=>{const k=wk.format(d);return (nw[k]=(nw[k]||0)+1)<=PER_SLOT;});}
 
 /* ── تقویم: روزهای دارای زمانِ خالی؛ پیش‌فرض نزدیک‌ترین روز و اولین ساعتش ── */
-const sl=$('slots'),stx=$('bnone'),pk=$('bpk'),sT=$('bst'),cg=$('bcg'),cm=$('bcm'),cp=$('bcp'),cn=$('bcn'),dayL=$('bday');
+const sl=$('slots'),stx=$('bnone'),pk=$('bpk'),sT=$('bst'),cg=$('bcg'),cm=$('bcm'),dayL=$('bday');
 const CS=()=>CC==='IR'?'persian':'gregory';
 const UD=k=>new Date(k+'T12:00:00Z');                 /* کلیدِ روز ← ظهرِ همان روز به UTC، برای ساختنِ ماه */
 const UP=(d,o)=>{const r={};new Intl.DateTimeFormat('en-US-u-ca-'+CS()+'-nu-latn',Object.assign({timeZone:'UTC'},o)).formatToParts(d).forEach(x=>r[x.type]=x.value);return r;};
 const UK=d=>d.toISOString().slice(0,10);
 const MK=d=>{const p=UP(d,{year:'numeric',month:'numeric'});return p.year+'-'+p.month;};
-let DAYS=new Map(),DAYK='',VM=null;
+let DAYS=new Map(),DAYK='';
 function paint(){
  if(ST!=='ok'){stx.hidden=false;stx.className='bk-st'+(ST==='err'?' err':' ld');
   if(ST==='err'){stx.innerHTML='زمان‌ها بارگیری نشد. <button type="button" class="bk-l">دوباره امتحان کنید</button>';stx.querySelector('button').onclick=()=>load(true);}else stx.textContent='در حال بارگیریِ زمان‌ها…';
@@ -394,25 +394,25 @@ function paint(){
  stx.hidden=true;sl.hidden=false;
  const k=PICK?DK(PICK):(DAYS.has(DAYK)?DAYK:DAYS.keys().next().value);
  selDay(k,PICK?HM(PICK):'');}
-function selDay(k,ch){DAYK=k;VM=UD(k);const ds=DAYS.get(k)||[];
+function selDay(k,ch){DAYK=k;const ds=DAYS.get(k)||[];
  dayL.textContent=ds.length?WDN(ds[0])+' '+DM(ds[0]):'';
  sT.textContent='';ds.forEach(d=>sT.append(opt(d.toISOString(),HM(d))));
  const keep=ds.find(d=>HM(d)===ch)||ds[0];if(keep){sT.value=keep.toISOString();setPick(keep);}
  drawCal();}
+/* تقویم فقط همان بازهٔ قابلِ رزرو را نشان می‌دهد (هفته‌های شنبه تا جمعه)؛ روزِ دارای زمان انتخاب‌شدنی است و بقیه کم‌رنگ و غیرفعال */
 function drawCal(){
- const ks=[...DAYS.keys()].sort();if(!VM)VM=UD(ks[0]||DK(new Date()));
- let a=VM;while(UP(new Date(+a-864e5),{month:'numeric'}).month===UP(VM,{month:'numeric'}).month)a=new Date(+a-864e5);
- const fm=UP(a,{month:'numeric'}).month,ds=[];for(let t=a;UP(t,{month:'numeric'}).month===fm;t=new Date(+t+864e5))ds.push(t);
- {const r={};new Intl.DateTimeFormat('fa-IR-u-ca-'+CS()+'-nu-latn',{timeZone:'UTC',month:'long',year:'numeric'}).formatToParts(a).forEach(x=>r[x.type]=x.value);cm.textContent=r.month+' '+r.year;}
+ const ks=[...DAYS.keys()].sort(),D=864e5;
+ let a=ks.length?UD(ks[0]):UD(DK(new Date())),b=ks.length?UD(ks[ks.length-1]):new Date(+a+13*D);
+ while(a.getUTCDay()!==6)a=new Date(+a-D);while(b.getUTCDay()!==5)b=new Date(+b+D);
+ const ds=[];for(let t=a;t<=b;t=new Date(+t+D))ds.push(t);
+ const MY=t=>{const r={};new Intl.DateTimeFormat('fa-IR-u-ca-'+CS()+'-nu-latn',{timeZone:'UTC',month:'long',year:'numeric'}).formatToParts(t).forEach(x=>r[x.type]=x.value);return r;};
+ const f=MY(ks.length?UD(ks[0]):a),l=MY(ks.length?UD(ks[ks.length-1]):b);
+ cm.textContent=f.month===l.month&&f.year===l.year?f.month+' '+f.year:f.year===l.year?f.month+' – '+l.month+' '+l.year:f.month+' '+f.year+' – '+l.month+' '+l.year;
  cg.textContent='';['ش','ی','د','س','چ','پ','ج'].forEach(w=>{const s=document.createElement('span');s.className='wd';s.textContent=w;s.setAttribute('aria-hidden','true');cg.append(s);});
- for(let i=(a.getUTCDay()+1)%7;i>0;i--)cg.append(document.createElement('span'));
  ds.forEach(t=>{const k=UK(t),b=document.createElement('button');b.type='button';b.textContent=UP(t,{day:'numeric'}).day;
   b.setAttribute('aria-label',new Intl.DateTimeFormat('fa-IR-u-ca-'+CS()+'-nu-latn',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(t));
   if(DAYS.has(k)){b.className='av';b.setAttribute('aria-pressed',String(k===DAYK));b.onclick=()=>{selDay(k,PICK?HM(PICK):'');fix(pk);};}else b.disabled=true;
-  cg.append(b);});
- const f0=ds[0],f1=ds[ds.length-1];
- cp.disabled=!ks.length||UD(ks[0])>=f0;cn.disabled=!ks.length||UD(ks[ks.length-1])<=f1;
- cp.onclick=()=>{VM=new Date(+f0-864e5);drawCal();};cn.onclick=()=>{VM=new Date(+f1+864e5);drawCal();};}
+  cg.append(b);});}
 const opt=(v,x)=>{const o=document.createElement('option');o.value=v;o.textContent=x;return o;};
 sT.addEventListener('change',()=>{if(sT.value)setPick(new Date(sT.value));fix(pk);});
 function setPick(d){PICK=d;const has=!!d;

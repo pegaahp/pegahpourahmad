@@ -699,19 +699,18 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .bk-msg{margin:0;font-size:13.5px;line-height:1.8;color:var(--err)}
 #bm .rv{margin-top:44px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:stretch}
 /* تقویم */
-#bm .cal-p{background:var(--blue);color:#fff;padding:22px 20px 20px;display:grid;gap:14px;align-content:start;min-width:0}
-#bm .cal-h{display:flex;justify-content:space-between;align-items:center;font-family:"EpsB";font-size:16px;line-height:1.5}
+#bm .cal-p{background:var(--blue);color:#fff;padding:22px 20px 20px;display:grid;gap:14px;grid-template-rows:auto auto 1fr;min-width:0}
+#bm .cal-h{display:flex;justify-content:center;min-height:32px;align-items:center;font-family:"EpsB";font-size:16px;line-height:1.5}
 #bm .cal-h button{width:32px;height:32px;display:grid;place-items:center;background:none;border:0;border-radius:0;padding:0;cursor:pointer;color:#fff}
 #bm .cal-h button:disabled{opacity:.3;cursor:default}
 #bm .cal-h svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #bm .cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 #bm .cal-g .wd{font-size:12.5px;color:#C9D1F0;padding-bottom:4px}
 #bm .cal-g button{height:36px;border:0;border-radius:0;padding:0;background:none;color:#fff;font-family:"Eps";font-size:14.5px;position:relative;cursor:pointer}
-#bm .cal-g button:disabled{color:rgba(255,255,255,.35);cursor:default}
-#bm .cal-g button.av::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;background:#fff;transform:translateX(-50%)}
+#bm .cal-g button:disabled{color:rgba(255,255,255,.32);cursor:default}
+#bm .cal-g button.av{font-family:"EpsB"}
 #bm .cal-g button.av:hover,#bm .cal-g button.av:focus-visible{outline:1px solid #fff;outline-offset:-1px}
 #bm .cal-g button[aria-pressed=true]{background:#fff;color:var(--blue);font-family:"EpsB"}
-#bm .cal-g button[aria-pressed=true]::after{background:var(--blue)}
 #bm .cal-c{background:var(--paper);color:var(--blue);padding:20px 20px 22px;display:grid;gap:14px;margin-top:6px;align-content:start;outline:none}
 #bm .cal-c h2{margin:0;font-family:"EpsB";font-weight:normal;font-size:17px;line-height:1.5}
 #bm #slots{display:grid;gap:14px}

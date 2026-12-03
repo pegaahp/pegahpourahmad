@@ -484,11 +484,11 @@ f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelecto
  const E=check();if(E.length)return showErr(E);
  const data={};new FormData(f).forEach((v,k)=>{data[k]=v});const when=pk.textContent,mail=em.value;
  BUSY=true;sb.disabled=true;
- fetchT(SCRIPT_URL,{method:'POST',body:JSON.stringify(data)},20000).then(r=>r.json()).then(j=>{
+ fetchT(SCRIPT_URL,{method:'POST',body:JSON.stringify(data)},45000).then(r=>r.json()).then(j=>{
   if(j&&j.ok){done(when,mail);return;}
   if(j&&j.reason==='taken'){const gone=PICK;SL=(SL||[]).filter(d=>+d!==+gone);setPick(null);clearPick();paint();load(true);showErr([[pk,'این زمان همین حالا رزرو شد؛ لطفاً زمانِ دیگری انتخاب کنید.']]);return;}
   throw 0;})
- .catch(()=>{const b=$('berr');b.textContent='ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «ثبت سؤال» پیام بدهید.';b.hidden=false;})
+ .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در فهرست نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «سؤالی دارید؟» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});
 function done(when,mail){const ok=$('bok');$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;ST='idle';}
 function reset(){f.reset();DOB.reset();setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;

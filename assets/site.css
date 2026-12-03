@@ -862,3 +862,5 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #writings .igb:hover{background:rgba(251,250,246,.9)!important}
 #writings .igb svg{width:13px!important;height:13px!important}
 #writings .igp{left:10px!important}#writings .ign{right:10px!important}
+/* فیلترِ تب‌ها: کارتِ پنهان‌شده واقعاً پنهان بماند (قاعدهٔ گریدِ یکدست display را می‌گیرد) */
+#writings .wg.ed>.t[hidden]{display:none!important}

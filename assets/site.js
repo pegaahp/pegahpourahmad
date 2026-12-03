@@ -5,7 +5,7 @@ function dirty(f){return [...f.querySelectorAll('input:not([type=hidden]):not([n
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name=viewport]');v&&v.setAttribute('content',v.getAttribute('content')+', maximum-scale=1');}
 ;
 /* posts: each one is an Instagram post (cover image, title, first line, link). Later this list is filled from Instagram. */
-const POSTS=[];   /* پست‌های اینستاگرام: title, excerpt, url, image, (topics, who) */
+const POSTS=[{"id":"ig1","title":"چه چیزی ما را از حرکت به‌سوی آنچه می‌خواهیم بازمی‌دارد؟","excerpt":"گاهی آن‌قدر درگیرِ تصور کردن، پیش‌بینی کردن و اندیشیدن به آنچه می‌خواهیم تجربه کنیم می‌شویم که زندگی، بیش از آنکه در جهان اتفاق بیفتد، در ذهنمان می‌گذرد.","url":"https://www.instagram.com/p/DgfNtINjZHySYffXNpXt3gnWCH7S8GVaWPhGlI0/","image":"/assets/ig/DgfNtINjZHy.webp","date":"2026-12-03T13:15:00Z"}];   /* پست‌های اینستاگرام: title, excerpt, url, image, (topics, who) */
 const ESSAYS=[
   {
     "id": "e5",
@@ -224,12 +224,12 @@ function renderWr(){if(!document.getElementById('ed'))return;
  const cnt=f=>ITEMS.filter(f).length;
  /* topics are cut from all the pieces read together, and cut again whenever a new piece is added; a topic or a thinker shows up only once it has at least three pieces */
  const MIN=3,uniq=k=>[...new Set(ITEMS.flatMap(q=>q[k]||[]))].map(v=>[v,cnt(q=>(q[k]||[]).includes(v))]).filter(x=>x[1]>=MIN).sort((a,b)=>b[1]-a[1]);
- const TYPES=[['all','همه',ITEMS.length],['essay','جستارها',cnt(q=>q.type==='essay')],['pub','منتشرشده‌ها',cnt(q=>q.type==='pub')],['post','اینستاگرام',cnt(q=>q.type==='post')]].filter(t=>t[2]>0);
+ const TYPES=[['all','همه',ITEMS.length],['essay','جستارها',cnt(q=>q.type==='essay')],['pub','ترجمه‌ها',cnt(q=>q.type==='pub')],['post','اینستاگرام',cnt(q=>q.type==='post')]].filter(t=>t[2]>0);
  const TOP=uniq('topics'),WHO=uniq('who');
  const tile=q=>{
   if(q.type==='pub'){const d=q.ts?FAMON(q.ts):'';return `<article class="t" data-type="pub"><div class="tx"><div class="th"><span class="lb">${q.label}</span><h3>${q.title}</h3><p class="ps">${q.pub||''}${d?`<span class="pd">${d}</span>`:''}</p></div><div class="tb">${q.lead?`<p class="ld nt">${q.lead}</p>`:''}<p class="ct" dir="ltr">${q.cite}</p></div></div><div class="lk">${q.web?`<a href="${q.web}" target="_blank" rel="noopener">دیدن در سایت</a>`:''}${q.ig?`<a href="${q.ig}" target="_blank" rel="noopener">${IG}دیدن در اینستاگرام</a>`:''}</div></article>`;}
   const im=q.img?`<span class="im"><img src="${q.img}" alt=""></span>`:'';
-  if(q.type==='post')return `<a class="t" data-type="post" href="${q.url}" target="_blank" rel="noopener">${im}<span class="tx"><span class="ttl">${IG}<h3>${q.title}</h3></span><span class="ld">${q.lead}</span></span></a>`;
+  if(q.type==='post')return `<a class="t" data-type="post" href="${q.url}" target="_blank" rel="noopener">${im}<span class="tx"><span class="lb">پست اینستاگرام</span><h3>${q.title}</h3><span class="ld">${q.lead}</span><span class="go">دیدن در اینستاگرام</span></span></a>`;
   return `<a class="t" data-type="essay" href="#writings/${q.slug||q.id}">${im}<span class="tx"><span class="lb">${q.label}</span><h3>${q.title}</h3>${q.sub?`<span class="sb">${q.sub}</span>`:''}${q.cite?`<span class="ct" dir="ltr">${q.cite}</span>`:''}<span class="ld">${q.q||q.lead}</span><span class="go">خواندن</span></span></a>`;};
  const grp=(name,key,list)=>list.length?`<h2>${name}</h2>${list.map(v=>`<button type="button" data-k="${key}" data-v="${v[0]}" aria-pressed="false">${v[0]}<span>${FA(v[1])}</span></button>`).join('')}`:'';
  const hasT=TOP.length+WHO.length>0,hasK=TYPES.length>2,hasBar=hasK||hasT;

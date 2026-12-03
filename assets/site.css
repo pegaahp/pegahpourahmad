@@ -788,3 +788,6 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
  #bm .rv-f{padding:22px 16px;gap:12px}#bm .lf{grid-template-columns:7.4em minmax(0,1fr);column-gap:10px}
  #bm .lf>label,#bm .lf>.lfl{font-size:14px;white-space:normal}#bm .lf .op{display:block;font-size:12px}#bm .lft>label{line-height:1.5;padding-top:12px}
  #bm .cal-p{padding:16px 12px 14px}#bm .dpp{right:auto;left:0}#bm .bk-ok{margin-top:24px;padding:22px 18px}}
+
+/* پستِ اینستاگرام: قابِ عمودیِ پست از بالا دیده شود تا نوشتهٔ رویش نبرد */
+#writings .wg>.t[data-type=post] .im img{object-position:50% 0!important}

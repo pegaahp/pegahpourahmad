@@ -239,7 +239,7 @@ function renderWr(){if(!document.getElementById('ed'))return;
  const grp=(name,key,list)=>list.length?`<h2>${name}</h2>${list.map(v=>`<button type="button" data-k="${key}" data-v="${v[0]}" aria-pressed="false">${v[0]}<span>${FA(v[1])}</span></button>`).join('')}`:'';
  const hasT=TOP.length+WHO.length>0,hasK=TYPES.length>2,hasBar=hasK||hasT;
  document.getElementById('ed').innerHTML=`${hasBar?`<div class="wbar"><div class="wf2" role="group" aria-label="نوع">${hasK?TYPES.map((t,k)=>`<button type="button" data-f="${t[0]}" aria-pressed="${k===0}">${t[1]}<span>${FA(t[2])}</span></button>`).join(''):''}</div>
- ${hasT?`<div class="wtp"><button type="button" class="wtb" aria-expanded="false" aria-controls="wtl">موضوع</button><div class="wtl" id="wtl" hidden>${grp('موضوع','topics',TOP)}${grp('اندیشمند','who',WHO)}<button type="button" class="clr" data-clear>همهٔ موضوع‌ها</button></div></div>`:''}</div>`:''}
+ ${hasT?`<div class="wtp"><button type="button" class="wtb" aria-expanded="false" aria-controls="wtl">موضوع</button><div class="wtl" id="wtl" hidden>${grp('موضوع','topics',TOP)}${grp('اندیشمند','who',WHO)}<button type="button" class="clr" data-clear>همهٔ موضوع‌ها</button></div></div>`:''}<button type="button" class="wso" aria-label="ترتیب: از قدیم به جدید؛ برای عوض کردن کلیک کنید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4"/></svg><span>از قدیم به جدید</span></button></div>`:''}
  <div class="wg ed${hasBar?'':' wg0'}">${ITEMS.map(tile).join('')}<p class="wnone" hidden>در این دسته هنوز چیزی نیست.</p></div>`;
  const T=[...document.querySelectorAll('.wg .t')];T.forEach((t,i)=>t.dataset.i=i);
  let F='all',K=null,V=null;
@@ -262,6 +262,10 @@ function renderWr(){if(!document.getElementById('ed'))return;
   tl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const clear=b.hasAttribute('data-clear')||b.getAttribute('aria-pressed')==='true';tl.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed','false'));
    if(clear){K=V=null;tb.textContent='موضوع';tb.classList.remove('on');}else{b.setAttribute('aria-pressed','true');K=b.dataset.k;V=b.dataset.v;tb.textContent=V;tb.classList.add('on');}
    tl.hidden=true;tb.setAttribute('aria-expanded','false');apply();}));}
+ /* ترتیب: پیش‌فرض از قدیم به جدید؛ دکمهٔ کوچکِ ته ردیف برعکسش می‌کند */
+ const so=document.querySelector('.wso'),g=document.querySelector('#ed .wg'),none=g.querySelector('.wnone');let OLD=true;
+ const ord=()=>{(OLD?T.slice().reverse():T).forEach(t=>g.insertBefore(t,none));if(so){so.querySelector('span').textContent=OLD?'از قدیم به جدید':'از جدید به قدیم';so.setAttribute('aria-label','ترتیب: '+(OLD?'از قدیم به جدید':'از جدید به قدیم')+'؛ برای عوض کردن کلیک کنید');so.classList.toggle('nw',!OLD);}};
+ so&&so.addEventListener('click',()=>{OLD=!OLD;ord();layout();});ord();
  addEventListener('resize',layout);apply();}
 renderWr();
 document.querySelectorAll('#writings .igc').forEach(c=>{const s=c.querySelector('.igs'),im=[...s.children],n=im.length,p=c.querySelector('.igp'),x=c.querySelector('.ign');

@@ -644,12 +644,12 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 .h3 nav a:hover,.h3 nav a:focus-visible,.h3 nav a[href="/reserve"]{color:var(--blue)}
 @media (max-width:900px){
  .h3 .txt{display:block;text-align:right}
- .h3 nav{margin-top:42px}
+ .h3 nav{margin-top:64px}
 }
 @media (max-width:560px){
  .h3 .txt{left:22px;right:22px}
  .h3 h1{flex-direction:column;gap:0;font-size:34px;line-height:1.2}
- .h3 nav{flex-direction:column;gap:0;margin-top:28px}
+ .h3 nav{flex-direction:column;gap:0;margin-top:56px}
  .h3 nav a{font-size:15.5px}
 }
 /* about: one timeline. Stations sit above and below the line in date order;
@@ -844,8 +844,21 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
  #writings .wg.ed>.t h3{font-size:15px!important}
  #writings .wg.ed>.t .sb{display:none!important}
  #writings .wg.ed>.t .lb{font-size:13px!important}
- #writings .wg.ed>article.t .lk{right:12px;bottom:10px;gap:6px;flex-direction:column;align-items:flex-start}
+ #writings .wg.ed>article.t .lk{right:12px;bottom:10px;gap:12px;flex-direction:row;align-items:center}
  #writings .wg.ed>article.t .lk a{font-size:11.5px!important}
  #writings .wg.ed>article.t .ps{display:none!important}
- #writings .wg.ed>article.t:not(.igpost) .tx{padding-bottom:64px!important}
+ #writings .wg.ed>article.t:not(.igpost) .tx{padding-bottom:40px!important}
 }
+/* منوی بالای صفحه‌ها مثلِ صفحهٔ اصلی: پیوندها طوسی، فقط «رزرو جلسه» آبی؛ صفحهٔ فعلی کمی پررنگ‌تر با خطِ زیرش */
+.hd nav a{color:#8E919D;transition:color .2s}
+.hd nav a:hover,.hd nav a:focus-visible{color:var(--blue)}
+.hd nav a[aria-current="page"]{color:#5C606E;border-bottom-color:#5C606E}
+.hd nav a.bk,.hd nav a.bk:hover,.hd nav a.bk[aria-current="page"]{color:var(--paper)}
+/* ترجمه‌ها: پیوندِ اینستاگرام فقط آیکون */
+#writings .wg>article.t .lk a.igl{border-bottom:0!important;display:inline-flex;align-items:center}
+#writings .wg>article.t .lk a.igl svg{width:18px;height:18px}
+/* پستِ اینستاگرام: دکمه‌های ورق زدن کوچک و کم‌رنگ، بالای پست */
+#writings .igb{top:10px!important;transform:none!important;width:24px!important;height:24px!important;background:rgba(251,250,246,.55)!important}
+#writings .igb:hover{background:rgba(251,250,246,.9)!important}
+#writings .igb svg{width:13px!important;height:13px!important}
+#writings .igp{left:10px!important}#writings .ign{right:10px!important}

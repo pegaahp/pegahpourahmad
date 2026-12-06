@@ -228,7 +228,7 @@ function renderWr(){if(!document.getElementById('ed'))return;
  const cnt=f=>ITEMS.filter(f).length;
  /* topics are cut from all the pieces read together, and cut again whenever a new piece is added; a topic or a thinker shows up only once it has at least three pieces */
  const MIN=3,uniq=k=>[...new Set(ITEMS.flatMap(q=>q[k]||[]))].map(v=>[v,cnt(q=>(q[k]||[]).includes(v))]).filter(x=>x[1]>=MIN).sort((a,b)=>b[1]-a[1]);
- const TYPES=[['all','همه',cnt(q=>q.type!=='quote')],['essay','جستارها',cnt(q=>q.type==='essay')],['pub','ترجمه‌ها',cnt(q=>q.type==='pub')],['post','اینستاگرام',cnt(q=>q.type==='post')],['quote','گزیده‌ها',cnt(q=>q.type==='quote')]].filter(t=>t[2]>0);
+ const TYPES=[['all','همه',cnt(q=>q.type!=='quote'&&q.type!=='post')],['essay','جستارها',cnt(q=>q.type==='essay')],['pub','ترجمه‌ها',cnt(q=>q.type==='pub')],['post','اینستاگرام',cnt(q=>q.type==='post')],['quote','گزیده‌ها',cnt(q=>q.type==='quote')]].filter(t=>t[2]>0);
  const TOP=uniq('topics'),WHO=uniq('who');
  const tile=q=>{
   if(q.type==='pub'){const d=q.ts?FAMON(q.ts):'';return `<article class="t" data-type="pub"><div class="tx"><div class="th"><span class="lb">${q.label}</span><h3>${q.title}</h3><p class="ps">${q.pub||''}${d?`<span class="pd">${d}</span>`:''}</p></div><div class="tb">${q.lead?`<p class="ld nt">${q.lead}</p>`:''}<p class="ct" dir="ltr">${q.cite}</p></div></div><div class="lk">${q.web?`<a href="${q.web}" target="_blank" rel="noopener">دیدن در سایت</a>`:''}${q.ig?`<a class="igl" href="${q.ig}" target="_blank" rel="noopener" aria-label="دیدن در اینستاگرام">${IG}</a>`:''}</div></article>`;}
@@ -253,7 +253,7 @@ function renderWr(){if(!document.getElementById('ed'))return;
  /* 2.68: ردیفِ اول دو کارتِ بزرگ (نیمه‌نیمه)، بقیه سه‌تا در ردیف (یک‌سوم)؛ تبلت دوتا، موبایل یکی — ستون‌ها در CSS */
  const layout=()=>{T.forEach(t=>t.classList.remove('fv','big'));const ts=T.filter(t=>!t.hidden);ts.forEach(t=>{t.classList.remove('w','f','ft','wd');t.classList.toggle('v',ITEMS[+t.dataset.i].imgo==='p');t.style.gridColumn='';t.style.gridRow='';t.style.order='';});
   };
- const apply=()=>{let n=0;T.forEach(t=>{const q=ITEMS[+t.dataset.i];const ok=(F==='all'?q.type!=='quote':q.type===F)&&(!K||(q[K]||[]).includes(V));t.hidden=!ok;n+=ok;});document.querySelector('.wnone').hidden=n>0;layout();};
+ const apply=()=>{let n=0;T.forEach(t=>{const q=ITEMS[+t.dataset.i];const ok=(F==='all'?q.type!=='quote'&&q.type!=='post':q.type===F)&&(!K||(q[K]||[]).includes(V));t.hidden=!ok;n+=ok;});document.querySelector('.wnone').hidden=n>0;layout();};
  document.querySelectorAll('.wf2 button').forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;document.querySelectorAll('.wf2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();}));
  const tb=document.querySelector('.wtb'),tl=document.getElementById('wtl');
  if(tb){tb.addEventListener('click',e=>{e.stopPropagation();const o=tl.hidden;tl.hidden=!o;tb.setAttribute('aria-expanded',o);});

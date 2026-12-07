@@ -1,3 +1,10 @@
+/* آمار بازدید (GoatCounter، بی‌کوکی): هر صفحه و هر بخشِ صفحهٔ اصلی جدا شمرده می‌شود، به‌علاوهٔ کلیک روی «رزرو جلسه» و ثبتِ درخواست */
+(function(){const P=()=>location.pathname==='/'||location.pathname==='/index.html'?'/'+(location.hash.slice(1)||'home'):location.pathname.replace(/\.html$/,'');
+let last='';const hit=()=>{const p=P();if(p===last)return;last=p;try{goatcounter.count({path:p})}catch(e){}};
+const wait=f=>{if(window.goatcounter&&goatcounter.count)f();else setTimeout(()=>wait(f),300)};
+window.gcE=(k,t)=>wait(()=>{try{goatcounter.count({path:k,title:t,event:true})}catch(e){}});
+wait(hit);addEventListener('hashchange',()=>wait(hit));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=a.getAttribute('href');if(/^\/reserve/.test(u))gcE('click-reserve'+P().replace(/\//g,'-'),'کلیک رزرو از '+P());},true);})();
 /* ابزارهای مشترک: درخواست با مهلت، تشخیصِ فرمِ پرشده */
 function fetchT(u,o,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||15000);return fetch(u,Object.assign({},o,{signal:c.signal})).finally(()=>clearTimeout(t));}
 function dirty(f){return [...f.querySelectorAll('input:not([type=hidden]):not([name=_honey]),textarea')].some(i=>i.value.trim()!=='');}
@@ -550,7 +557,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelecto
   throw 0;})
  .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در تقویم نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «برای ثبت سؤال کلیک کنید» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});
-function done(when,mail){cSet(null);const ok=$('bok');$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;ST='idle';}
+function done(when,mail){cSet(null);gcE('booking-sent','درخواست رزرو ثبت شد');const ok=$('bok');$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;ST='idle';}
 function reset(){f.reset();DOB.reset();setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
  zW.hidden=true;zB.textContent='تغییر';zB.setAttribute('aria-expanded','false');detect();$('bok').hidden=true;f.hidden=false;}
 

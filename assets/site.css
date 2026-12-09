@@ -861,6 +861,12 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #writings .igb:hover{background:rgba(251,250,246,.9)!important}
 #writings .igb svg{width:13px!important;height:13px!important}
 #writings .igp{left:10px!important}#writings .ign{right:10px!important}
+/* پستِ اینستاگرام: «اسلایدِ بعد» روی همان فلش و نقطه‌های پایینِ چپِ خودِ تصویر کار می‌کند؛ دکمه تقریباً شفاف است تا فلشِ تصویر دیده شود. «اسلایدِ قبل» کم‌رنگ‌تر، بالا چپ */
+#writings .igb{background:rgba(251,250,246,.32)!important}
+#writings .ign{top:auto!important;right:auto!important;left:6%!important;bottom:2.2%!important;width:30%!important;height:7%!important;background:transparent!important;color:transparent!important;border-radius:4px!important}
+#writings .ign:hover{background:rgba(251,250,246,.16)!important}
+#writings .ign:focus-visible{outline:2px solid rgba(251,250,246,.8);outline-offset:2px}
+@media (max-width:720px){#writings .wg.ed>.t.igpost{aspect-ratio:3/4}}
 /* فیلترِ تب‌ها: کارتِ پنهان‌شده واقعاً پنهان بماند (قاعدهٔ گریدِ یکدست display را می‌گیرد) */
 #writings .wg.ed>.t[hidden]{display:none!important}
 

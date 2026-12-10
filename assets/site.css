@@ -883,3 +883,46 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 .fq .fqa:hover{color:var(--ochre)}
 @media (max-width:1100px){.fq .fqa{font-size:20px}}
 @media (max-width:560px){.fq .fqa{font-size:16px}.fq .fqa .tg{font-size:19px}}
+/* رزرو: گفت‌وگوی آشنایی / جلسهٔ درمان (دسامبر ۲۰۲۶) */
+#bm [hidden]{display:none!important}
+#bm .mt{display:flex;border-bottom:1px solid rgba(255,255,255,.35)}
+#bm .mt button{all:unset;cursor:pointer;flex:1;text-align:center;font-family:"Eps";font-size:15px;line-height:1.5;padding:2px 0 10px;color:#fff;opacity:.7;border-bottom:2px solid transparent;margin-bottom:-1px}
+#bm .mt button small{display:block;font-family:"Eps";font-size:11.5px;opacity:.85;margin-top:2px}
+#bm .mt button[aria-pressed=true]{font-family:"EpsB";opacity:1;border-bottom-color:#fff}
+#bm .mt button:focus-visible{outline:1px solid #fff;outline-offset:2px}
+#bm .ia{display:grid;gap:10px}
+#bm .ih{margin:4px 0 0;font-family:"EpsB";font-size:14px;line-height:1.5;color:#fff}
+#bm .nr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bm .nr button{all:unset;cursor:pointer;text-align:center;border:1px solid rgba(255,255,255,.55);padding:6px 4px;color:#fff;font-family:"Eps";font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bm .nr button b{display:block;font-family:"EpsB";font-weight:normal;font-size:16px;color:inherit}
+#bm .nr button:disabled{opacity:.4;cursor:default}
+#bm .nr button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+#bm .nr button:not(:disabled):hover,#bm .nr button:focus-visible{border-color:#fff}
+#bm .wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+#bm .wk button{all:unset;cursor:pointer;text-align:center;color:#C9D1F0;font-family:"Eps";font-size:12px;padding:4px 0 5px;line-height:1.6}
+#bm .wk button b{display:block;font-family:"EpsB";font-weight:normal;font-size:15px;color:#fff}
+#bm .wk button:disabled{opacity:.35;cursor:default}
+#bm .wk button[aria-pressed=true]{background:#fff;color:var(--blue)}
+#bm .wk button[aria-pressed=true] b{color:var(--blue)}
+#bm .wk button:not(:disabled):hover,#bm .wk button:focus-visible{outline:1px solid #fff;outline-offset:-1px}
+#bm .in{display:grid;gap:14px}
+#bm .in h2{margin:0;font-family:"EpsB";font-weight:normal;font-size:17px;line-height:1.5}
+#bm .rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--blue)}
+#bm .rg button{all:unset;cursor:pointer;text-align:center;padding:8px 2px;font-family:"EpsB";font-size:14px;line-height:1.5;color:var(--blue);border-left:1px solid var(--blue)}
+#bm .rg button:last-child{border-left:0}
+#bm .rg button[aria-pressed=true]{background:var(--blue);color:#fff}
+#bm .rg button:disabled{color:rgba(28,57,187,.3);cursor:default}
+#bm .rg button:focus-visible,#bm .tm button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#bm .tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bm .tm button{all:unset;cursor:pointer;text-align:center;border:1px solid var(--hair);padding:8px 0;font-family:"EpsB";font-size:15px;line-height:1.5;color:var(--blue);background:#fff}
+#bm .tm button:hover{border-color:var(--blue)}
+#bm .tm button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+#bm .cmt{display:flex;gap:10px;min-width:0}
+#bm .cmt label{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--box);background:#fff;height:44px;box-sizing:border-box;font-family:"EpsB";font-size:14px;color:var(--blue);cursor:pointer;white-space:nowrap}
+#bm .cmt input{position:absolute;opacity:0;width:1px!important;height:1px!important;padding:0!important;border:0!important;pointer-events:none}
+#bm .cmt i{width:12px;height:12px;border:1.5px solid var(--blue);border-radius:50%;box-sizing:border-box;flex:none}
+#bm .cmt label:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+#bm .cmt label:has(input:checked) i{background:radial-gradient(circle,var(--blue) 2.5px,transparent 3px)}
+#bm .cmt label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:1px}
+#bm .cal-p{display:flex;flex-direction:column}
+#bm .cal-p>.cal-c{flex:1}

@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://pourahmad.com/reserve">
 <link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <script>window.__SL=fetch("https://script.google.com/macros/s/AKfycbwnD0VtCaNT4zQyTtXyxfswhReCAKc6MyWBjhZYvqRfE-AIbM2_9eOU9B8NgdHoyqmP/exec?a=slots").then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
-<link rel="stylesheet" href="/assets/site.css?v=20261210a">
+<link rel="stylesheet" href="/assets/site.css?v=20261210b">
 <script data-goatcounter="https://pourahmad.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
 </head>
 <body data-page="reserve">
@@ -27,13 +27,21 @@
   <input type="hidden" name="_subject" value="رزرو تازه از سایت"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="تاریخ_تولد" id="bbd"><input type="hidden" name="سن" id="bag"><input type="hidden" name="کشور" id="bcov"><input type="hidden" name="منطقه_زمانی" id="btzv">
-  <input type="hidden" name="زمان_جلسه" id="bslot"><input type="hidden" name="زمان_جلسه_ISO" id="bslotiso"><input type="hidden" name="زمان_جلسه_به_وقت_من" id="bslothome">
+  <input type="hidden" name="زمان_جلسه" id="bslot"><input type="hidden" name="زمان_جلسه_ISO" id="bslotiso"><input type="hidden" name="زمان_جلسه_به_وقت_من" id="bslothome"><input type="hidden" name="نوع_جلسه" id="bty" value="گفت‌وگوی آشنایی">
   <div class="rv">
    <aside class="cal-p" aria-label="انتخاب زمان جلسه">
-    <div class="cal-h"><span id="bcm" aria-live="polite"></span></div>
-    <div class="cal-g" id="bcg"></div>
+    <div class="mt" role="group" aria-label="نوع رزرو"><button type="button" data-m="i" aria-pressed="true">گفت‌وگوی آشنایی<small>15 دقیقه · رایگان</small></button><button type="button" data-m="s" aria-pressed="false">جلسهٔ درمان<small>50 دقیقه</small></button></div>
+    <div class="cal-h" data-s hidden><span id="bcm" aria-live="polite"></span></div>
+    <div class="cal-g" id="bcg" data-s hidden></div>
+    <div class="ia" id="bia" data-i hidden>
+     <p class="ih">نزدیک‌ترین زمان‌ها</p>
+     <div class="nr" id="bnr"></div>
+     <p class="ih">یا روز را انتخاب کنید</p>
+     <div class="wk" id="bwk"></div>
+    </div>
     <div class="cal-c" id="bpk" tabindex="-1">
-     <h2>رزرو جلسه</h2>
+     <h2 data-s hidden>رزرو جلسه</h2>
+     <div class="in" id="bin" data-i hidden><h2 id="bid" aria-live="polite"></h2><div class="rg" id="brg" role="group" aria-label="بازهٔ ساعت"></div><div class="tm" id="btm" role="group" aria-label="ساعت"></div></div>
      <p class="bk-st ld" id="bnone">در حال بارگیریِ زمان‌ها…</p>
      <div id="slots" hidden>
       <div class="cf2"><span id="bday" aria-live="polite"></span></div>
@@ -41,7 +49,7 @@
      </div>
      <p class="cz">ساعت‌ها به وقتِ <span id="btzl"></span> · <button type="button" class="bk-l" id="btzc" aria-expanded="false">تغییر</button></p>
      <div id="btzw" hidden><select id="btz" dir="ltr" aria-label="منطقهٔ زمانی"></select></div>
-     <p class="cf">جلسه‌ی اول به‌منظور آشنایی برگزار می‌شود، حدود ۱۵ دقیقه طول می‌کشد و مشمول هزینه نیست.</p>
+     <p class="cf" data-i>جلسه‌ی اول به‌منظور آشنایی برگزار می‌شود، حدود ۱۵ دقیقه طول می‌کشد و مشمول هزینه نیست.</p>
      <small class="bk-e" hidden></small>
     </div>
    </aside>
@@ -56,9 +64,10 @@
     <div class="lf"><label for="bem">آدرس ایمیل</label><input name="email" id="bem" type="email" dir="ltr" autocomplete="email" maxlength="80"><small class="bk-e" hidden></small></div>
     <div class="lf"><label for="bco">کشور محل سکونت</label><select id="bco"></select><small class="bk-e" hidden></small></div>
     <div class="lf"><label for="bph">شماره تماس</label><input name="شماره_تماس" id="bph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="16"><small class="bk-e" hidden></small></div>
+    <div class="lf"><span class="lfl" id="bcml">روش تماس</span><div class="cmt" role="radiogroup" aria-labelledby="bcml"><label><input type="radio" name="روش_تماس" value="گوگل میت" checked><i aria-hidden="true"></i>گوگل میت</label><label><input type="radio" name="روش_تماس" value="فیس‌تایم"><i aria-hidden="true"></i>فیس‌تایم</label></div></div>
     <div class="lf"><label for="bjob">شغل <span class="op">(اختیاری)</span></label><input name="شغل" id="bjob" autocomplete="organization-title" maxlength="40" data-k="txt"><small class="bk-e" hidden></small></div>
     <div class="lf lft"><label for="bnt">توضیحات <span class="op">(اختیاری)</span></label><div class="tw"><textarea name="توضیح" id="bnt" maxlength="2000" rows="1"></textarea><button type="button" class="ntb" aria-controls="bnt" aria-expanded="false" aria-label="باز کردنِ کادرِ توضیحات"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M1.5 7h11"/></svg></button></div></div>
-    <p class="fin">تأیید نهایی زمان جلسه ظرف حداکثر ۴۸ ساعت از طریق ایمیل به اطلاع شما خواهد رسید.</p>
+    <p class="fin" data-s hidden>تأیید نهایی زمان جلسه ظرف حداکثر ۴۸ ساعت از طریق ایمیل به اطلاع شما خواهد رسید.</p><p class="fin" data-i>تأیید نهایی پیش از زمان گفت‌وگو از طریق ایمیل به اطلاع شما خواهد رسید.</p>
     <div class="go"><button type="submit">ثبت درخواست</button><button type="button" class="qlink rqt" aria-haspopup="dialog" aria-expanded="false">برای ثبت سؤال کلیک کنید</button></div>
     <p class="bk-msg" id="berr" role="alert" hidden></p>
    </div>
@@ -66,8 +75,8 @@
  </form>
  <div class="bk-ok" id="bok" role="status" tabindex="-1" hidden>
   <h2>درخواستِ رزرو ثبت شد.</h2>
-  <p>زمانِ جلسهٔ اول: <span id="boks"></span></p>
-  <p>تأیید نهایی حداکثر ظرف ۴۸ ساعت به <bdi id="boke"></bdi> ایمیل می‌شود.</p>
+  <p><span id="bokl">زمانِ جلسهٔ اول</span>: <span id="boks"></span></p>
+  <p><span id="bokw">تأیید نهایی حداکثر ظرف ۴۸ ساعت</span> به <bdi id="boke"></bdi> ایمیل می‌شود.</p>
   <a href="/" class="bk-l">بازگشت به صفحهٔ اصلی</a>
  </div>
 </div>
@@ -86,5 +95,5 @@
 </div></div>
  </main>
 </div></div></section>
-<script src="/assets/site.js?v=20261210a"></script>
+<script src="/assets/site.js?v=20261210b"></script>
 </body></html>

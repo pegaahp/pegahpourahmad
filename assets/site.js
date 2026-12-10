@@ -339,7 +339,7 @@ if(em){const ce=()=>{em.value=em.value.trim();em.setCustomValidity(!em.value?'ل
 ;
 /* صفحه‌های دیگر: در وقتِ بیکاریِ مرورگر، زمان‌های رزرو از پیش گرفته و نگه داشته می‌شوند تا صفحهٔ رزرو فوراً باز شود */
 (function(){if(document.body.dataset.page==='reserve')return;let c=null;try{c=JSON.parse(localStorage.getItem('pp_slots')||'null');}catch(e){return}
- if(c&&Date.now()-c.t<10*60e3)return;const go=()=>fetchT("https://script.google.com/macros/s/AKfycbwnD0VtCaNT4zQyTtXyxfswhReCAKc6MyWBjhZYvqRfE-AIbM2_9eOU9B8NgdHoyqmP/exec?a=slots",{},15000).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok)try{localStorage.setItem('pp_slots',JSON.stringify({t:Date.now(),s:j.slots||[]}));}catch(e){}}).catch(()=>{});
+ if(c&&Date.now()-c.t<10*60e3)return;const go=()=>fetchT("https://script.google.com/macros/s/AKfycbwnD0VtCaNT4zQyTtXyxfswhReCAKc6MyWBjhZYvqRfE-AIbM2_9eOU9B8NgdHoyqmP/exec?a=slots",{},15000).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok)try{localStorage.setItem('pp_slots',JSON.stringify({t:Date.now(),s:j.slots||[],i:j.intro||[]}));}catch(e){}}).catch(()=>{});
  (window.requestIdleCallback||(f=>setTimeout(f,1500)))(go,{timeout:4000});})();
 ;
 /* 3.1 رزرو جلسه — تقویم (راست): روز و ساعت؛ فرم (چپ): مشخصات. زمان‌های خالی از اسکریپتِ گوگل (SCRIPT_URL) خوانده و فرم به همان فرستاده می‌شود. نامِ فیلدها همان قبلی است. */
@@ -360,6 +360,10 @@ const PRI={US:'America/New_York',CA:'America/Toronto',RU:'Europe/Moscow',AU:'Aus
 
 /* ── وضعیت ── */
 let SL=null,ST='idle',TZ=LOC,CC='',PICK=null,BUSY=false,BY=new Map(),DAY='';
+/* گفت‌وگوی آشنایی (پیش‌فرض) یا جلسهٔ درمان */
+let MODE='i',IL=null,IDAY='',IRG=-1;
+const I_LEAD=8*3600e3,I_SPAN=7*864e5;   /* آشنایی: از ۸ ساعت بعد تا یک هفته بعد */
+const I_RG=[[8,12],[12,17],[17,22]];     /* بازه‌های ساعت به وقتِ مراجع */
 
 /* ── زمان و تاریخ به وقتِ مراجع ── */
 const cal=()=>CC==='IR'?'fa-IR-u-ca-persian-nu-latn':'fa-IR-u-ca-gregory-nu-latn';
@@ -377,16 +381,16 @@ function off(z){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:z,timeZone
 /* سرعت: درخواستِ زمان‌ها از همان بالای صفحه (window.__SL) شروع می‌شود؛ آخرین فهرستِ گرفته‌شده هم در مرورگر می‌ماند
    و تا رسیدنِ فهرستِ تازه همان نشان داده می‌شود. زمانی که در این فاصله رزرو شده باشد، موقعِ ثبت با «taken» رد می‌شود. */
 const SK='pp_slots',SMAX=12*3600e3;
-const cGet=()=>{try{const c=JSON.parse(localStorage.getItem(SK)||'null');return c&&Date.now()-c.t<SMAX&&Array.isArray(c.s)?c.s:null;}catch(e){return null}};
-const cSet=s=>{try{s?localStorage.setItem(SK,JSON.stringify({t:Date.now(),s})):localStorage.removeItem(SK);}catch(e){}};
+const cGet=()=>{try{const c=JSON.parse(localStorage.getItem(SK)||'null');return c&&Date.now()-c.t<SMAX&&Array.isArray(c.s)&&Array.isArray(c.i)?c:null;}catch(e){return null}};
+const cSet=j=>{try{j?localStorage.setItem(SK,JSON.stringify({t:Date.now(),s:j.slots||[],i:j.intro||[]})):localStorage.removeItem(SK);}catch(e){}};
 const toD=a=>(a||[]).map(x=>new Date(x)).filter(d=>!isNaN(d));
 let LOADING=false,STALE=false;
 function load(force){if(LOADING||(ST==='ok'&&!force&&!STALE))return;LOADING=true;
- if(ST!=='ok'){const c=cGet();if(c){SL=toD(c);ST='ok';STALE=true;}else ST='load';}paint();
+ if(ST!=='ok'){const c=cGet();if(c){SL=toD(c.s);IL=toD(c.i);ST='ok';STALE=true;}else ST='load';}paint();
  const get=n=>fetchT(SCRIPT_URL+'?a=slots'+(n?'&r='+n:''),{},15000).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!j||!j.ok)throw 0;return j});
  const pre=!force&&window.__SL;window.__SL=null;
  (pre?pre.then(j=>{if(!j||!j.ok)throw 0;return j}):Promise.reject()).catch(()=>get(0)).catch(()=>get(1))
-  .then(j=>{SL=toD(j.slots);ST='ok';STALE=false;cSet(j.slots||[]);}).catch(()=>{if(ST!=='ok'){SL=[];ST='err';}})
+  .then(j=>{SL=toD(j.slots);IL=toD(j.intro);ST='ok';STALE=false;cSet(j);}).catch(()=>{if(ST!=='ok'){SL=[];IL=[];ST='err';}})
   .finally(()=>{LOADING=false;paint();});}
 function winDays(){const s=new Date(DK(new Date(Date.now()+LEAD_MS))+'T12:00:00Z'),W=[];for(let i=0;i<WIN_DAYS;i++)W.push(new Date(+s+i*864e5).toISOString().slice(0,10));return W;}
 function avail(){const a=Date.now()+LEAD_MS,W=new Set(winDays());return (SL||[]).filter(d=>d>a&&W.has(DK(d))).sort((x,y)=>x-y);}
@@ -399,7 +403,8 @@ const UP=(d,o)=>{const r={};new Intl.DateTimeFormat('en-US-u-ca-'+CS()+'-nu-latn
 const UK=d=>d.toISOString().slice(0,10);
 const MK=d=>{const p=UP(d,{year:'numeric',month:'numeric'});return p.year+'-'+p.month;};
 let DAYS=new Map(),DAYK='';
-function paint(){
+function paint(){if(MODE==='i')paintI();else paintS();}
+function paintS(){
  if(ST!=='ok'){stx.hidden=false;stx.className='bk-st'+(ST==='err'?' err':' ld');
   if(ST==='err'){stx.innerHTML='زمان‌ها بارگیری نشد. <button type="button" class="bk-l">دوباره امتحان کنید</button>';stx.querySelector('button').onclick=()=>load(true);}else stx.textContent='در حال بارگیریِ زمان‌ها…';
   sl.hidden=true;DAYS=new Map();drawCal();return;}
@@ -446,6 +451,44 @@ function drawCal(){
   if(DAYS.has(k)){b.className='av';b.setAttribute('aria-pressed',String(k===DAYK));b.onclick=()=>{selDay(k,PICK?HM(PICK):'');fix(pk);};}else b.disabled=true;
   cg.append(b);});}
 const opt=(v,x)=>{const o=document.createElement('option');o.value=v;o.textContent=x;return o;};
+
+/* ── گفت‌وگوی آشنایی: نزدیک‌ترین زمانِ امروز و فردا و پس‌فردا؛ یا روز ← بازهٔ ساعت ← ساعت ── */
+const ia=$('bia'),inb=$('bin'),nrE=$('bnr'),wkE=$('bwk'),rgE=$('brg'),tmE=$('btm'),idE=$('bid');
+const rgOf=d=>{const m=MIN(d);return I_RG.findIndex(([a,b])=>m>=a*60&&m<b*60);};
+function iavail(){const a=Date.now()+I_LEAD,z=Date.now()+I_SPAN;return (IL||[]).filter(d=>d>a&&d<z&&rgOf(d)>=0).sort((x,y)=>x-y);}
+function ikeys(){const K=[];for(let i=0;i<=7;i++){const k=DK(new Date(Date.now()+i*864e5));if(!K.includes(k))K.push(k);}return K;}
+const ib=(cls,html,on,dis,pr)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;b.innerHTML=html;if(dis)b.disabled=true;else b.onclick=on;b.setAttribute('aria-pressed',String(!!pr));return b;};
+function ichoose(d){IDAY=DK(d);IRG=rgOf(d);setPick(d);fix(pk);paintI();}
+function paintI(){
+ const show=v=>{ia.hidden=!v;inb.hidden=!v;};sl.hidden=true;
+ if(ST!=='ok'){show(false);stx.hidden=false;stx.className='bk-st'+(ST==='err'?' err':' ld');
+  if(ST==='err'){stx.innerHTML='زمان‌ها بارگیری نشد. <button type="button" class="bk-l">دوباره امتحان کنید</button>';stx.querySelector('button').onclick=()=>load(true);}else stx.textContent='در حال بارگیریِ زمان‌ها…';return;}
+ const L=iavail(),BYD=new Map();L.forEach(d=>{const k=DK(d);BYD.has(k)?BYD.get(k).push(d):BYD.set(k,[d]);});
+ if(PICK&&!L.some(d=>+d===+PICK))setPick(null);
+ if(!L.length){show(false);stx.hidden=false;stx.className='bk-st';stx.textContent='فعلاً زمانِ خالی‌ای نیست. اگر سؤالی دارید، از «برای ثبت سؤال کلیک کنید» پیام بدهید.';return;}
+ stx.hidden=true;show(true);
+ if(!PICK){ichoose(L[0]);return;}
+ if(!BYD.has(IDAY)){IDAY=DK(PICK);IRG=rgOf(PICK);}
+ const K=ikeys(),day=k=>{const ds=BYD.get(k);return ds?ds[0]:new Date(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10),12));};
+ /* نزدیک‌ترین‌ها */
+ nrE.textContent='';K.slice(0,3).forEach((k,i)=>{const ds=BYD.get(k),f=ds&&ds[0],lb=i===0?'امروز':i===1?'فردا':WDN(day(k));
+  nrE.append(ib('',lb+'<b>'+(f?HM(f):'—')+'</b>',()=>ichoose(f),!f,f&&+f===+PICK));});
+ /* روزها */
+ wkE.textContent='';K.forEach(k=>{const d=day(k),has=BYD.has(k),wn=new Intl.DateTimeFormat('fa-IR',{weekday:'narrow',timeZone:has?TZ:'UTC'}).format(d),dn=has?parts(d,{day:'numeric'}).day:UP(d,{day:'numeric'}).day;
+  const b=ib('',wn+'<b>'+dn+'</b>',()=>{IDAY=k;const ds=BYD.get(k);IRG=rgOf(ds[0]);setPick(ds[0]);fix(pk);paintI();},!has,k===IDAY);
+  b.setAttribute('aria-label',new Intl.DateTimeFormat('fa-IR',{weekday:'long',timeZone:has?TZ:'UTC'}).format(d)+' '+(has?DM(d):''));wkE.append(b);});
+ /* بازه‌ها و ساعت‌ها */
+ const ds=BYD.get(IDAY)||[];idE.textContent=ds.length?WDN(ds[0])+' '+DM(ds[0]):'';
+ if(!ds.some(d=>rgOf(d)===IRG))IRG=ds.length?rgOf(ds[0]):-1;
+ rgE.textContent='';I_RG.forEach(([a,b],i)=>{const first=ds.find(d=>rgOf(d)===i);
+  rgE.append(ib('',a+' تا '+b,()=>{IRG=i;setPick(first);fix(pk);paintI();},!first,i===IRG));});
+ tmE.textContent='';ds.filter(d=>rgOf(d)===IRG).forEach(d=>tmE.append(ib('',HM(d),()=>{setPick(d);fix(pk);paintI();},false,PICK&&+d===+PICK)));}
+/* تعویضِ نوعِ رزرو */
+document.querySelectorAll('#bm .mt button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;if(m===MODE)return;setMode(m);}));
+function setMode(m){MODE=m;setPick(null);IDAY='';IRG=-1;
+ document.querySelectorAll('#bm .mt button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.m===m)));
+ document.querySelectorAll('#bm [data-i]').forEach(x=>x.hidden=m!=='i');document.querySelectorAll('#bm [data-s]').forEach(x=>x.hidden=m!=='s');
+ $('bty').value=m==='i'?'گفت‌وگوی آشنایی':'جلسهٔ درمان';fix(pk);if(m==='s')ia.hidden=inb.hidden=true;else sl.hidden=true;paint();}
 
 function setPick(d){PICK=d;const has=!!d;
  $('bslot').value=has?LONG(d)+' (به وقتِ '+TZ+')':'';$('bslotiso').value=has?d.toISOString():'';
@@ -534,8 +577,8 @@ const V={bnm:()=>{nm.value=norm(nm.value);return /^\S{2,}(\s\S+)+$/.test(nm.valu
  bem:()=>{em.value=em.value.trim();return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em.value)?'':(em.value?'نشانیِ ایمیل درست نیست.':'ایمیل را بنویسید.');}};
 f.addEventListener('focusout',e=>{const v=V[e.target.id];if(v&&e.target.value.trim()){const m=v();if(m)mark(e.target,m);}});
 function check(){const E=[],add=(el,m)=>E.push([el,m]);
- if(PICK&&+PICK<=Date.now()+LEAD_MS){setPick(null);paint();add(pk,'این زمان دیگر در دسترس نیست؛ زمانِ دیگری انتخاب کنید.');}
- else if(!PICK)add(pk,ST==='ok'&&avail().length?'روز و ساعت را انتخاب کنید.':'فعلاً زمانی برای انتخاب نیست.');
+ if(PICK&&+PICK<=Date.now()+(MODE==='i'?I_LEAD:LEAD_MS)){setPick(null);paint();add(pk,'این زمان دیگر در دسترس نیست؛ زمانِ دیگری انتخاب کنید.');}
+ else if(!PICK)add(pk,ST==='ok'&&(MODE==='i'?iavail():avail()).length?'روز و ساعت را انتخاب کنید.':'فعلاً زمانی برای انتخاب نیست.');
  {const m=V.bnm();if(m)add(nm,m);}
  {const m=DOB.check();if(m)add($('bdi'),m);}
  {const m=V.bem();if(m)add(em,m);}
@@ -555,11 +598,11 @@ f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelecto
  BUSY=true;sb.disabled=true;
  fetchT(SCRIPT_URL,{method:'POST',body:JSON.stringify(data)},45000).then(r=>r.json()).then(j=>{
   if(j&&j.ok){done(when,mail);return;}
-  if(j&&j.reason==='taken'){const gone=PICK;SL=(SL||[]).filter(d=>+d!==+gone);setPick(null);paint();load(true);showErr([[pk,'این زمان همین حالا رزرو شد؛ لطفاً زمانِ دیگری انتخاب کنید.']]);return;}
+  if(j&&j.reason==='taken'){const gone=PICK;SL=(SL||[]).filter(d=>+d!==+gone);IL=(IL||[]).filter(d=>+d!==+gone);setPick(null);paint();load(true);showErr([[pk,'این زمان همین حالا رزرو شد؛ لطفاً زمانِ دیگری انتخاب کنید.']]);return;}
   throw 0;})
  .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در تقویم نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «برای ثبت سؤال کلیک کنید» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});
-function done(when,mail){cSet(null);gcE('booking-sent','درخواست رزرو ثبت شد');const ok=$('bok');$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;ST='idle';}
+function done(when,mail){cSet(null);gcE('booking-sent','درخواست رزرو ثبت شد');const ok=$('bok');$('bokl').textContent=MODE==='i'?'زمانِ گفت‌وگوی آشنایی':'زمانِ جلسهٔ اول';$('bokw').textContent=MODE==='i'?'تأیید نهایی پیش از زمان گفت‌وگو':'تأیید نهایی حداکثر ظرف ۴۸ ساعت';$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;IL=null;ST='idle';}
 function reset(){f.reset();DOB.reset();setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
  zW.hidden=true;zB.textContent='تغییر';zB.setAttribute('aria-expanded','false');detect();$('bok').hidden=true;f.hidden=false;}
 

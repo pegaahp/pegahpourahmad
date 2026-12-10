@@ -926,3 +926,4 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .cmt label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:1px}
 #bm .cal-p{display:flex;flex-direction:column}
 #bm .cal-p>.cal-c{flex:1}
+@media (max-width:520px){#bm .cmt{gap:6px}#bm .cmt label{gap:5px;font-size:13px;padding:0 4px}#bm .cmt i{width:10px;height:10px}}

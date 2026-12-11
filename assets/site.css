@@ -927,3 +927,14 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .cal-p{display:flex;flex-direction:column}
 #bm .cal-p>.cal-c{flex:1}
 @media (max-width:520px){#bm .cmt{gap:6px}#bm .cmt label{gap:5px;font-size:13px;padding:0 4px}#bm .cmt i{width:10px;height:10px}}
+/* راه تأیید گفت‌وگوی آشنایی: آیکون‌ها داخل جمله */
+#bm .fin.chf{line-height:2.4}
+#bm .chs{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;margin:0 2px}
+#bm .chs label{position:relative;display:inline-flex;align-items:center;gap:5px;padding:2px 3px;border-radius:13px;cursor:pointer;opacity:.5;transition:opacity .15s}
+#bm .chs label:hover{opacity:1}
+#bm .chs input{position:absolute;opacity:0;width:1px!important;height:1px!important;padding:0!important;border:0!important;pointer-events:none}
+#bm .chs img{width:18px;height:18px;display:block;flex:none}
+#bm .chs b{display:none;font-family:"EpsB";font-weight:normal;font-size:12.5px;line-height:1;color:var(--blue);direction:ltr}
+#bm .chs label:has(input:checked){opacity:1;padding:2px 3px 2px 9px;background:#fff;box-shadow:0 0 0 1px var(--hair)}
+#bm .chs label:has(input:checked) b{display:inline}
+#bm .chs label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:1px}

@@ -489,7 +489,7 @@ document.querySelectorAll('#bm .mt button').forEach(b=>b.addEventListener('click
 let CHU=false;const chI=[...document.querySelectorAll('#bm .chs input')];
 chI.forEach(x=>x.addEventListener('change',()=>{CHU=true;}));
 document.querySelectorAll('#bm .cmt input').forEach(x=>x.addEventListener('change',()=>{if(CHU||!x.checked)return;const want=x.value==='فیس‌تایم'?'iMessage':'Email';chI.forEach(c=>c.checked=c.value===want);}));
-function setMode(m){MODE=m;setPick(null);IDAY='';IRG=-1;chI.forEach(c=>c.disabled=m!=='i');
+function setMode(m){MODE=m;setPick(null);IDAY='';IRG=-1;$('bfh').textContent=m==='i'?'۴':'۲۴';
  document.querySelectorAll('#bm .mt button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.m===m)));
  document.querySelectorAll('#bm [data-i]').forEach(x=>x.hidden=m!=='i');document.querySelectorAll('#bm [data-s]').forEach(x=>x.hidden=m!=='s');
  $('bty').value=m==='i'?'گفت‌وگوی آشنایی':'جلسهٔ درمان';fix(pk);if(m==='s')ia.hidden=inb.hidden=true;else sl.hidden=true;paint();}
@@ -606,7 +606,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelecto
   throw 0;})
  .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در تقویم نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «برای ثبت سؤال کلیک کنید» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});
-function done(when,mail){cSet(null);gcE('booking-sent','درخواست رزرو ثبت شد');const ok=$('bok');$('bokl').textContent=MODE==='i'?'زمانِ گفت‌وگوی آشنایی':'زمانِ جلسهٔ اول';$('bokw').textContent=MODE==='i'?'تأیید نهایی پیش از زمان گفت‌وگو':'تأیید نهایی حداکثر ظرف ۴۸ ساعت';$('boks').textContent=when;$('boke').textContent=mail;f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;IL=null;ST='idle';}
+function done(when,mail){cSet(null);gcE('booking-sent','درخواست رزرو ثبت شد');const ok=$('bok');$('bokl').textContent=MODE==='i'?'زمانِ گفت‌وگوی آشنایی':'زمانِ جلسهٔ اول';$('bokw').textContent=MODE==='i'?'۴':'۲۴';$('boks').textContent=when;{const c=(chI.find(x=>x.checked)||{}).value||'Email';$('boke').textContent=c==='Email'&&mail?'Email ('+mail+')':c;}f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;IL=null;ST='idle';}
 function reset(){f.reset();DOB.reset();CHU=false;setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
  zW.hidden=true;zB.textContent='تغییر';zB.setAttribute('aria-expanded','false');detect();$('bok').hidden=true;f.hidden=false;}
 

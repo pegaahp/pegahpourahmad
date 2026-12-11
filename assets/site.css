@@ -938,3 +938,11 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .chs label:has(input:checked){opacity:1;padding:2px 3px 2px 9px;background:#fff;box-shadow:0 0 0 1px var(--hair)}
 #bm .chs label:has(input:checked) b{display:inline}
 #bm .chs label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:1px}
+/* «قبلاً اطلاعاتم را ثبت کرده‌ام» */
+#bm .rt{display:flex;align-items:center;gap:8px;font-family:"EpsB";font-size:14px;line-height:1.5;color:var(--blue);cursor:pointer;margin:0 0 2px;width:fit-content}
+#bm .rt input{all:unset;flex:none;width:16px;height:16px;border:1.5px solid var(--blue);box-sizing:border-box;display:inline-grid;place-content:center;background:#fff;cursor:pointer}
+#bm .rt input:checked{background:var(--blue)}
+#bm .rt input:checked::after{content:"";width:8px;height:4px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+#bm .rt input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#bm .lf.off{opacity:.35}
+#bm .lf.off *{cursor:default}

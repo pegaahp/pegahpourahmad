@@ -491,6 +491,12 @@ function setURL(m){try{history.replaceState(null,'',m==='i'?'/contact':'/reserve
 let CHU=false;const chI=[...document.querySelectorAll('#bm .chs input')];
 chI.forEach(x=>x.addEventListener('change',()=>{CHU=true;}));
 document.querySelectorAll('#bm .cmt input').forEach(x=>x.addEventListener('change',()=>{if(CHU||!x.checked)return;const want=x.value==='فیس‌تایم'?'iMessage':'Email';chI.forEach(c=>c.checked=c.value===want);}));
+/* «قبلاً اطلاعاتم را ثبت کرده‌ام»: فقط نام، روش تماس، و ایمیل (گوگل میت) یا شماره (فیس‌تایم) */
+function applyRet(){const r=$('bret').checked,cm=(f.querySelector('.cmt input:checked')||{}).value;
+ const off={bdi:r,bco:r,bjob:r,bem:r&&cm!=='گوگل میت',bph:r&&cm!=='فیس‌تایم'};
+ Object.keys(off).forEach(id=>{const e=$(id),row=e.closest('.lf');e.disabled=off[id];row.classList.toggle('off',off[id]);if(off[id]){row.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);e.removeAttribute('aria-invalid');}});
+ ['bbd','bag','bcov'].forEach(id=>{$(id).disabled=r;});}
+$('bret').addEventListener('change',applyRet);f.querySelectorAll('.cmt input').forEach(x=>x.addEventListener('change',applyRet));
 function setMode(m){MODE=m;setPick(null);IDAY='';IRG=-1;$('bfh').textContent=m==='i'?'۴':'۲۴';
  document.querySelectorAll('#bm .mt button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.m===m)));
  document.querySelectorAll('#bm [data-i]').forEach(x=>x.hidden=m!=='i');document.querySelectorAll('#bm [data-s]').forEach(x=>x.hidden=m!=='s');
@@ -586,11 +592,11 @@ function check(){const E=[],add=(el,m)=>E.push([el,m]);
  if(PICK&&+PICK<=Date.now()+(MODE==='i'?I_LEAD:LEAD_MS)){setPick(null);paint();add(pk,'این زمان دیگر در دسترس نیست؛ زمانِ دیگری انتخاب کنید.');}
  else if(!PICK)add(pk,ST==='ok'&&(MODE==='i'?iavail():avail()).length?'روز و ساعت را انتخاب کنید.':'فعلاً زمانی برای انتخاب نیست.');
  {const m=V.bnm();if(m)add(nm,m);}
- {const m=DOB.check();if(m)add($('bdi'),m);}
- {const m=V.bem();if(m)add(em,m);}
- if(!CC)add(cS,'کشور محل سکونت را انتخاب کنید.');
- {const m=V.bph();if(m)add(ph,m);}
- {const m=V.bjob();if(m)add(jb,m);}
+ if(!$('bdi').disabled){const m=DOB.check();if(m)add($('bdi'),m);}
+ if(!em.disabled){const m=V.bem();if(m)add(em,m);}
+ if(!cS.disabled&&!CC)add(cS,'کشور محل سکونت را انتخاب کنید.');
+ if(!ph.disabled){const m=V.bph();if(m)add(ph,m);}
+ if(!jb.disabled){const m=V.bjob();if(m)add(jb,m);}
  return E;}
 function showErr(E){E.sort((x,y)=>x[0].compareDocumentPosition(y[0])&4?-1:1);E.forEach(([el,m])=>mark(el,m));const [el]=E[0];
  el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});
@@ -609,7 +615,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelecto
  .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در تقویم نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «برای ثبت سؤال کلیک کنید» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});
 function done(when,mail){cSet(null);gcE('booking-sent','درخواست رزرو ثبت شد');const ok=$('bok');$('bokl').textContent=MODE==='i'?'زمانِ گفت‌وگوی آشنایی':'زمانِ جلسهٔ اول';$('bokw').textContent=MODE==='i'?'۴':'۲۴';$('boks').textContent=when;{const c=(chI.find(x=>x.checked)||{}).value||'Email';$('boke').textContent=c==='Email'&&mail?'Email ('+mail+')':c;}f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;IL=null;ST='idle';}
-function reset(){f.reset();DOB.reset();CHU=false;setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
+function reset(){f.reset();DOB.reset();CHU=false;applyRet();setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
  zW.hidden=true;zB.textContent='تغییر';zB.setAttribute('aria-expanded','false');detect();$('bok').hidden=true;f.hidden=false;}
 
 /* ── شروع: با باز شدنِ صفحهٔ رزرو، زمان‌ها بارگیری می‌شوند ── */

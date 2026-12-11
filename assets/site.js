@@ -4,7 +4,7 @@ let last='';const hit=()=>{const p=P();if(p===last)return;last=p;try{goatcounter
 const wait=f=>{if(window.goatcounter&&goatcounter.count)f();else setTimeout(()=>wait(f),300)};
 window.gcE=(k,t)=>wait(()=>{try{goatcounter.count({path:k,title:t,event:true})}catch(e){}});
 wait(hit);addEventListener('hashchange',()=>wait(hit));
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=a.getAttribute('href');if(/^\/reserve/.test(u))gcE('click-reserve'+P().replace(/\//g,'-'),'کلیک رزرو از '+P());},true);})();
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=a.getAttribute('href');if(/^\/(reserve|contact)/.test(u))gcE('click-reserve'+P().replace(/\//g,'-'),'کلیک رزرو از '+P());},true);})();
 /* ابزارهای مشترک: درخواست با مهلت، تشخیصِ فرمِ پرشده */
 function fetchT(u,o,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||15000);return fetch(u,Object.assign({},o,{signal:c.signal})).finally(()=>clearTimeout(t));}
 function dirty(f){return [...f.querySelectorAll('input:not([type=hidden]):not([name=_honey]),textarea')].some(i=>i.value.trim()!=='');}
@@ -281,7 +281,7 @@ document.querySelectorAll('#writings .igc').forEach(c=>{const s=c.querySelector(
  const at=()=>s.clientWidth?Math.round(s.scrollLeft/s.clientWidth):0;const go=k=>s.scrollTo({left:Math.max(0,Math.min(n-1,k))*s.clientWidth,behavior:'smooth'});
  const upd=()=>{const k=at();if(p)p.hidden=k<=0;if(x)x.hidden=k>=n-1;};s.addEventListener('scroll',upd,{passive:true});upd();
  p&&p.addEventListener('click',()=>go(at()-1));x&&x.addEventListener('click',()=>go(at()+1));
- s.addEventListener('click',()=>{if(!('q' in c.dataset)&&at()>=n-1)location.href='/reserve';else{const im=s.querySelectorAll('img')[at()];window.open((im&&im.dataset.u)||c.dataset.url,'_blank','noopener');}});});
+ s.addEventListener('click',()=>{if(!('q' in c.dataset)&&at()>=n-1)location.href='/contact';else{const im=s.querySelectorAll('img')[at()];window.open((im&&im.dataset.u)||c.dataset.url,'_blank','noopener');}});});
 /* 2.67: ترجمه‌ها عکس ندارند؛ جلدِ تایپوگرافیک با نامِ اصلیِ اثر روی آبی یا اُخراییِ برند */
 document.querySelectorAll('#writings .wg>article.t').forEach((a,k)=>{if(a.querySelector('.im'))return;const ct=a.querySelector('.ct');if(!ct)return;const ti=ct.querySelector('i');const by=ct.textContent.replace(ti?ti.textContent:'','').replace(/[.\s]+$/,'').trim();const s=document.createElement('span');s.className='im tcvw';s.setAttribute('aria-hidden','true');s.innerHTML='<span class="tcv'+(k%2?' o':'')+'"><i></i><small></small></span>';s.querySelector('i').textContent=ti?ti.textContent:'';s.querySelector('small').textContent=by;a.prepend(s);});
 if(POSTS.concat(PUBLISHED).some(q=>q.kind==='embed')){const sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc);}
@@ -304,7 +304,7 @@ if(!SHOW_OTHER)document.querySelectorAll('.hd [data-o]').forEach(x=>x.remove());
 
 /* common questions: opening one closes the others */
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false;});}));
-function route(){const FIX=document.body.dataset.page;if(FIX){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===FIX));document.querySelectorAll('.hd nav a').forEach(a=>{if(a.getAttribute('href')==='/'+FIX)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});return;}let id=(location.hash||'#home').slice(1);try{id=decodeURIComponent(id)}catch(e){}if(id==='booking'||id==='reserve'){location.replace('/reserve');return;}if(id.startsWith('read-')){const q=findPost(id.slice(5));if(q&&q.slug){history.replaceState(null,'','#writings/'+q.slug);}id='read-'+(q?(q.slug||q.id):id.slice(5));}else if(id.startsWith('writings/'))id='read-'+id.slice(9);if(!SHOW_WRITINGS&&(id==='writings'||id==='read'||id.startsWith('read-')))id='home';if(id==='other'||id==='published')id='writings';if(id.startsWith('read-')){id=openRead(id.slice(5))?'read':'writings';}const el=document.getElementById(id);const target=el&&el.classList.contains('page')?id:'home';
+function route(){const FIX=document.body.dataset.page;if(FIX){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===FIX));document.querySelectorAll('.hd nav a').forEach(a=>{if(a.getAttribute('href')==='/'+FIX||(FIX==='reserve'&&a.getAttribute('href')==='/contact'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});return;}let id=(location.hash||'#home').slice(1);try{id=decodeURIComponent(id)}catch(e){}if(id==='booking'||id==='reserve'||id==='contact'){location.replace('/contact');return;}if(id.startsWith('read-')){const q=findPost(id.slice(5));if(q&&q.slug){history.replaceState(null,'','#writings/'+q.slug);}id='read-'+(q?(q.slug||q.id):id.slice(5));}else if(id.startsWith('writings/'))id='read-'+id.slice(9);if(!SHOW_WRITINGS&&(id==='writings'||id==='read'||id.startsWith('read-')))id='home';if(id==='other'||id==='published')id='writings';if(id.startsWith('read-')){id=openRead(id.slice(5))?'read':'writings';}const el=document.getElementById(id);const target=el&&el.classList.contains('page')?id:'home';
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===target));
  const cur=target==='read'?'writings':target;document.querySelectorAll('.hd nav a').forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  window.scrollTo(0,0);fit();}
@@ -484,7 +484,9 @@ function paintI(){
   rgE.append(ib('',a+' تا '+b,()=>{IRG=i;setPick(first);fix(pk);paintI();},!first,i===IRG));});
  tmE.textContent='';ds.filter(d=>rgOf(d)===IRG).forEach(d=>tmE.append(ib('',HM(d),()=>{setPick(d);fix(pk);paintI();},false,PICK&&+d===+PICK)));}
 /* تعویضِ نوعِ رزرو */
-document.querySelectorAll('#bm .mt button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;if(m===MODE)return;setMode(m);}));
+document.querySelectorAll('#bm .mt button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;if(m===MODE)return;setMode(m);setURL(m);}));
+/* /contact = گفت‌وگوی آشنایی، /reserve = جلسهٔ درمان؛ هر دو همین صفحه */
+function setURL(m){try{history.replaceState(null,'',m==='i'?'/contact':'/reserve');}catch(e){}const t=m==='i'?'گفت‌وگوی آشنایی':'رزرو جلسه';const sc=$('reserve');if(sc)sc.dataset.title=t;document.title=t+' · پگاه پوراحمد';}
 /* راه تأیید آشنایی: فیس‌تایم ← iMessage، گوگل میت ← Email، تا وقتی مراجع خودش انتخاب نکرده */
 let CHU=false;const chI=[...document.querySelectorAll('#bm .chs input')];
 chI.forEach(x=>x.addEventListener('change',()=>{CHU=true;}));
@@ -613,6 +615,7 @@ function reset(){f.reset();DOB.reset();CHU=false;setPick(null);f.querySelectorAl
 /* ── شروع: با باز شدنِ صفحهٔ رزرو، زمان‌ها بارگیری می‌شوند ── */
 detect();
 const route=()=>{if(document.body.dataset.page!=='reserve')return;if(f.hidden)reset();load();paint();};
+if(/^\/reserve/.test(location.pathname)&&MODE!=='s'){setMode('s');setURL('s');}else if(/^\/contact/.test(location.pathname))setURL('i');
 addEventListener('hashchange',route);route();
 })();
 ;

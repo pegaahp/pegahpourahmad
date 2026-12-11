@@ -360,8 +360,8 @@ const PRI={US:'America/New_York',CA:'America/Toronto',RU:'Europe/Moscow',AU:'Aus
 
 /* ── وضعیت ── */
 let SL=null,ST='idle',TZ=LOC,CC='',PICK=null,BUSY=false,BY=new Map(),DAY='';
-/* گفت‌وگوی آشنایی (پیش‌فرض) یا جلسهٔ درمان */
-let MODE='i',IL=null,IDAY='',IRG=-1;
+/* گفت‌وگوی اولیه (پیش‌فرض) یا جلسهٔ درمان */
+let MODE='i',IL=null,IDAY='',IRG=-1,IMORE=false,IMK='';
 const I_LEAD=8*3600e3,I_SPAN=7*864e5;   /* آشنایی: از ۸ ساعت بعد تا یک هفته بعد */
 const I_RG=[[8,12],[12,17],[17,22]];     /* بازه‌های ساعت به وقتِ مراجع */
 
@@ -452,7 +452,7 @@ function drawCal(){
   cg.append(b);});}
 const opt=(v,x)=>{const o=document.createElement('option');o.value=v;o.textContent=x;return o;};
 
-/* ── گفت‌وگوی آشنایی: نزدیک‌ترین زمانِ امروز و فردا و پس‌فردا؛ یا روز ← بازهٔ ساعت ← ساعت ── */
+/* ── گفت‌وگوی اولیه: نزدیک‌ترین زمانِ امروز و فردا و پس‌فردا؛ یا روز ← بازهٔ ساعت ← ساعت ── */
 const ia=$('bia'),inb=$('bin'),nrE=$('bnr'),wkE=$('bwk'),rgE=$('brg'),tmE=$('btm'),idE=$('bid');
 const rgOf=d=>{const m=MIN(d);return I_RG.findIndex(([a,b])=>m>=a*60&&m<b*60);};
 function iavail(){const a=Date.now()+I_LEAD,z=Date.now()+I_SPAN;return (IL||[]).filter(d=>d>a&&d<z&&rgOf(d)>=0).sort((x,y)=>x-y);}
@@ -482,11 +482,13 @@ function paintI(){
  if(!ds.some(d=>rgOf(d)===IRG))IRG=ds.length?rgOf(ds[0]):-1;
  rgE.textContent='';I_RG.forEach(([a,b],i)=>{const first=ds.find(d=>rgOf(d)===i);
   rgE.append(ib('',a+' تا '+b,()=>{IRG=i;setPick(first);fix(pk);paintI();},!first,i===IRG));});
- tmE.textContent='';ds.filter(d=>rgOf(d)===IRG).forEach(d=>tmE.append(ib('',HM(d),()=>{setPick(d);fix(pk);paintI();},false,PICK&&+d===+PICK)));}
+ tmE.textContent='';const TS=ds.filter(d=>rgOf(d)===IRG),pi=TS.findIndex(d=>PICK&&+d===+PICK),key=IDAY+'/'+IRG;if(IMK!==key){IMK=key;IMORE=false;}
+ const all=IMORE||TS.length<=MAX_PER_DAY||pi>=MAX_PER_DAY;(all?TS:TS.slice(0,MAX_PER_DAY)).forEach(d=>tmE.append(ib('',HM(d),()=>{setPick(d);fix(pk);paintI();},false,PICK&&+d===+PICK)));
+ if(!all){const m=ib('tmm','ساعت‌های بیشتر',()=>{IMORE=true;paintI();},false,false);m.removeAttribute('aria-pressed');tmE.append(m);}}
 /* تعویضِ نوعِ رزرو */
 document.querySelectorAll('#bm .mt button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;if(m===MODE)return;setMode(m);setURL(m);}));
-/* /contact = گفت‌وگوی آشنایی، /reserve = جلسهٔ درمان؛ هر دو همین صفحه */
-function setURL(m){try{history.replaceState(null,'',m==='i'?'/contact':'/reserve');}catch(e){}const t=m==='i'?'گفت‌وگوی آشنایی':'رزرو جلسه';const sc=$('reserve');if(sc)sc.dataset.title=t;document.title=t+' · پگاه پوراحمد';}
+/* /contact = گفت‌وگوی اولیه، /reserve = جلسهٔ درمان؛ هر دو همین صفحه */
+function setURL(m){try{history.replaceState(null,'',m==='i'?'/contact':'/reserve');}catch(e){}const t=m==='i'?'گفت‌وگوی اولیه':'رزرو جلسه';const sc=$('reserve');if(sc)sc.dataset.title=t;document.title=t+' · پگاه پوراحمد';}
 /* راه تأیید آشنایی: فیس‌تایم ← iMessage، گوگل میت ← Email، تا وقتی مراجع خودش انتخاب نکرده */
 let CHU=false;const chI=[...document.querySelectorAll('#bm .chs input')];
 chI.forEach(x=>x.addEventListener('change',()=>{CHU=true;}));
@@ -497,10 +499,10 @@ function applyRet(){const r=$('bret').checked,cm=(f.querySelector('.cmt input:ch
  Object.keys(off).forEach(id=>{const e=$(id),row=e.closest('.lf');e.disabled=off[id];row.classList.toggle('off',off[id]);if(off[id]){row.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);e.removeAttribute('aria-invalid');}});
  ['bbd','bag','bcov'].forEach(id=>{$(id).disabled=r;});}
 $('bret').addEventListener('change',applyRet);f.querySelectorAll('.cmt input').forEach(x=>x.addEventListener('change',applyRet));
-function setMode(m){MODE=m;setPick(null);IDAY='';IRG=-1;$('bfh').textContent=m==='i'?'۴':'۲۴';
+function setMode(m){MODE=m;setPick(null);IDAY='';IRG=-1;$('bret').checked=m==='s';applyRet();$('bfh').textContent=m==='i'?'۴':'۲۴';
  document.querySelectorAll('#bm .mt button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.m===m)));
  document.querySelectorAll('#bm [data-i]').forEach(x=>x.hidden=m!=='i');document.querySelectorAll('#bm [data-s]').forEach(x=>x.hidden=m!=='s');
- $('bty').value=m==='i'?'گفت‌وگوی آشنایی':'جلسهٔ درمان';fix(pk);if(m==='s')ia.hidden=inb.hidden=true;else sl.hidden=true;paint();}
+ $('bty').value=m==='i'?'گفت‌وگوی اولیه':'جلسهٔ درمان';fix(pk);if(m==='s')ia.hidden=inb.hidden=true;else sl.hidden=true;paint();}
 
 function setPick(d){PICK=d;const has=!!d;
  $('bslot').value=has?LONG(d)+' (به وقتِ '+TZ+')':'';$('bslotiso').value=has?d.toISOString():'';
@@ -610,12 +612,13 @@ f.addEventListener('submit',e=>{e.preventDefault();if(BUSY)return;f.querySelecto
  BUSY=true;sb.disabled=true;
  fetchT(SCRIPT_URL,{method:'POST',body:JSON.stringify(data)},45000).then(r=>r.json()).then(j=>{
   if(j&&j.ok){done(when,mail);return;}
+  if(j&&j.reason==='unknown'){showErr([[$('bret'),'با این مشخصات رزروی پیدا نکردیم. اگر بار اول است، تیک را بردارید و بقیهٔ اطلاعات را هم وارد کنید.']]);return;}
   if(j&&j.reason==='taken'){const gone=PICK;SL=(SL||[]).filter(d=>+d!==+gone);IL=(IL||[]).filter(d=>+d!==+gone);setPick(null);paint();load(true);showErr([[pk,'این زمان همین حالا رزرو شد؛ لطفاً زمانِ دیگری انتخاب کنید.']]);return;}
   throw 0;})
  .catch(x=>{const b=$('berr');b.textContent=x&&x.name==='AbortError'?'پاسخ دیر رسید و ممکن است رزرو ثبت شده باشد. لطفاً پیش از تلاشِ دوباره چند دقیقه صبر کنید و صفحه را دوباره باز کنید؛ اگر این زمان دیگر در تقویم نبود، رزروتان ثبت شده است.':'ثبت انجام نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید، یا از «برای ثبت سؤال کلیک کنید» پیام بدهید.';b.hidden=false;})
  .finally(()=>{BUSY=false;sb.disabled=false;});});
-function done(when,mail){cSet(null);gcE('booking-sent','درخواست رزرو ثبت شد');const ok=$('bok');$('bokl').textContent=MODE==='i'?'زمانِ گفت‌وگوی آشنایی':'زمانِ جلسهٔ اول';$('bokw').textContent=MODE==='i'?'۴':'۲۴';$('boks').textContent=when;{const c=(chI.find(x=>x.checked)||{}).value||'Email';$('boke').textContent=c==='Email'&&mail?'Email ('+mail+')':c;}f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;IL=null;ST='idle';}
-function reset(){f.reset();DOB.reset();CHU=false;applyRet();setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
+function done(when,mail){cSet(null);gcE('booking-sent','درخواست رزرو ثبت شد');const ok=$('bok');$('bokl').textContent=MODE==='i'?'زمانِ گفت‌وگوی اولیه':'زمانِ جلسهٔ اول';$('bokw').textContent=MODE==='i'?'۴':'۲۴';$('boks').textContent=when;{const c=(chI.find(x=>x.checked)||{}).value||'Email';$('boke').textContent=c==='Email'&&mail?'Email ('+mail+')':c;}f.hidden=true;ok.hidden=false;ok.focus({preventScroll:true});ok.scrollIntoView({block:'center'});SL=null;IL=null;ST='idle';}
+function reset(){f.reset();DOB.reset();CHU=false;$('bret').checked=MODE==='s';applyRet();setPick(null);f.querySelectorAll('.bk-e').forEach(x=>x.hidden=true);f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('berr').hidden=true;
  zW.hidden=true;zB.textContent='تغییر';zB.setAttribute('aria-expanded','false');detect();$('bok').hidden=true;f.hidden=false;}
 
 /* ── شروع: با باز شدنِ صفحهٔ رزرو، زمان‌ها بارگیری می‌شوند ── */

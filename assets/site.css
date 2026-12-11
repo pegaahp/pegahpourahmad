@@ -946,3 +946,16 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .rt input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #bm .lf.off{opacity:.35}
 #bm .lf.off *{cursor:default}
+#bm .lf.rtw{display:block}
+#bm .lf.rtw .bk-e{display:block;margin-top:4px}
+
+/* ساعت‌های آشنایی: کوچک و کم‌صدا؛ اول ۳ تا */
+#bm .tm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#bm .tm button{padding:3px 12px;font-size:14px;border-color:var(--hair);background:transparent}
+#bm .tm button.tmm{border:0;padding:3px 2px;font-family:"Eps";font-size:13px;color:var(--blue);border-bottom:1px solid currentColor;background:none}
+#bm .tm button.tmm:hover{opacity:.7}
+/* جملهٔ راه تأیید: هم‌اندازهٔ بقیه، در یک کادر */
+#bm .fin.chf{font-size:15px;line-height:2.1;text-wrap:balance;background:#fff;border:1px solid var(--box);padding:8px 14px}
+#bm .chs img{width:22px;height:22px}
+#bm .chs b{font-size:14px}
+@media (max-width:520px){#bm .fin.chf{font-size:14px;padding:8px 10px}}

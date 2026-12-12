@@ -220,9 +220,9 @@ const PUBX={};
 const ITEMS0=ESSAYS.map(q=>Object.assign({type:'essay'},q)).concat(POSTS.map(p=>({type:p.tab==='quote'?'quote':'post',id:p.id,title:p.title,lead:p.excerpt||'',url:p.url,img:p.image,slides:p.slides||[p.image],urls:p.urls,date:p.date,after:p.after,before:p.before,topics:p.topics,who:p.who})));
 /* the date of each piece: the date given, or else read from its Instagram link (the post's own date). Used for order; shown only for published pieces */
 function igDate(u){const m=/instagram\.com\/(?:p|reel)\/([\w-]{11})/.exec(u||'');if(!m)return 0;const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';let n=0n;for(const c of m[1])n=n*64n+BigInt(A.indexOf(c));return Number(n>>23n)+1314220021721;}
-/* Instagram posts and quotes: always the post's own publish time on Instagram (from its link), so the tab follows the page */
+/* Instagram posts and quotes: the publish time shown on Instagram (date), or else read from the link — a scheduled post's link carries the time it was made, not published */
 const ISIG=q=>q.type==='post'||q.type==='quote';
-const TS=q=>ISIG(q)?(igDate(q.url)||Date.parse(q.date)):q.date?Date.parse(q.date):igDate(q.ig||q.url);
+const TS=q=>ISIG(q)?(Date.parse(q.date)||igDate(q.url)):q.date?Date.parse(q.date):igDate(q.ig||q.url);
 const FAMON=t=>{try{const d=new Date(t),f=o=>new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-arabext',o).format(d);return f({month:'long'})+' '+f({year:'numeric'}).replace(/[^۰-۹]/g,'');}catch(e){return ''}};
 const PUBS=PUBLISHED.map(p=>Object.assign({type:'pub',lead:p.note},p,PUBX[p.title]||{}));
 /* Instagram is switched off for now: set SHOW_IG to true to bring the posts back */

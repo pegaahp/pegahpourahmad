@@ -361,7 +361,7 @@ const PRI={US:'America/New_York',CA:'America/Toronto',RU:'Europe/Moscow',AU:'Aus
 /* ── وضعیت ── */
 let SL=null,ST='idle',TZ=LOC,CC='',PICK=null,BUSY=false,BY=new Map(),DAY='';
 /* گفت‌وگوی اولیه (پیش‌فرض) یا جلسهٔ درمان */
-let MODE='i',IL=null,IDAY='',IRG=-1,IMORE=false,IMK='';
+let MODE='i',IL=null,IDAY='',IRG=-1,IN=MAX_PER_DAY,IMK='';
 const I_LEAD=8*3600e3,I_SPAN=7*864e5;   /* آشنایی: از ۸ ساعت بعد تا یک هفته بعد */
 const I_RG=[[8,12],[12,17],[17,22]];     /* بازه‌های ساعت به وقتِ مراجع */
 
@@ -482,9 +482,17 @@ function paintI(){
  if(!ds.some(d=>rgOf(d)===IRG))IRG=ds.length?rgOf(ds[0]):-1;
  rgE.textContent='';I_RG.forEach(([a,b],i)=>{const first=ds.find(d=>rgOf(d)===i);
   rgE.append(ib('',a+' تا '+b,()=>{IRG=i;setPick(first);fix(pk);paintI();},!first,i===IRG));});
- tmE.textContent='';const TS=ds.filter(d=>rgOf(d)===IRG),pi=TS.findIndex(d=>PICK&&+d===+PICK),key=IDAY+'/'+IRG;if(IMK!==key){IMK=key;IMORE=false;}
- const all=IMORE||TS.length<=MAX_PER_DAY||pi>=MAX_PER_DAY;(all?TS:TS.slice(0,MAX_PER_DAY)).forEach(d=>tmE.append(ib('',HM(d),()=>{setPick(d);fix(pk);paintI();},false,PICK&&+d===+PICK)));
- if(!all){const m=ib('tmm','ساعت‌های بیشتر',()=>{IMORE=true;paintI();},false,false);m.removeAttribute('aria-pressed');tmE.append(m);}}
+ tmE.textContent='';const TS=ds.filter(d=>rgOf(d)===IRG),key=IDAY+'/'+IRG;if(IMK!==key){IMK=key;IN=MAX_PER_DAY;}
+ const VS=spread(TS,IN);if(PICK&&TS.some(d=>+d===+PICK)&&!VS.some(d=>+d===+PICK)){VS.push(TS.find(d=>+d===+PICK));VS.sort((x,y)=>x-y);}
+ VS.forEach(d=>tmE.append(ib('',HM(d),()=>{setPick(d);fix(pk);paintI();},false,PICK&&+d===+PICK)));
+ if(VS.length<TS.length){const m=ib('tmm','ساعت‌های بیشتر',()=>{IN+=MAX_PER_DAY;paintI();},false,false);m.removeAttribute('aria-pressed');tmE.append(m);}}
+/* ساعت‌های آشنایی با فاصله: اول ۳ ساعتِ دور از هم (مثلاً ۱۲ و ۱۴ و ۱۶:۳۰، نه ۱۲ و ۱۲:۳۰ و ۱۳)؛ هر «ساعت‌های بیشتر» ۳ تای دیگر را در بزرگ‌ترین فاصله‌ها اضافه می‌کند.
+   هر مرحله همهٔ ساعت‌های مرحلهٔ قبل را نگه می‌دارد. */
+function spread(TS,n){if(n>=TS.length)return TS.slice();const ch=[0];
+ while(ch.length<n){let bi=-1,bd=-1,b2=-1;for(let i=0;i<TS.length;i++){if(ch.includes(i))continue;
+   const ds=ch.map(j=>Math.abs(TS[i]-TS[j])).sort((x,y)=>x-y),d1=ds[0],d2=ds[1]||0;
+   if(d1>bd||(d1===bd&&d2>b2)){bi=i;bd=d1;b2=d2;}}ch.push(bi);}
+ return ch.sort((x,y)=>x-y).map(i=>TS[i]);}
 /* تعویضِ نوعِ رزرو */
 document.querySelectorAll('#bm .mt button').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;if(m===MODE)return;setMode(m);setURL(m);}));
 /* /contact = گفت‌وگوی اولیه، /reserve = جلسهٔ درمان؛ هر دو همین صفحه */

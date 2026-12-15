@@ -959,3 +959,4 @@ a.t:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
 #bm .chs img{width:22px;height:22px}
 #bm .chs b{font-size:14px}
 @media (max-width:520px){#bm .fin.chf{font-size:14px;padding:8px 10px}}
+.read .refs li.rtl{text-align:right;font-family:"Eps",sans-serif;font-size:15px;margin-left:-22px;margin-right:22px}
